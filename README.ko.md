@@ -5,6 +5,7 @@
 멀티 클라우드 연동 프레임워크 **[CB-Spider](https://github.com/cloud-barista/cb-spider)** 를 주인공으로 한 **웹/PWA 기반 크로스 플랫폼**(Windows · macOS · Android · iOS 브라우저 및 홈 화면 앱) 아케이드 로그라이트 탄막 슈팅 게임입니다.
 
 - **컨셉 출처 & 개발 프로젝트**: [CB-Spider GitHub (https://github.com/cloud-barista/cb-spider)](https://github.com/cloud-barista/cb-spider)
+- **제작 도구**: **Google Antigravity**를 활용해 게임 시나리오를 기획하고 개발했습니다.
 
 > **지원 범위 안내**: Windows·macOS·Linux용 단일 Go 실행 바이너리는 내장 웹/PWA 서버를 구동하며, PC 및 Android·iOS 사용자는 브라우저 접속 또는 PWA(홈 화면 추가)로 플레이합니다. 네이티브 모바일 설치 파일(`.apk`, `.ipa`)은 기본 빌드 산출물에 포함되지 않으며, 필요 시 `client/capacitor.config.ts`를 통해 별도 패키징할 수 있습니다.
 
