@@ -1,0 +1,52 @@
+# SpiderShot
+
+> **Language:** **English** | [한국어](./README.ko.md)
+
+**SpiderShot** is a **web/PWA-based cross-platform** (Windows, macOS, Android, and iOS browsers & home-screen apps) arcade roguelite bullet-hell shoot-'em-up starring **[CB-Spider](https://github.com/cloud-barista/cb-spider)**, the open-source multi-cloud integration framework.
+
+- **Concept Origin & Developer Project**: [CB-Spider GitHub (https://github.com/cloud-barista/cb-spider)](https://github.com/cloud-barista/cb-spider)
+- **Platform Scope**: Standalone Go binaries (`windows-amd64`, `macos-arm64`, `macos-amd64`, `linux-amd64`) host the embedded web/PWA client and live ID leaderboard API. Desktop and mobile (Android/iOS) users play via browser or install as a full-screen PWA. Native `.apk`/`.ipa` mobile packages are not built by default and can be packaged optionally using [`client/capacitor.config.ts`](./client/capacitor.config.ts).
+
+---
+
+## Key Features
+
+| Category | Features |
+| :--- | :--- |
+| **Evolving CB-Spider Icons** | Faithful to the official CB-Spider mascot, evolving visually and mechanically every level clear: `Lv.1 Scout` → `Lv.2 Twin-Link` → `Lv.3 Mesh-Guard` → `Lv.4 Hyper-Cluster` → `Lv.5 Sovereign Omni-Spider`. |
+| **Modern Arcade × Roguelite** | Auto-fire combat, bullet-hell core hitbox (6px) & **Graze** bonus, **WEB-PULSE EMP** bullet-cancel overdrive, 3-choice roguelite upgrade cards, 5 multi-phase bosses + `Lv.6+` Endless Overclock mode. |
+| **Live ID-Based Leaderboard** | Single-binary Go 1.25 server (`//go:embed` + mutex-protected atomic JSON persistence) tracking best score, max level, evolution icon badge, clear status, and play count per Player ID. |
+| **5-Language Support** | Instant in-game switcher (persisted in browser): **Korean (default)**, **English**, **Chinese (中文)**, **Japanese (日本語)**, and **Philippine Ilokano**. |
+| **100% Open-Source Stack** | Phaser 3 (MIT), TypeScript (Apache-2.0), Vite/Vitest (MIT), Go 1.25 stdlib (BSD-3-Clause), custom high-DPI SVGs, and procedural Web Audio synth. |
+
+---
+
+## Quick Start & Usages
+
+```bash
+# 1. Run all unit & race tests (Client Vitest + Go Server)
+make test
+
+# 2. Build and launch locally on default port 10241 (opens browser automatically)
+make run
+
+# 3. Cross-compile standalone binaries for macOS (arm64/amd64), Windows (amd64), and Linux (amd64)
+make build-all
+```
+
+### Remote VM Multi-User Deployment (Linux)
+```bash
+chmod +x bin/spidershot-linux-amd64
+nohup ./bin/spidershot-linux-amd64 -port 10241 -data ./data/leaderboard.json > server.log 2>&1 &
+```
+Open TCP port `10241` in your cloud security group / firewall (or place Caddy/Nginx HTTPS in front), and remote players on Windows, macOS, Android, and iOS can play simultaneously and compete on the shared ID leaderboard at `http://<VM-PUBLIC-IP>:10241`.
+
+---
+
+## Documentation
+
+| Document | English (Default) | Korean |
+| :--- | :--- | :--- |
+| **User Guide (Features & Usages)** | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | [docs/USER_GUIDE.ko.md](docs/USER_GUIDE.ko.md) |
+| **Game Scenario Specification** | [docs/GAME_SCENARIO.md](docs/GAME_SCENARIO.md) | [docs/GAME_SCENARIO.ko.md](docs/GAME_SCENARIO.ko.md) |
+| **Development Plan & Architecture** | [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) | [docs/DEVELOPMENT_PLAN.ko.md](docs/DEVELOPMENT_PLAN.ko.md) |

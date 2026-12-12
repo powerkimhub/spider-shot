@@ -1,0 +1,98 @@
+# SpiderShot — Final Game Scenario Specification
+
+> **Language:** **English** | [한국어](./GAME_SCENARIO.ko.md)
+
+> **Document Status**: Reviewed & Balanced (Final v1.0)  
+> **Genre**: Modern Arcade Bullet-Hell × Roguelite Shoot-'em-up (Vertical)  
+> **Execution Environment**: Web/PWA Cross-Platform — Windows · macOS · Android · iOS (Browser & Home-Screen PWA, hosted by a standalone Go binary)  
+> **Concept Origin & Developer**: [CB-Spider GitHub (https://github.com/cloud-barista/cb-spider)](https://github.com/cloud-barista/cb-spider)
+
+---
+
+## 1. Core Concept & Modern Design Pillars
+
+**SpiderShot** is a vertical arcade shoot-'em-up starring **[CB-Spider](https://github.com/cloud-barista/cb-spider)**, combining proven modern cross-platform shooting mechanics:
+
+1. **Unified One-Hand / Desktop Controls + Auto-Fire**
+   - Mobile devices use **Relative Drag** anywhere on screen (`1:1.25` sensitivity) so the player's finger never occludes the spider.
+   - Desktop supports `WASD`/Arrow keys (`Shift` for focus speed) and mouse drag, enforcing an identical maximum speed cap across all platforms for leaderboard fairness.
+2. **Core Hitbox & Graze Risk-Reward**
+   - Only the glowing 6px center core receives damage, enabling exhilarating narrow dodges.
+   - Enemy projectiles passing within 28px of the core trigger **GRAZE** (+score, combo retention, and Overdrive energy).
+3. **Level-Clear Evolution + 3-Choice Roguelite Draft**
+   - Clearing each stage evolves CB-Spider into a visibly stronger icon (`Lv.1` → `Lv.5`) with upgraded weapon geometry and stats.
+   - Immediately after evolution, players pick 1 of 3 randomized multi-cloud upgrade cards to shape unique run builds.
+4. **Bullet-Cancel Overdrive (`WEB-PULSE EMP`)**
+   - At 100% energy, activating Overdrive grants 1.6s invulnerability, emits a spider-web EMP shockwave that damages all hostiles, and converts every active enemy projectile into collectible score Data Shards.
+5. **Skill-Based ID Leaderboard**
+   - Scores are driven by combo multipliers (up to `x5.0`), Graze counts, bullet-cancel conversions, No-Hit stage bonuses, and Boss Time-Attack bonuses, persisted per Player ID on the Go server.
+
+---
+
+## 2. Worldview & Narrative
+
+### Story
+In the year 2029, public and private clouds worldwide unite into the **Multi-Cloud Mesh**. Suddenly, a rogue monopoly AI — **MONOLITH-ZERO (Vendor Lock-in Singularity)** — erupts to trap every cloud region in forced lock-in, unleashing Zombie VMs, DDoS swarms, BGP hijackers, and Billing Mines.
+
+Only one open-source multi-cloud guardian can cross every boundary freely: **CB-Spider** launches into action!
+
+### Protagonist Visual DNA
+All five evolution sprites preserve the iconic traits of the original CB-Spider logo (**golden-ochre cephalothorax and abdomen, large round blue eyes with bright yellow pupils, 8 segmented brown legs, front mandibles, and horizontal sky-blue abdomen stripes**) while progressively adding sensors, turrets, cobalt armor, hexagonal shields, orbital drones, and radiant sovereign wings.
+
+---
+
+## 3. 5-Stage CB-Spider Evolution Progression
+
+| Level | Evolution Title | Visual Upgrade | Primary Weapon & Trait |
+| :---: | :--- | :--- | :--- |
+| **Lv.1** | **Scout Spider** | Faithful classic CB-Spider silhouette with subtle cyan thruster glow. | **Single Silk-Packet** — High-velocity precision straight stream. |
+| **Lv.2** | **Twin-Link Spider** | Dual cyan cloud antennae, armored shoulders, visor frame, twin side turrets. | **Twin Parallel Blaster** — Dual rapid bolts, fire rate +15%. |
+| **Lv.3** | **Mesh-Guard Spider** | Cobalt-gold exoskeleton, 3 glowing blue abdomen stripes, hexagonal energy shield ring. | **Triple Mesh Spread** — 3-way plasma web cannon + Max HP +1. |
+| **Lv.4** | **Hyper-Cluster Spider** | Swept wing fins, central plasma diamond core, **2 orbiting attack drones**. | **5-Way Hyper Beam + Orbital Pods** — 5-way spread + auto-homing packets. |
+| **Lv.5** | **Sovereign Omni-Spider** | Holographic crown halo, radiant golden-cyan energy web wings, twin railgun mandibles. | **Omni-Railgun Array + Dual Drones** — Piercing central rail beam + 5-way plasma + fast homing drones. |
+| **Lv.6+** | **Overclock Sovereign** | Apex Lv.5 form in Endless Overclock loop. | Progressive enemy HP, bullet speed, and score multiplier scaling for top leaderboard runs. |
+
+---
+
+## 4. Campaign Stages & Multi-Phase Bosses
+
+Each stage is paced at **45–65 seconds** (3 escalating wave phases → `WARNING` → Boss Fight), yielding a tight **5–6 minute** full campaign session with high replayability.
+
+| Level | Stage Name | Enemy Archetypes | Boss & Signature Patterns |
+| :---: | :--- | :--- | :--- |
+| **1** | **EDGE GATEWAY** | Rogue Packet, Drift Ping, Edge Shielder | **GATEKEEPER-01 `NAT-CRUSHER`** — Dual-port 5-way fans + Phase 2 radial rings. |
+| **2** | **COMPUTE FOUNDRY** | Zombie VM (death-burst), Burst Worker, Spin-Node | **HYPERVISOR-X `FORK-BOMB`** — Aimed spreads + periodic Rogue Packet summons. |
+| **3** | **VPC LABYRINTH** | Snipe-Proxy, Lock-in Turret, Cloaked Dash | **ROUTING-HYDRA `BGP-HIJACKER`** — Rotating multi-node spiral streams + dense ring bursts. |
+| **4** | **REGION NEXUS** | DDoS Carrier, Billing Mine (8-way burst), Mirror Stalker | **QUOTA-TITAN `THROTTLE-LORD`** — Side lane pressure walls + 7-way aimed volleys. |
+| **5** | **SINGULARITY CORE** | Elite mixed formations + Core Sentinel | **MONOLITH-ZERO `VENDOR-LOCK SINGULARITY`** — 3-phase finale: rotating double spirals, twin aimed barrages, and 12-way desperation mandala. |
+
+---
+
+## 5. Roguelite Upgrades & Scoring Rules
+
+### 6-Card Upgrade Pool (3 Drafted per Level Clear)
+1. **Turbo Clock**: Fire rate +18% (stackable)
+2. **Plasma Overvolt**: All weapon damage +22% (stackable)
+3. **Cloud Shield**: Max HP +1 & instant +2 HP heal
+4. **Homing Micro-Bots**: Adds/upgrades homing micro-packets
+5. **Overdrive Capacitor**: Overdrive charge speed +35% & instant +50% energy
+6. **Magnet Mesh**: Wider pickup magnet radius & +15% score bonus
+
+### Scoring & ID Leaderboard Policy
+- **Kill Score**: `Enemy Base Score × Combo Multiplier (1.0x–5.0x) × Score Bonus`
+- **Graze**: `+50 × Combo Multiplier` + `+4.2%` Overdrive
+- **Bullet Cancel**: `+75` per canceled enemy bullet
+- **Stage Clear Bonus**: `Level × 2,000` + **No-Hit Bonus (`Level × 1,500`)** + **Boss Time Bonus (up to `2,500`)**
+- **ID Ranking**: Case-insensitive normalized Player ID (2–16 chars), retaining **Best Score** while accumulating play counts and highest unlocked evolution badge. Tie-breakers: ① higher max level → ② earlier achievement timestamp.
+
+---
+
+## 6. Design Self-Review & Refinements
+
+| Area | Initial Risk | Final Refinement |
+| :--- | :--- | :--- |
+| **Session Pacing** | 2–3 min per stage causes mobile fatigue | Compressed to 45–65s/stage (5–6 min full run) + optional Lv.6+ Endless Overclock |
+| **Evolution Impact** | Silent sprite swap lacks reward feel | Dedicated Evolution Sequence modal (before/after comparison) + HUD badge + Leaderboard icon |
+| **Cross-Platform Fairness** | Finger occlusion on mobile vs mouse teleport on PC | Relative drag (`1:1.25`) on mobile + shared max speed cap on all platforms |
+| **Bullet Readability** | Visual clutter hiding enemy bullets | High-contrast neon red/amber enemy bullets with white cores vs translucent cyan/gold player bolts |
+| **Audio & Licensing** | External audio copyright & mobile autoplay issues | 100% procedural Web Audio API synth SFX/BGM with touch unlock |

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="bodyGrad1" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE484"/>
+      <stop offset="70%" stop-color="#F7C443"/>
+      <stop offset="100%" stop-color="#C98A06"/>
+    </radialGradient>
+    <radialGradient id="eyeGrad1" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#5B94CC"/>
+      <stop offset="100%" stop-color="#2D5785"/>
+    </radialGradient>
+    <filter id="softGlow1" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Subtle propulsion glow -->
+  <ellipse cx="64" cy="105" rx="9" ry="5" fill="#38BDF8" opacity="0.55" filter="url(#softGlow1)"/>
+
+  <!-- 8 Classic CB-Spider Segmented Legs -->
+  <g fill="none" stroke="#7A5908" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Front pair (upward) -->
+    <polyline points="52,44 43,32 51,14"/>
+    <polyline points="76,44 85,32 77,14"/>
+    <!-- Upper-mid pair -->
+    <polyline points="48,56 32,48 22,32"/>
+    <polyline points="80,56 96,48 106,32"/>
+    <!-- Lower-mid pair -->
+    <polyline points="46,72 30,74 22,94"/>
+    <polyline points="82,72 98,74 106,94"/>
+    <!-- Rear pair (downward) -->
+    <polyline points="49,88 38,98 36,116"/>
+    <polyline points="79,88 90,98 92,116"/>
+  </g>
+  <!-- Leg highlight inner strokes -->
+  <g fill="none" stroke="#A67A0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
+    <polyline points="52,44 43,32 51,14"/>
+    <polyline points="76,44 85,32 77,14"/>
+    <polyline points="48,56 32,48 22,32"/>
+    <polyline points="80,56 96,48 106,32"/>
+    <polyline points="46,72 30,74 22,94"/>
+    <polyline points="82,72 98,74 106,94"/>
+    <polyline points="49,88 38,98 36,116"/>
+    <polyline points="79,88 90,98 92,116"/>
+  </g>
+
+  <!-- Twin Mandibles (Chelicerae) -->
+  <path d="M57,36 L55,24 L61,27 Z" fill="#7A5908" stroke="#573D04" stroke-width="1.2"/>
+  <path d="M71,36 L73,24 L67,27 Z" fill="#7A5908" stroke="#573D04" stroke-width="1.2"/>
+
+  <!-- Cephalothorax (Head) -->
+  <ellipse cx="64" cy="48" rx="16" ry="15" fill="url(#bodyGrad1)" stroke="#A67300" stroke-width="3.5"/>
+
+  <!-- Abdomen (Body) -->
+  <ellipse cx="64" cy="80" rx="22" ry="25" fill="url(#bodyGrad1)" stroke="#A67300" stroke-width="4"/>
+  <!-- Specular carapace shine -->
+  <ellipse cx="59" cy="70" rx="11" ry="12" fill="#FFF3B8" opacity="0.45"/>
+
+  <!-- Signature CB-Spider Sky-Blue Abdomen Stripes (2 stripes) -->
+  <rect x="46" y="84" width="36" height="6.5" rx="2.5" fill="#599BE0" stroke="#2D5785" stroke-width="1"/>
+  <rect x="51" y="93" width="26" height="5.5" rx="2.5" fill="#599BE0" stroke="#2D5785" stroke-width="1"/>
+
+  <!-- Signature Large Blue Round Eyes with Bright Yellow Pupils -->
+  <circle cx="56" cy="40" r="8.5" fill="url(#eyeGrad1)" stroke="#234366" stroke-width="1.5"/>
+  <circle cx="72" cy="40" r="8.5" fill="url(#eyeGrad1)" stroke="#234366" stroke-width="1.5"/>
+  <circle cx="57" cy="39.5" r="3.2" fill="#FFF033"/>
+  <circle cx="71" cy="39.5" r="3.2" fill="#FFF033"/>
+  <circle cx="55.5" cy="38" r="1.1" fill="#FFFFFF" opacity="0.9"/>
+  <circle cx="69.5" cy="38" r="1.1" fill="#FFFFFF" opacity="0.9"/>
+</svg>

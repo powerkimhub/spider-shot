@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 140" width="210" height="140">
+  <defs>
+    <linearGradient id="monoHull" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#312E81"/>
+      <stop offset="50%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <radialGradient id="monoCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#FDE047"/>
+      <stop offset="70%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#4C0519"/>
+    </radialGradient>
+  </defs>
+  <!-- Halo -->
+  <circle cx="105" cy="68" r="58" fill="none" stroke="#F43F5E" stroke-width="2" stroke-dasharray="10 6" opacity="0.8"/>
+  <!-- Swept Singularity Wings -->
+  <polygon points="6,16 70,22 62,92 18,118 4,66" fill="url(#monoHull)" stroke="#FACC15" stroke-width="2.8"/>
+  <polygon points="204,16 140,22 148,92 192,118 206,66" fill="url(#monoHull)" stroke="#FACC15" stroke-width="2.8"/>
+  <!-- Sub-cores -->
+  <circle cx="38" cy="64" r="10" fill="#E11D48" stroke="#FDE047" stroke-width="2"/>
+  <circle cx="172" cy="64" r="10" fill="#E11D48" stroke="#FDE047" stroke-width="2"/>
+  <!-- Central Monolith -->
+  <polygon points="64,10 146,10 162,54 136,114 105,134 74,114 48,54" fill="url(#monoHull)" stroke="#F43F5E" stroke-width="3.2"/>
+  <!-- Crown spikes -->
+  <polygon points="84,10 92,0 100,10" fill="#FACC15"/>
+  <polygon points="105,10 105,-2 114,10" fill="#F43F5E"/>
+  <polygon points="110,10 118,0 126,10" fill="#FACC15"/>
+  <!-- Singularity Eye Core -->
+  <polygon points="105,34 136,68 105,102 74,68" fill="#09090B" stroke="#FACC15" stroke-width="3"/>
+  <circle cx="105" cy="68" r="20" fill="url(#monoCore)"/>
+  <ellipse cx="105" cy="68" rx="4" ry="14" fill="#09090B"/>
+</svg>

@@ -1,0 +1,19 @@
+# Dependencies
+client/node_modules/
+
+# Build outputs
+bin/
+client/dist/
+server/web/*
+!server/web/.gitkeep
+
+# Runtime data & logs
+data/
+*.log
+*.tmp
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

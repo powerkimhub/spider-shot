@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="bodyGrad3" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFF0A6"/>
+      <stop offset="60%" stop-color="#F5B81D"/>
+      <stop offset="100%" stop-color="#9E6200"/>
+    </radialGradient>
+    <linearGradient id="cobalt3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+    <filter id="glow3" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Hexagonal Mesh-Guard Energy Shield Ring -->
+  <polygon points="64,5 115,34 115,94 64,123 13,94 13,34" fill="#0EA5E9" fill-opacity="0.08" stroke="#38BDF8" stroke-width="2" stroke-dasharray="10 4" filter="url(#glow3)"/>
+
+  <!-- Triple Rear Ion Thrusters -->
+  <ellipse cx="64" cy="112" rx="7" ry="10" fill="#38BDF8" opacity="0.85" filter="url(#glow3)"/>
+  <ellipse cx="50" cy="107" rx="4" ry="8" fill="#60A5FA" opacity="0.7"/>
+  <ellipse cx="78" cy="107" rx="4" ry="8" fill="#60A5FA" opacity="0.7"/>
+
+  <!-- Heavy Armored Mech Legs -->
+  <g fill="none" stroke="#1E3A8A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="49,44 37,28 45,10"/>
+    <polyline points="79,44 91,28 83,10"/>
+    <polyline points="45,56 26,45 14,28"/>
+    <polyline points="83,56 102,45 114,28"/>
+    <polyline points="43,72 24,74 14,96"/>
+    <polyline points="85,72 104,74 114,96"/>
+    <polyline points="47,89 34,100 31,117"/>
+    <polyline points="81,89 94,100 97,117"/>
+  </g>
+  <g fill="none" stroke="#F5B81D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="49,44 37,28 45,10"/>
+    <polyline points="79,44 91,28 83,10"/>
+    <polyline points="45,56 26,45 14,28"/>
+    <polyline points="83,56 102,45 114,28"/>
+    <polyline points="43,72 24,74 14,96"/>
+    <polyline points="85,72 104,74 114,96"/>
+    <polyline points="47,89 34,100 31,117"/>
+    <polyline points="81,89 94,100 97,117"/>
+  </g>
+  <g fill="#7DD3FC" filter="url(#glow3)">
+    <circle cx="37" cy="28" r="3"/>
+    <circle cx="91" cy="28" r="3"/>
+    <circle cx="26" cy="45" r="3"/>
+    <circle cx="102" cy="45" r="3"/>
+    <circle cx="24" cy="74" r="3"/>
+    <circle cx="104" cy="74" r="3"/>
+  </g>
+
+  <!-- Triple Forward Plasma Web Cannons -->
+  <rect x="60.5" y="10" width="7" height="22" rx="3" fill="url(#cobalt3)" stroke="#BAE6FD" stroke-width="1.2"/>
+  <rect x="33" y="21" width="8" height="22" rx="3" fill="url(#cobalt3)" stroke="#BAE6FD" stroke-width="1.2"/>
+  <rect x="87" y="21" width="8" height="22" rx="3" fill="url(#cobalt3)" stroke="#BAE6FD" stroke-width="1.2"/>
+  <circle cx="64" cy="11" r="3.2" fill="#E0F2FE" filter="url(#glow3)"/>
+  <circle cx="37" cy="21" r="3" fill="#7DD3FC" filter="url(#glow3)"/>
+  <circle cx="91" cy="21" r="3" fill="#7DD3FC" filter="url(#glow3)"/>
+
+  <!-- Cobalt Exoskeleton Wing Guards -->
+  <path d="M36,52 L48,40 L48,68 L34,64 Z" fill="url(#cobalt3)" stroke="#FCD34D" stroke-width="1.5"/>
+  <path d="M92,52 L80,40 L80,68 L94,64 Z" fill="url(#cobalt3)" stroke="#FCD34D" stroke-width="1.5"/>
+
+  <!-- Head & Armored Abdomen -->
+  <ellipse cx="64" cy="48" rx="17" ry="15" fill="url(#bodyGrad3)" stroke="#1E3A8A" stroke-width="3.5"/>
+  <ellipse cx="64" cy="80" rx="24" ry="26" fill="url(#bodyGrad3)" stroke="#1E3A8A" stroke-width="4"/>
+  <!-- Dorsal cobalt carapace crest -->
+  <path d="M53,61 L64,55 L75,61 L72,73 L64,70 L56,73 Z" fill="url(#cobalt3)" stroke="#FDE047" stroke-width="1.2"/>
+
+  <!-- 3 Glowing Cyan-Blue Abdomen Stripes -->
+  <rect x="44" y="76" width="40" height="5.5" rx="2.5" fill="#38BDF8" stroke="#1E3A8A" stroke-width="1" filter="url(#glow3)"/>
+  <rect x="46" y="84.5" width="36" height="5.5" rx="2.5" fill="#60A5FA" stroke="#1E3A8A" stroke-width="1"/>
+  <rect x="51" y="93" width="26" height="5" rx="2.5" fill="#93C5FD" stroke="#1E3A8A" stroke-width="1"/>
+
+  <!-- Armored Combat Visor & Radiant Yellow Pupils -->
+  <path d="M44,36 Q64,28 84,36 L82,47 Q64,50 46,47 Z" fill="#172554" stroke="#38BDF8" stroke-width="1.8"/>
+  <circle cx="55" cy="40" r="7.5" fill="#2563EB" stroke="#93C5FD" stroke-width="1"/>
+  <circle cx="73" cy="40" r="7.5" fill="#2563EB" stroke="#93C5FD" stroke-width="1"/>
+  <circle cx="56" cy="40" r="3.6" fill="#FEF08A" filter="url(#glow3)"/>
+  <circle cx="72" cy="40" r="3.6" fill="#FEF08A" filter="url(#glow3)"/>
+</svg>

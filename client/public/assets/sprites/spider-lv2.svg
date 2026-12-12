@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="bodyGrad2" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFEA94"/>
+      <stop offset="65%" stop-color="#F5BD2E"/>
+      <stop offset="100%" stop-color="#B87700"/>
+    </radialGradient>
+    <linearGradient id="armorBlue2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A8FE0"/>
+      <stop offset="100%" stop-color="#1E4678"/>
+    </linearGradient>
+    <filter id="cyanGlow2" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Twin rear thruster jets -->
+  <ellipse cx="55" cy="108" rx="5" ry="9" fill="#38BDF8" opacity="0.7" filter="url(#cyanGlow2)"/>
+  <ellipse cx="73" cy="108" rx="5" ry="9" fill="#38BDF8" opacity="0.7" filter="url(#cyanGlow2)"/>
+
+  <!-- 8 Reinforced Articulated Legs with Cyan Joint Accents -->
+  <g fill="none" stroke="#6B4C06" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="50,44 39,30 47,11"/>
+    <polyline points="78,44 89,30 81,11"/>
+    <polyline points="46,56 28,46 17,29"/>
+    <polyline points="82,56 100,46 111,29"/>
+    <polyline points="44,72 26,74 17,96"/>
+    <polyline points="84,72 102,74 111,96"/>
+    <polyline points="48,88 36,99 33,118"/>
+    <polyline points="80,88 92,99 95,118"/>
+  </g>
+  <g fill="none" stroke="#D99B16" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="50,44 39,30 47,11"/>
+    <polyline points="78,44 89,30 81,11"/>
+    <polyline points="46,56 28,46 17,29"/>
+    <polyline points="82,56 100,46 111,29"/>
+    <polyline points="44,72 26,74 17,96"/>
+    <polyline points="84,72 102,74 111,96"/>
+    <polyline points="48,88 36,99 33,118"/>
+    <polyline points="80,88 92,99 95,118"/>
+  </g>
+  <!-- Cyan knuckle joints -->
+  <g fill="#38BDF8">
+    <circle cx="39" cy="30" r="2.8"/>
+    <circle cx="89" cy="30" r="2.8"/>
+    <circle cx="28" cy="46" r="2.8"/>
+    <circle cx="100" cy="46" r="2.8"/>
+    <circle cx="26" cy="74" r="2.6"/>
+    <circle cx="102" cy="74" r="2.6"/>
+  </g>
+
+  <!-- Twin Side Laser Turrets -->
+  <rect x="35" y="25" width="7" height="19" rx="3" fill="url(#armorBlue2)" stroke="#7DD3FC" stroke-width="1.2"/>
+  <rect x="86" y="25" width="7" height="19" rx="3" fill="url(#armorBlue2)" stroke="#7DD3FC" stroke-width="1.2"/>
+  <circle cx="38.5" cy="24" r="2.8" fill="#7DD3FC" filter="url(#cyanGlow2)"/>
+  <circle cx="89.5" cy="24" r="2.8" fill="#7DD3FC" filter="url(#cyanGlow2)"/>
+
+  <!-- Dual Cloud Sensor Antennae -->
+  <path d="M56,28 L52,13" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M72,28 L76,13" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="52" cy="12" r="3" fill="#7DD3FC" filter="url(#cyanGlow2)"/>
+  <circle cx="76" cy="12" r="3" fill="#7DD3FC" filter="url(#cyanGlow2)"/>
+
+  <!-- Twin Armored Mandibles -->
+  <path d="M56,35 L54,21 L62,26 Z" fill="#8C6207" stroke="#FCD34D" stroke-width="1"/>
+  <path d="M72,35 L74,21 L66,26 Z" fill="#8C6207" stroke="#FCD34D" stroke-width="1"/>
+
+  <!-- Shoulder Armor Plates -->
+  <path d="M44,50 L54,42 L54,60 L43,62 Z" fill="url(#armorBlue2)" stroke="#93C5FD" stroke-width="1.2"/>
+  <path d="M84,50 L74,42 L74,60 L85,62 Z" fill="url(#armorBlue2)" stroke="#93C5FD" stroke-width="1.2"/>
+
+  <!-- Head & Abdomen -->
+  <ellipse cx="64" cy="48" rx="16.5" ry="15" fill="url(#bodyGrad2)" stroke="#9A6800" stroke-width="3.5"/>
+  <ellipse cx="64" cy="80" rx="23" ry="25" fill="url(#bodyGrad2)" stroke="#9A6800" stroke-width="4"/>
+  <ellipse cx="64" cy="70" rx="12" ry="11" fill="#FFF4BD" opacity="0.4"/>
+
+  <!-- Upgraded Glowing Sky-Blue Stripes -->
+  <rect x="44" y="82" width="40" height="7" rx="3" fill="#38BDF8" stroke="#1E4678" stroke-width="1.2" filter="url(#cyanGlow2)"/>
+  <rect x="50" y="92" width="28" height="6" rx="3" fill="#60A5FA" stroke="#1E4678" stroke-width="1.2"/>
+
+  <!-- Visor-Framed Blue Eyes with Bright Yellow Pupils -->
+  <rect x="45" y="32" width="38" height="16" rx="8" fill="#1D3E66" stroke="#7DD3FC" stroke-width="1.4"/>
+  <circle cx="55.5" cy="40" r="7.5" fill="#3B82F6"/>
+  <circle cx="72.5" cy="40" r="7.5" fill="#3B82F6"/>
+  <circle cx="56.5" cy="39.5" r="3.4" fill="#FEF08A" filter="url(#cyanGlow2)"/>
+  <circle cx="71.5" cy="39.5" r="3.4" fill="#FEF08A" filter="url(#cyanGlow2)"/>
+</svg>
