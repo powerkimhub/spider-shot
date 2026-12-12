@@ -139,7 +139,8 @@ After each boss clear, choose 1 of 3 randomly offered modules to customize your 
 ```
 - `-host`: Bind address (default `0.0.0.0`)
 - `-port`: Listen port (default `10241`, also configurable via `PORT` environment variable)
-- `-data`: Persistent JSON leaderboard file path (survives restarts)
+- `-data`: Persistent JSON leaderboard file path (survives restarts; retains top 5,000 IDs)
+- `-cors-origin`: Optional explicit CORS origin header (disabled by default for same-origin security)
 - `-open`: Automatically open the game URL in the default browser on startup
 
 ### FAQ

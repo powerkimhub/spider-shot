@@ -29,6 +29,7 @@ func main() {
 	port := flag.Int("port", defaultPort, "HTTP server listen port")
 	host := flag.String("host", "0.0.0.0", "HTTP server bind address")
 	dataFile := flag.String("data", filepath.Join("data", "leaderboard.json"), "Path to persistent leaderboard JSON file")
+	corsOrigin := flag.String("cors-origin", "", "Optional explicit CORS Allow-Origin header (disabled by default for same-origin security)")
 	openBrowser := flag.Bool("open", false, "Open the game automatically in the default browser")
 	flag.Parse()
 
@@ -42,13 +43,20 @@ func main() {
 		log.Fatalf("failed to load embedded web assets: %v", err)
 	}
 
-	handler := buildRouter(store, webFS)
+	handler := buildRouterWithOptions(store, webFS, routerOptions{
+		corsOrigin: *corsOrigin,
+		limiter:    newIPRateLimiter(defaultScoreRateLimit, defaultScoreRateWindow),
+	})
 	addr := fmt.Sprintf("%s:%d", *host, *port)
 
 	srv := &http.Server{
 		Addr:              addr,
 		Handler:           handler,
 		ReadHeaderTimeout: 10 * time.Second,
+		ReadTimeout:       15 * time.Second,
+		WriteTimeout:      15 * time.Second,
+		IdleTimeout:       60 * time.Second,
+		MaxHeaderBytes:    1 << 16,
 	}
 
 	localURL := fmt.Sprintf("http://localhost:%d", *port)
@@ -73,8 +81,23 @@ func main() {
 	}
 }
 
+type routerOptions struct {
+	corsOrigin string
+	limiter    *ipRateLimiter
+}
+
 func buildRouter(store *LeaderboardStore, webFS fs.FS) http.Handler {
+	return buildRouterWithOptions(store, webFS, routerOptions{
+		limiter: newIPRateLimiter(defaultScoreRateLimit, defaultScoreRateWindow),
+	})
+}
+
+func buildRouterWithOptions(store *LeaderboardStore, webFS fs.FS, opts routerOptions) http.Handler {
 	mux := http.NewServeMux()
+	limiter := opts.limiter
+	if limiter == nil {
+		limiter = newIPRateLimiter(defaultScoreRateLimit, defaultScoreRateWindow)
+	}
 
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]any{
@@ -97,6 +120,12 @@ func buildRouter(store *LeaderboardStore, webFS fs.FS) http.Handler {
 	})
 
 	mux.HandleFunc("POST /api/scores", func(w http.ResponseWriter, r *http.Request) {
+		if !limiter.Allow(clientIP(r), time.Now()) {
+			w.Header().Set("Retry-After", "60")
+			writeJSON(w, http.StatusTooManyRequests, map[string]string{"error": "too many score submissions, please try again shortly"})
+			return
+		}
+
 		r.Body = http.MaxBytesReader(w, r.Body, 8192)
 		var sub ScoreSubmission
 		dec := json.NewDecoder(r.Body)
@@ -108,11 +137,12 @@ func buildRouter(store *LeaderboardStore, webFS fs.FS) http.Handler {
 
 		res, err := store.Submit(sub)
 		if err != nil {
-			status := http.StatusInternalServerError
 			if errors.Is(err, ErrInvalidPlayerID) || errors.Is(err, ErrInvalidScore) {
-				status = http.StatusBadRequest
+				writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
+				return
 			}
-			writeJSON(w, status, map[string]string{"error": err.Error()})
+			log.Printf("score submission internal error: %v", err)
+			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "internal server error"})
 			return
 		}
 		writeJSON(w, http.StatusOK, res)
@@ -145,20 +175,7 @@ func buildRouter(store *LeaderboardStore, webFS fs.FS) http.Handler {
 		fileServer.ServeHTTP(w, r)
 	}))
 
-	return withCORS(mux)
-}
-
-func withCORS(next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Access-Control-Allow-Origin", "*")
-		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-		w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
-		if r.Method == http.MethodOptions {
-			w.WriteHeader(http.StatusNoContent)
-			return
-		}
-		next.ServeHTTP(w, r)
-	})
+	return withSecurityHeaders(mux, opts.corsOrigin)
 }
 
 func writeJSON(w http.ResponseWriter, status int, payload any) {

@@ -138,7 +138,8 @@ npx cap open android  # 또는 npx cap open ios
   -open
 ```
 - `-port`: 대기 포트 변경 (환경변수 `PORT`도 지원)
-- `-data`: 랭킹 JSON 파일 저장 경로 지정 (서버 재시작 후에도 기록 영구 유지)
+- `-data`: 랭킹 JSON 파일 저장 경로 지정 (서버 재시작 후에도 영구 유지, 상위 5,000개 ID 상한 유지)
+- `-cors-origin`: 필요 시 명시적 CORS Origin 허용 헤더 지정 (기본 비활성화 — 동일 출처 보안)
 - `-open`: 서버 시작 시 기본 브라우저 자동 실행
 
 ### 자주 묻는 질문 (FAQ)

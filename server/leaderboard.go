@@ -19,6 +19,8 @@ var (
 	ErrPlayerNotFound  = errors.New("player not found")
 )
 
+const defaultMaxLeaderboardRecords = 5000
+
 // validIDPattern allows ASCII letters, digits, Hangul syllables/jamo, underscore, and hyphen.
 var validIDPattern = regexp.MustCompile(`^[A-Za-z0-9가-힣ㄱ-ㅎㅏ-ㅣ_-]{2,16}$`)
 
@@ -66,15 +68,17 @@ type LeaderboardResponse struct {
 }
 
 type LeaderboardStore struct {
-	mu       sync.RWMutex
-	filePath string
-	records  map[string]*PlayerRecord
+	mu         sync.RWMutex
+	filePath   string
+	maxRecords int
+	records    map[string]*PlayerRecord
 }
 
 func NewLeaderboardStore(filePath string) (*LeaderboardStore, error) {
 	store := &LeaderboardStore{
-		filePath: filePath,
-		records:  make(map[string]*PlayerRecord),
+		filePath:   filePath,
+		maxRecords: defaultMaxLeaderboardRecords,
+		records:    make(map[string]*PlayerRecord),
 	}
 	if err := store.load(); err != nil {
 		return nil, err
@@ -98,13 +102,18 @@ func validateSubmission(sub ScoreSubmission) error {
 	if sub.LevelReached < 1 || sub.LevelReached > 99 {
 		return ErrInvalidScore
 	}
-	if sub.SpiderLevel < 1 || sub.SpiderLevel > 5 {
+	if sub.SpiderLevel < 1 || sub.SpiderLevel > 5 || sub.SpiderLevel > sub.LevelReached {
 		return ErrInvalidScore
 	}
 	if sub.MaxCombo < 0 || sub.MaxCombo > 100_000 || sub.GrazeCount < 0 || sub.GrazeCount > 100_000 {
 		return ErrInvalidScore
 	}
 	if sub.DurationSec < 0 || sub.DurationSec > 86_400 {
+		return ErrInvalidScore
+	}
+	// Guard against blatant synthetic score payloads while staying generous for legitimate high-combo runs.
+	maxPlausibleScore := 30_000 + sub.DurationSec*20_000
+	if sub.Score > maxPlausibleScore {
 		return ErrInvalidScore
 	}
 	return nil
@@ -163,6 +172,15 @@ func (s *LeaderboardStore) Submit(sub ScoreSubmission) (ScoreSubmitResponse, err
 			existing.GrazeCount = sub.GrazeCount
 			existing.DurationSec = sub.DurationSec
 			existing.UpdatedAt = now
+		}
+	}
+
+	// Enforce bounded storage capacity by retaining the top maxRecords entries.
+	if s.maxRecords > 0 && len(s.records) > s.maxRecords {
+		rankedTrim := s.sortedLocked()
+		for i := s.maxRecords; i < len(rankedTrim); i++ {
+			evictKey := strings.ToLower(rankedTrim[i].PlayerID)
+			delete(s.records, evictKey)
 		}
 	}
 
