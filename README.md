@@ -5,7 +5,7 @@
 **SpiderShot** is a **web/PWA-based cross-platform** (Windows, macOS, Android, and iOS browsers & home-screen apps) arcade roguelite bullet-hell shoot-'em-up starring **[CB-Spider](https://github.com/cloud-barista/cb-spider)**, the open-source multi-cloud integration framework.
 
 - **Concept Origin & Developer Project**: [CB-Spider GitHub (https://github.com/cloud-barista/cb-spider)](https://github.com/cloud-barista/cb-spider)
-- **Built With**: Game scenario designed and developed with **Google Antigravity**.
+- **Built With**: Game scenario designed and developed with **Google Antigravity** (model: **Gemini 4 Neon**).
 - **Platform Scope**: Standalone Go binaries (`windows-amd64`, `macos-arm64`, `macos-amd64`, `linux-amd64`) host the embedded web/PWA client and live ID leaderboard API. Desktop and mobile (Android/iOS) users play via browser or install as a full-screen PWA. Native `.apk`/`.ipa` mobile packages are not built by default and can be packaged optionally using [`client/capacitor.config.ts`](./client/capacitor.config.ts).
 
 ---
