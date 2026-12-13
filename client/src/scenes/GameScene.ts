@@ -1852,7 +1852,7 @@ export class GameScene extends Phaser.Scene {
 
     // 1. Dynamic plasma thruster flames behind CB-Spider
     const flicker = 0.78 + Math.sin(this.time.now * 0.045) * 0.22;
-    const baseY = this.player.y + 20 * (this.evolution.displayScale / 0.36);
+    const baseY = this.player.y + 22 * (this.evolution.displayScale / 0.41);
     const plumeH = (9 + this.evolution.level * 2.4) * flicker;
     this.worldFxGraphics.fillStyle(this.evolution.accentColor, 0.55);
     this.worldFxGraphics.fillTriangle(
