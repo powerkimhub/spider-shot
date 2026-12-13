@@ -34,9 +34,28 @@ export interface TranslationBundle {
   idErrEmpty: string;
   idErrInvalid: string;
   btnStart: string;
+  btnDemo: string;
   btnRanking: string;
   soundOn: string;
   soundOff: string;
+
+  // Intro & Live Auto-Play Demo
+  demoIntroTitle: string;
+  demoSlide1Title: string;
+  demoSlide1Desc: string;
+  demoSlide2Title: string;
+  demoSlide2Desc: string;
+  demoSlide3Title: string;
+  demoSlide3Desc: string;
+  demoNextBtn: string;
+  demoStartAutoBtn: string;
+  demoSkipBtn: string;
+  demoBannerBadge: string;
+  demoPlayNowBtn: string;
+  demoBackBtn: string;
+  demoEvoToast: (lv: number) => string;
+  demoCompleteTitle: string;
+  demoCompleteDesc: string;
   liveTop3: string;
   loadingRanking: string;
   noRankingYet: string;
@@ -119,9 +138,26 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     idErrEmpty: '플레이어 ID를 입력하세요.',
     idErrInvalid: 'ID는 2~16자의 영문, 숫자, 한글, _, - 만 사용할 수 있습니다.',
     btnStart: '🚀 출격 시작',
+    btnDemo: '🎬 게임 소개 & 자동 데모',
     btnRanking: '🏆 ID별 랭킹',
     soundOn: '🔊 사운드 ON',
     soundOff: '🔇 사운드 OFF',
+    demoIntroTitle: '🎬 SpiderShot 소개',
+    demoSlide1Title: '1. 멀티 클라우드 수호전',
+    demoSlide1Desc: '오픈소스 수호자 CB-Spider가 되어 독점 AI MONOLITH-ZERO의 침공을 막아내는 세로형 탄막 슈팅 게임입니다.',
+    demoSlide2Title: '2. 레벨 클리어 진화 (Lv.1 ➔ Lv.5)',
+    demoSlide2Desc: '스테이지 보스를 격파할 때마다 CB-Spider 아이콘이 더 강력한 외형·무기·궤도 드론으로 진화하고 강화 카드를 선택합니다.',
+    demoSlide3Title: '3. 코어 회피 · GRAZE · 거미줄 EMP',
+    demoSlide3Desc: '자동 사격 중 탄막을 아슬아슬하게 스치면(GRAZE) 게이지가 차오르며, WEB-PULSE EMP로 모든 적 탄막을 보석으로 바꿉니다!',
+    demoNextBtn: '다음 ➔',
+    demoStartAutoBtn: '▶ AI 자동 플레이 보기',
+    demoSkipBtn: '바로 데모 보기',
+    demoBannerBadge: 'AUTO DEMO · 랭킹 미반영',
+    demoPlayNowBtn: '🚀 직접 플레이하기',
+    demoBackBtn: '타이틀로',
+    demoEvoToast: (lv) => `⚡ DEMO 진화! Lv.${lv}`,
+    demoCompleteTitle: '🎬 데모 시연 완료!',
+    demoCompleteDesc: '이제 플레이어 ID를 입력하고 실제 1위에 도전해 보세요!',
     liveTop3: 'LIVE TOP 3 RANKING',
     loadingRanking: '랭킹 불러오는 중...',
     noRankingYet: '아직 등록된 기록이 없습니다. 첫 1위에 도전하세요!',
@@ -218,9 +254,26 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     idErrEmpty: 'Please enter a Player ID.',
     idErrInvalid: 'ID must be 2–16 chars using letters, digits, Korean, _, or -.',
     btnStart: '🚀 Launch Mission',
+    btnDemo: '🎬 Game Intro & Auto Demo',
     btnRanking: '🏆 Leaderboard',
     soundOn: '🔊 Sound ON',
     soundOff: '🔇 Sound OFF',
+    demoIntroTitle: '🎬 About SpiderShot',
+    demoSlide1Title: '1. Defend the Multi-Cloud Mesh',
+    demoSlide1Desc: 'Pilot open-source guardian CB-Spider against rogue monopoly AI MONOLITH-ZERO in fast vertical bullet-hell action.',
+    demoSlide2Title: '2. Level-Clear Evolution (Lv.1 ➔ Lv.5)',
+    demoSlide2Desc: 'Every boss victory evolves CB-Spider’s icon, weapon spread, and orbital drones — plus a 3-choice roguelite upgrade draft.',
+    demoSlide3Title: '3. Core Dodge · GRAZE · Web-Pulse EMP',
+    demoSlide3Desc: 'Auto-fire lets you focus on dodging. Skim bullets (GRAZE) to charge WEB-PULSE EMP and convert enemy bullets into score gems!',
+    demoNextBtn: 'Next ➔',
+    demoStartAutoBtn: '▶ Watch AI Auto-Play',
+    demoSkipBtn: 'Skip to Demo',
+    demoBannerBadge: 'AUTO DEMO · Unranked',
+    demoPlayNowBtn: '🚀 Play Now',
+    demoBackBtn: 'Title',
+    demoEvoToast: (lv) => `⚡ DEMO EVOLUTION! Lv.${lv}`,
+    demoCompleteTitle: '🎬 Demo Complete!',
+    demoCompleteDesc: 'Ready to pilot CB-Spider yourself and climb the live ID leaderboard?',
     liveTop3: 'LIVE TOP 3 RANKING',
     loadingRanking: 'Loading rankings...',
     noRankingYet: 'No scores yet. Claim the #1 spot!',
@@ -317,9 +370,26 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     idErrEmpty: '请输入玩家 ID。',
     idErrInvalid: 'ID 需为 2~16 位字母、数字、韩文、_ 或 -。',
     btnStart: '🚀 开始出击',
+    btnDemo: '🎬 游戏介绍与自动演示',
     btnRanking: '🏆 ID 排行榜',
     soundOn: '🔊 音效 开',
     soundOff: '🔇 音效 关',
+    demoIntroTitle: '🎬 SpiderShot 简介',
+    demoSlide1Title: '1. 多云网络防卫战',
+    demoSlide1Desc: '操控开源守护者 CB-Spider，迎击垄断 AI MONOLITH-ZERO 的纵版弹幕射击游戏。',
+    demoSlide2Title: '2. 通关进化系统 (Lv.1 ➔ Lv.5)',
+    demoSlide2Desc: '每击败关卡 Boss，CB-Spider 图标与火力都会强力进化，并可从 3 张强化卡中任选 1 张构建流派。',
+    demoSlide3Title: '3. 核心闪避 · 擦弹 · 蛛网 EMP',
+    demoSlide3Desc: '自动射击专注走位！擦弹(GRAZE)快速充能，释放 WEB-PULSE EMP 将全屏敌弹转化为高分宝石！',
+    demoNextBtn: '下一步 ➔',
+    demoStartAutoBtn: '▶ 观看 AI 自动演示',
+    demoSkipBtn: '直接观看演示',
+    demoBannerBadge: '自动演示 · 不计入排名',
+    demoPlayNowBtn: '🚀 立即亲自游玩',
+    demoBackBtn: '主界面',
+    demoEvoToast: (lv) => `⚡ 演示进化！Lv.${lv}`,
+    demoCompleteTitle: '🎬 自动演示结束！',
+    demoCompleteDesc: '现在就输入玩家 ID，亲自挑战实时排行榜第一名吧！',
     liveTop3: '实时 TOP 3 排名',
     loadingRanking: '正在加载排行榜...',
     noRankingYet: '暂无记录，快来冲击第一名！',
@@ -416,9 +486,26 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     idErrEmpty: 'プレイヤー ID を入力してください。',
     idErrInvalid: 'IDは2〜16文字の英数字・韓国語・_・- のみ使用できます。',
     btnStart: '🚀 出撃スタート',
+    btnDemo: '🎬 ゲーム紹介＆自動デモ',
     btnRanking: '🏆 ID別ランキング',
     soundOn: '🔊 サウンド ON',
     soundOff: '🔇 サウンド OFF',
+    demoIntroTitle: '🎬 SpiderShot ガイド',
+    demoSlide1Title: '1. マルチクラウド防衛戦',
+    demoSlide1Desc: 'オープンソース守護者 CB-Spider を操作し、独占AI MONOLITH-ZERO を撃退する縦スクロール弾幕シューティング！',
+    demoSlide2Title: '2. レベル進化 (Lv.1 ➔ Lv.5)',
+    demoSlide2Desc: 'ボス撃破ごとに CB-Spider のアイコンと武装が大幅進化！さらに3択アップグレードカードでビルドを構築できます。',
+    demoSlide3Title: '3. コア回避・グレイズ・EMP',
+    demoSlide3Desc: 'オート射撃で回避に集中！弾をかすめて(GRAZE)ゲージを溜め、WEB-PULSE EMP で敵弾をすべてスコア宝石に変換！',
+    demoNextBtn: '次へ ➔',
+    demoStartAutoBtn: '▶ AI自動プレイを見る',
+    demoSkipBtn: 'すぐデモ再生',
+    demoBannerBadge: 'AUTO DEMO・ランキング対象外',
+    demoPlayNowBtn: '🚀 今すぐプレイ',
+    demoBackBtn: 'タイトルへ',
+    demoEvoToast: (lv) => `⚡ DEMO進化！Lv.${lv}`,
+    demoCompleteTitle: '🎬 デモ再生完了！',
+    demoCompleteDesc: 'プレイヤーIDを入力してリアルタイムランキング1位に挑戦しましょう！',
     liveTop3: 'LIVE TOP 3 RANKING',
     loadingRanking: 'ランキング読込中...',
     noRankingYet: 'まだ記録がありません。最初の1位を目指そう！',
@@ -516,9 +603,26 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     idErrEmpty: 'Pangngaasi ta isuratmo ti ID ti agay-ayam.',
     idErrInvalid: 'Ti ID ket masapul a 2–16 a letra, numero, Koreano, _, wenno - laeng.',
     btnStart: '🚀 Irugi ti Mision',
+    btnDemo: '🎬 Pakabuklan ken Auto Demo',
     btnRanking: '🏆 Ranggo babaen ti ID',
     soundOn: '🔊 Uni ON',
     soundOff: '🔇 Uni OFF',
+    demoIntroTitle: '🎬 Maipapan iti SpiderShot',
+    demoSlide1Title: '1. Salakniban ti Multi-Cloud',
+    demoSlide1Desc: 'Agsakayka ken CB-Spider tapno labanan ti dakes nga AI a MONOLITH-ZERO iti napardas a panagpaltog!',
+    demoSlide2Title: '2. Panagbalin a Napigpigsa (Lv.1 ➔ Lv.5)',
+    demoSlide2Desc: 'Tunggal maabakmo ti boss, umadu ti pigsa ken agbaliw ti porma ni CB-Spider, ken makapilika iti 1 a modyul.',
+    demoSlide3Title: '3. Lisian ti Bala · GRAZE · EMP',
+    demoSlide3Desc: 'Automatiko ti paltog! Ti asideg a pananglisia (GRAZE) ket mangkarga iti WEB-PULSE EMP a mangbalin kadagiti bala a puntos!',
+    demoNextBtn: 'Sumaruno ➔',
+    demoStartAutoBtn: '▶ Buyaen ti AI Auto-Play',
+    demoSkipBtn: 'Dagus a Demo',
+    demoBannerBadge: 'AUTO DEMO · Di Mairaman iti Ranggo',
+    demoPlayNowBtn: '🚀 Agay-ayam Ita',
+    demoBackBtn: 'Umuna',
+    demoEvoToast: (lv) => `⚡ DEMO A PANAGBALIW! Lv.${lv}`,
+    demoCompleteTitle: '🎬 Nalpas ti Demo!',
+    demoCompleteDesc: 'Isuratmo ti ID-mo ket padasem nga agbalin a #1 iti ranggo!',
     liveTop3: 'AGDAMA A TOP 3 A RANGGO',
     loadingRanking: 'Agkarkarga ti ranggo...',
     noRankingYet: 'Awan pay nailista a rekord. Agbalinka a #1!',

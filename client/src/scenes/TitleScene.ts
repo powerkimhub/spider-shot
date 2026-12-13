@@ -40,7 +40,17 @@ export class TitleScene extends Phaser.Scene {
   private openMenu(): void {
     overlayManager.showTitleMenu({
       onStart: (playerId) => {
-        this.scene.start('GameScene', { playerId });
+        this.scene.start('GameScene', { playerId, demoMode: false });
+      },
+      onOpenDemo: (draftPlayerId) => {
+        overlayManager.showDemoIntroBriefing({
+          onStartAutoPlay: () => {
+            this.scene.start('GameScene', { playerId: draftPlayerId, demoMode: true });
+          },
+          onCancel: () => {
+            this.openMenu();
+          },
+        });
       },
       onOpenLeaderboard: (currentPlayerId) => {
         overlayManager.showLeaderboardModal(currentPlayerId, () => {

@@ -328,3 +328,66 @@ body {
 .lang-select:focus {
   border-color: #fde047;
 }
+
+.btn-demo {
+  background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+  color: #f8fafc;
+  box-shadow: 0 5px 18px rgba(56, 189, 248, 0.28);
+}
+
+.demo-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+.demo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.35);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.demo-dot.active {
+  width: 24px;
+  background: #fde047;
+}
+
+.demo-hud-bar {
+  position: fixed;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 440px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.demo-pill {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(9, 17, 36, 0.88);
+  border: 1.5px solid rgba(250, 204, 21, 0.7);
+  color: #fde047;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.demo-hud-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.demo-mini-btn {
+  padding: 10px 12px;
+  font-size: 13px;
+}

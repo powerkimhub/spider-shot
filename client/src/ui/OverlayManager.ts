@@ -61,6 +61,8 @@ export interface RunSummary {
 }
 
 class OverlayManager {
+  private demoSlideTimer: number | null = null;
+
   private get root(): HTMLElement {
     const el = document.getElementById('ui-overlay');
     if (!el) {
@@ -70,6 +72,10 @@ class OverlayManager {
   }
 
   public clear(): void {
+    if (this.demoSlideTimer !== null) {
+      window.clearTimeout(this.demoSlideTimer);
+      this.demoSlideTimer = null;
+    }
     this.root.innerHTML = '';
   }
 
@@ -92,6 +98,7 @@ class OverlayManager {
   public showTitleMenu(
     callbacks: {
       onStart: (playerId: string) => void;
+      onOpenDemo: (draftPlayerId: string) => void;
       onOpenLeaderboard: (currentPlayerId: string) => void;
     },
     draftInputId?: string
@@ -138,6 +145,9 @@ class OverlayManager {
           <button id="btn-start-mission" class="btn btn-primary" type="button">${escapeHtml(tr.btnStart)}</button>
         </div>
         <div class="btn-row">
+          <button id="btn-start-demo" class="btn btn-demo" type="button">${escapeHtml(tr.btnDemo)}</button>
+        </div>
+        <div class="btn-row">
           <button id="btn-open-ranking" class="btn btn-secondary" type="button">${escapeHtml(tr.btnRanking)}</button>
           <button id="btn-toggle-sound" class="btn btn-ghost" type="button">${escapeHtml(mutedLabel)}</button>
         </div>
@@ -165,6 +175,7 @@ class OverlayManager {
     const inputEl = document.getElementById('player-id-input') as HTMLInputElement;
     const errorEl = document.getElementById('id-error') as HTMLElement;
     const startBtn = document.getElementById('btn-start-mission') as HTMLButtonElement;
+    const demoBtn = document.getElementById('btn-start-demo') as HTMLButtonElement;
     const rankBtn = document.getElementById('btn-open-ranking') as HTMLButtonElement;
     const soundBtn = document.getElementById('btn-toggle-sound') as HTMLButtonElement;
 
@@ -192,6 +203,15 @@ class OverlayManager {
     };
 
     startBtn.addEventListener('click', tryStart);
+    demoBtn.addEventListener('click', () => {
+      soundEngine.unlock();
+      soundEngine.playUiClick();
+      const cleanId = inputEl.value.trim();
+      if (cleanId && !validatePlayerId(cleanId)) {
+        this.savePlayerId(cleanId);
+      }
+      callbacks.onOpenDemo(cleanId || this.getSavedPlayerId());
+    });
     inputEl.addEventListener('keydown', (ev) => {
       if (ev.key === 'Enter') {
         tryStart();
@@ -616,6 +636,202 @@ class OverlayManager {
         const msg = err instanceof Error ? err.message : curTr.serverConnectFail;
         box.textContent = curTr.rankSubmitFail(msg);
       });
+  }
+
+  public showDemoIntroBriefing(callbacks: {
+    onStartAutoPlay: () => void;
+    onCancel: () => void;
+  }): void {
+    const tr = t();
+    let slideIndex = 0;
+
+    const evoStripHtml = SPIDER_EVOLUTIONS.map(
+      (evo) => `
+        <div class="evo-chip">
+          <img src="${evo.spriteUrl}" alt="Lv.${evo.level}" />
+          <span style="color:${evo.accentHex};font-weight:800;">Lv.${evo.level}</span>
+        </div>
+      `
+    ).join('');
+
+    const slides = [
+      {
+        title: tr.demoSlide1Title,
+        desc: tr.demoSlide1Desc,
+        visual: `
+          <div style="display:flex;align-items:center;justify-content:center;gap:18px;padding:12px 0;">
+            <img src="./assets/sprites/spider-lv1.svg" alt="CB-Spider" style="width:76px;height:76px;filter:drop-shadow(0 0 12px #facc15);" />
+            <span style="font-size:22px;color:#fb7185;font-weight:900;">VS</span>
+            <img src="./assets/sprites/boss-singularity.svg" alt="MONOLITH-ZERO" style="width:94px;height:68px;filter:drop-shadow(0 0 12px #f43f5e);" />
+          </div>
+        `,
+      },
+      {
+        title: tr.demoSlide2Title,
+        desc: tr.demoSlide2Desc,
+        visual: `<div class="evo-strip" style="margin:6px 0;">${evoStripHtml}</div>`,
+      },
+      {
+        title: tr.demoSlide3Title,
+        desc: tr.demoSlide3Desc,
+        visual: `
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0;font-size:11px;font-weight:800;text-align:center;">
+            <div style="padding:10px 8px;border-radius:10px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;">⚡ AUTO-FIRE</div>
+            <div style="padding:10px 8px;border-radius:10px;background:rgba(250,204,21,0.14);border:1px solid rgba(250,204,21,0.4);color:#fde047;">🎯 6px CORE · GRAZE</div>
+            <div style="padding:10px 8px;border-radius:10px;background:rgba(192,132,252,0.14);border:1px solid rgba(192,132,252,0.4);color:#e9d5ff;">🕸 WEB-PULSE EMP</div>
+            <div style="padding:10px 8px;border-radius:10px;background:rgba(74,222,128,0.14);border:1px solid rgba(74,222,128,0.4);color:#86efac;">🏆 LIVE ID RANK</div>
+          </div>
+        `,
+      },
+    ];
+
+    const renderSlide = () => {
+      if (this.demoSlideTimer !== null) {
+        window.clearTimeout(this.demoSlideTimer);
+        this.demoSlideTimer = null;
+      }
+      const cur = slides[slideIndex];
+      const isLast = slideIndex === slides.length - 1;
+      const dotsHtml = slides
+        .map(
+          (_, idx) =>
+            `<span class="demo-dot ${idx === slideIndex ? 'active' : ''}"></span>`
+        )
+        .join('');
+
+      this.root.innerHTML = `
+        <div class="overlay-card" role="dialog" aria-label="SpiderShot Game Introduction">
+          <h2 class="overlay-title">${escapeHtml(tr.demoIntroTitle)}</h2>
+          <div class="demo-dots">${dotsHtml}</div>
+          <div style="margin:10px 0 6px;font-size:15px;font-weight:800;color:#fde047;text-align:center;">
+            ${escapeHtml(cur.title)}
+          </div>
+          ${cur.visual}
+          <p style="font-size:13px;line-height:1.6;color:#e2e8f0;text-align:center;margin:10px 0 14px;">
+            ${escapeHtml(cur.desc)}
+          </p>
+          <div class="btn-row">
+            <button id="btn-demo-next" class="btn btn-primary" type="button">
+              ${escapeHtml(isLast ? tr.demoStartAutoBtn : tr.demoNextBtn)}
+            </button>
+          </div>
+          <div class="btn-row">
+            ${
+              isLast
+                ? ''
+                : `<button id="btn-demo-skip" class="btn btn-secondary" type="button">${escapeHtml(tr.demoSkipBtn)}</button>`
+            }
+            <button id="btn-demo-cancel" class="btn btn-ghost" type="button">${escapeHtml(tr.btnClose)}</button>
+          </div>
+        </div>
+      `;
+
+      const launchAutoPlay = () => {
+        soundEngine.playUiClick();
+        this.clear();
+        callbacks.onStartAutoPlay();
+      };
+
+      document.getElementById('btn-demo-next')?.addEventListener('click', () => {
+        soundEngine.playUiClick();
+        if (isLast) {
+          launchAutoPlay();
+        } else {
+          slideIndex += 1;
+          renderSlide();
+        }
+      });
+
+      document.getElementById('btn-demo-skip')?.addEventListener('click', launchAutoPlay);
+
+      document.getElementById('btn-demo-cancel')?.addEventListener('click', () => {
+        soundEngine.playUiClick();
+        this.clear();
+        callbacks.onCancel();
+      });
+
+      // Automatically advance briefing slides and start AI Auto-Play without requiring clicks.
+      this.demoSlideTimer = window.setTimeout(() => {
+        if (slideIndex < slides.length - 1) {
+          slideIndex += 1;
+          renderSlide();
+        } else {
+          this.clear();
+          callbacks.onStartAutoPlay();
+        }
+      }, 3600);
+    };
+
+    renderSlide();
+  }
+
+  public showDemoControlBar(callbacks: {
+    onPlayNow: () => void;
+    onBackToTitle: () => void;
+  }): void {
+    const tr = t();
+    this.clear();
+    this.root.innerHTML = `
+      <div class="demo-hud-bar" role="region" aria-label="Auto Demo Controls">
+        <div class="demo-pill">🎬 ${escapeHtml(tr.demoBannerBadge)}</div>
+        <div class="demo-hud-actions">
+          <button id="btn-demo-play-now" class="btn btn-primary demo-mini-btn" type="button">${escapeHtml(tr.demoPlayNowBtn)}</button>
+          <button id="btn-demo-exit" class="btn btn-ghost demo-mini-btn" type="button">${escapeHtml(tr.demoBackBtn)}</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('btn-demo-play-now')?.addEventListener('click', () => {
+      soundEngine.playUiClick();
+      this.clear();
+      callbacks.onPlayNow();
+    });
+
+    document.getElementById('btn-demo-exit')?.addEventListener('click', () => {
+      soundEngine.playUiClick();
+      this.clear();
+      callbacks.onBackToTitle();
+    });
+  }
+
+  public showDemoCompleteModal(callbacks: {
+    onPlayNow: () => void;
+    onReplayDemo: () => void;
+    onBackToTitle: () => void;
+  }): void {
+    const tr = t();
+    this.clear();
+    this.root.innerHTML = `
+      <div class="overlay-card" role="dialog" aria-label="Demo Complete">
+        <h2 class="overlay-title">${escapeHtml(tr.demoCompleteTitle)}</h2>
+        <p class="overlay-subtitle" style="font-size:13px;color:#e2e8f0;margin-top:8px;">
+          ${escapeHtml(tr.demoCompleteDesc)}
+        </p>
+        <div class="btn-row">
+          <button id="btn-demo-done-play" class="btn btn-primary" type="button">${escapeHtml(tr.demoPlayNowBtn)}</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-demo-replay" class="btn btn-secondary" type="button">🔁 ${escapeHtml(tr.demoStartAutoBtn)}</button>
+          <button id="btn-demo-done-title" class="btn btn-ghost" type="button">${escapeHtml(tr.demoBackBtn)}</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('btn-demo-done-play')?.addEventListener('click', () => {
+      soundEngine.playUiClick();
+      this.clear();
+      callbacks.onPlayNow();
+    });
+    document.getElementById('btn-demo-replay')?.addEventListener('click', () => {
+      soundEngine.playUiClick();
+      this.clear();
+      callbacks.onReplayDemo();
+    });
+    document.getElementById('btn-demo-done-title')?.addEventListener('click', () => {
+      soundEngine.playUiClick();
+      this.clear();
+      callbacks.onBackToTitle();
+    });
   }
 }
 

@@ -15,6 +15,7 @@
 - **ID별 실시간 랭킹 시스템**: Go 1.25 단일 바이너리 서버(`embed.FS` + 원자적 JSON 영속화)가 게임 웹/PWA와 REST 랭킹 API를 함께 제공합니다.
 - **라이선스 이슈 없는 100% 오픈소스 스택**: Phaser 3 (MIT), TypeScript (Apache-2.0), Vite/Vitest (MIT), Go 1.25 (BSD-3-Clause), 자체 제작 SVG 및 Web Audio 신스.
 - **다국어 지원**: 한국어(기본), English, 中文, 日本語, 필리핀 일로카노어(Ilokano) 실시간 전환 지원.
+- **게임 소개 & 자동 플레이 데모**: 3단계 게임 소개 브리핑 후, 실제 게임 엔진에서 AI가 Lv.1→Lv.5 진화·탄막 회피·거미줄 EMP를 시연하는 자동 데모 모드 제공(랭킹 미반영).
 
 ## 빠른 시작
 ```bash

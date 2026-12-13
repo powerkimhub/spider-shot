@@ -1,13 +1,15 @@
 import Phaser from 'phaser';
-import { submitScore } from '../api/leaderboard';
+import { submitScore, validatePlayerId } from '../api/leaderboard';
 import {
   GAME_HEIGHT,
   GAME_WIDTH,
   OVERDRIVE_DURATION_MS,
   OVERDRIVE_MAX,
+  PLAYER_BOUNDS,
   PLAYER_CORE_RADIUS,
   PLAYER_GRAZE_RADIUS,
   PLAYER_INVULN_MS,
+  PLAYER_MAX_SPEED,
 } from '../config/constants';
 import { getEvolutionForLevel, SpiderEvolution } from '../config/evolutions';
 import {
@@ -24,6 +26,7 @@ import {
   UpgradeModifiers,
 } from '../config/upgrades';
 import { t } from '../i18n/translations';
+import { computeDemoAutopilot } from '../systems/DemoAutopilot';
 import { InputController } from '../systems/InputController';
 import { ScoreSystem } from '../systems/ScoreSystem';
 import { soundEngine } from '../systems/SoundEngine';
@@ -130,6 +133,9 @@ interface BgStreak {
 
 export class GameScene extends Phaser.Scene {
   private playerId = 'SpiderPilot';
+  private demoMode = false;
+  private demoEvoStep = 1;
+  private demoElapsedMs = 0;
   private currentLevel = 1;
   private scenario!: LevelScenario;
   private evolution!: SpiderEvolution;
@@ -204,8 +210,11 @@ export class GameScene extends Phaser.Scene {
     super({ key: 'GameScene' });
   }
 
-  public init(data: { playerId?: string }): void {
-    this.playerId = data?.playerId?.trim() || 'SpiderPilot';
+  public init(data: { playerId?: string; demoMode?: boolean }): void {
+    this.demoMode = Boolean(data?.demoMode);
+    this.playerId = data?.playerId?.trim() || '';
+    this.demoEvoStep = 1;
+    this.demoElapsedMs = 0;
     this.currentLevel = 1;
     this.modifiers = createInitialModifiers();
     this.scoreSystem.reset();
@@ -213,7 +222,7 @@ export class GameScene extends Phaser.Scene {
     this.hp = 5;
     this.maxHp = 5;
     this.invulnMs = 800;
-    this.overdrive = 35;
+    this.overdrive = this.demoMode ? 65 : 35;
     this.overdriveActiveMs = 0;
     this.muzzleFlashMs = 0;
     this.hitstopMs = 0;
@@ -271,9 +280,29 @@ export class GameScene extends Phaser.Scene {
 
     this.inputCtrl = new InputController(
       this,
-      () => this.triggerOverdrive(),
-      () => this.togglePause()
+      () => {
+        if (!this.demoMode) this.triggerOverdrive();
+      },
+      () => {
+        if (this.demoMode) {
+          this.cleanupAndReturnToTitle();
+        } else {
+          this.togglePause();
+        }
+      }
     );
+
+    if (this.demoMode) {
+      // Lift bottom EMP HUD above the floating Demo Action Bar & pill with generous clearance.
+      this.hudOdLabel.setY(GAME_HEIGHT - 156);
+      this.odButtonBg.setY(GAME_HEIGHT - 160);
+      this.odButtonText.setY(GAME_HEIGHT - 160);
+
+      overlayManager.showDemoControlBar({
+        onPlayNow: () => this.exitDemoToPlay(),
+        onBackToTitle: () => this.cleanupAndReturnToTitle(),
+      });
+    }
 
     // Auto-pause if player switches tabs or receives a mobile notification/call.
     this.visibilityHandler = () => {
@@ -576,8 +605,15 @@ export class GameScene extends Phaser.Scene {
       this.bossWarningMs = Math.max(0, this.bossWarningMs - clampedDelta);
     }
 
-    // 1. Player movement & visual polish
-    const move = this.inputCtrl.updatePlayerPosition(this.player, clampedDelta);
+    // 1. Player movement & visual polish (AI Autopilot in Demo Mode)
+    let move = { vx: 0, vy: 0, isFocus: false };
+    if (this.demoMode) {
+      this.demoElapsedMs += clampedDelta;
+      move = this.updateDemoAutopilot(dt);
+      this.updateDemoShowcase();
+    } else {
+      move = this.inputCtrl.updatePlayerPosition(this.player, clampedDelta);
+    }
     const targetRot = Phaser.Math.Clamp(move.vx * 0.00045, -0.22, 0.22);
     this.player.rotation = Phaser.Math.Linear(this.player.rotation, targetRot, 0.2);
     this.coreDot.setPosition(this.player.x, this.player.y);
@@ -1454,6 +1490,15 @@ export class GameScene extends Phaser.Scene {
       this.campaignCleared = true;
     }
 
+    if (this.demoMode) {
+      this.time.delayedCall(900, () => {
+        if (!this.gameOver) {
+          this.finishDemoShowcase();
+        }
+      });
+      return;
+    }
+
     this.time.delayedCall(950, () => {
       if (this.gameOver) return;
       soundEngine.playEvolution();
@@ -1620,6 +1665,12 @@ export class GameScene extends Phaser.Scene {
         b.sprite.destroy();
         this.enemyBullets.splice(i, 1);
       }
+    }
+
+    if (this.demoMode) {
+      // Showcase demo never dies; recharge shield briefly and keep auto-play smooth.
+      this.hp = Math.max(2, this.hp);
+      return;
     }
 
     if (this.hp <= 0) {
@@ -1974,13 +2025,14 @@ export class GameScene extends Phaser.Scene {
     // Overdrive Gauge
     const odRatio = Phaser.Math.Clamp(this.overdrive / OVERDRIVE_MAX, 0, 1);
     const odReady = odRatio >= 1;
+    const odBarY = this.demoMode ? GAME_HEIGHT - 138 : GAME_HEIGHT - 26;
     this.hudOdGraphics.clear();
     this.hudOdGraphics.fillStyle(0x0f172a, 0.85);
-    this.hudOdGraphics.fillRoundedRect(18, GAME_HEIGHT - 26, 230, 12, 6);
+    this.hudOdGraphics.fillRoundedRect(18, odBarY, 230, 12, 6);
     this.hudOdGraphics.fillStyle(odReady ? 0xfacc15 : 0x38bdf8, 1);
-    this.hudOdGraphics.fillRoundedRect(18, GAME_HEIGHT - 26, Math.max(6, 230 * odRatio), 12, 6);
+    this.hudOdGraphics.fillRoundedRect(18, odBarY, Math.max(6, 230 * odRatio), 12, 6);
     this.hudOdGraphics.lineStyle(1.2, odReady ? 0xfef08a : 0x7dd3fc, 0.85);
-    this.hudOdGraphics.strokeRoundedRect(18, GAME_HEIGHT - 26, 230, 12, 6);
+    this.hudOdGraphics.strokeRoundedRect(18, odBarY, 230, 12, 6);
 
     const tr = t();
     this.hudOdLabel.setText(
@@ -2031,6 +2083,10 @@ export class GameScene extends Phaser.Scene {
 
   private togglePause(): void {
     if (this.gameOver || this.stageTransitioning) return;
+    if (this.demoMode) {
+      this.cleanupAndReturnToTitle();
+      return;
+    }
     this.paused = !this.paused;
     this.inputCtrl?.resetPointerState();
     if (this.paused) {
@@ -2060,6 +2116,10 @@ export class GameScene extends Phaser.Scene {
   }
 
   private finishRun(cleared: boolean): void {
+    if (this.demoMode) {
+      this.finishDemoShowcase();
+      return;
+    }
     if (this.gameOver) return;
     this.gameOver = true;
     this.clearPendingTimers();
@@ -2104,6 +2164,92 @@ export class GameScene extends Phaser.Scene {
     };
 
     reopenResult();
+  }
+
+  private updateDemoAutopilot(dt: number): { vx: number; vy: number; isFocus: boolean } {
+    const enemyTargets = this.enemies.map((e) => ({ x: e.sprite.x, y: e.sprite.y }));
+    if (this.boss && this.boss.entered) {
+      enemyTargets.push({ x: this.boss.sprite.x, y: this.boss.sprite.y });
+    }
+    const ai = computeDemoAutopilot({
+      player: { x: this.player.x, y: this.player.y },
+      bullets: this.enemyBullets.map((b) => ({ x: b.sprite.x, y: b.sprite.y, vx: b.vx, vy: b.vy })),
+      enemies: enemyTargets,
+      pickups: this.pickups.map((p) => ({ x: p.sprite.x, y: p.sprite.y })),
+      overdrive: this.overdrive,
+      timeSec: this.demoElapsedMs / 1000,
+    });
+
+    const speed = PLAYER_MAX_SPEED * 0.92;
+    const nextX = Phaser.Math.Clamp(
+      this.player.x + ai.dirX * speed * dt,
+      PLAYER_BOUNDS.minX,
+      PLAYER_BOUNDS.maxX
+    );
+    const nextY = Phaser.Math.Clamp(
+      this.player.y + ai.dirY * speed * dt,
+      PLAYER_BOUNDS.minY,
+      PLAYER_BOUNDS.maxY
+    );
+    const vx = dt > 0 ? (nextX - this.player.x) / dt : 0;
+    const vy = dt > 0 ? (nextY - this.player.y) / dt : 0;
+    this.player.setPosition(nextX, nextY);
+
+    if (ai.triggerOverdrive) {
+      this.triggerOverdrive();
+    }
+
+    return { vx, vy, isFocus: false };
+  }
+
+  private updateDemoShowcase(): void {
+    // Showcase Lv.1 -> Lv.5 CB-Spider evolutions every 4.5s during live demo!
+    const targetEvo = Math.min(5, 1 + Math.floor(this.demoElapsedMs / 4500));
+    if (targetEvo > this.demoEvoStep) {
+      this.demoEvoStep = targetEvo;
+      this.evolution = getEvolutionForLevel(targetEvo);
+      const tr = t();
+      const evoName = tr.evolutions[this.evolution.level]?.name || this.evolution.koreanName;
+      this.player.setTexture(this.evolution.spriteKey);
+      this.player.setScale(this.evolution.displayScale);
+      this.hudSpiderIcon.setTexture(this.evolution.spriteKey);
+      this.hudEvoText.setText(`Lv.${this.evolution.level} ${evoName}`);
+      this.hudEvoText.setColor(this.evolution.accentHex);
+      this.shieldAura.setVisible(this.evolution.level >= 3);
+      this.syncOrbitalDrones();
+      this.spawnShockwave(this.player.x, this.player.y, 160, this.evolution.accentColor, 4, 480);
+      soundEngine.playEvolution();
+      this.showBanner(`${tr.demoEvoToast(targetEvo)}\n${evoName}`, this.evolution.accentHex, 1500);
+    }
+
+    // Wrap up demo cleanly after ~32 seconds if boss fight is still ongoing.
+    if (this.demoElapsedMs >= 32000 && !this.gameOver) {
+      this.finishDemoShowcase();
+    }
+  }
+
+  private finishDemoShowcase(): void {
+    if (this.gameOver) return;
+    this.gameOver = true;
+    this.clearPendingTimers();
+    soundEngine.stopBgm();
+
+    overlayManager.showDemoCompleteModal({
+      onPlayNow: () => this.exitDemoToPlay(),
+      onReplayDemo: () => this.scene.restart({ playerId: this.playerId, demoMode: true }),
+      onBackToTitle: () => this.cleanupAndReturnToTitle(),
+    });
+  }
+
+  private exitDemoToPlay(): void {
+    this.clearPendingTimers();
+    this.time.paused = false;
+    soundEngine.stopBgm();
+    if (this.playerId && !validatePlayerId(this.playerId)) {
+      this.scene.restart({ playerId: this.playerId, demoMode: false });
+    } else {
+      this.scene.start('TitleScene');
+    }
   }
 
   private cleanupAndReturnToTitle(): void {

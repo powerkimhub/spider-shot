@@ -18,6 +18,7 @@
 | **Modern Arcade × Roguelite** | Auto-fire combat, bullet-hell core hitbox (6px) & **Graze** bonus, **WEB-PULSE EMP** bullet-cancel overdrive, 3-choice roguelite upgrade cards, 5 multi-phase bosses + `Lv.6+` Endless Overclock mode. |
 | **Live ID-Based Leaderboard** | Single-binary Go 1.25 server (`//go:embed` + mutex-protected atomic JSON persistence) tracking best score, max level, evolution icon badge, clear status, and play count per Player ID. |
 | **5-Language Support** | Instant in-game switcher (persisted in browser): **Korean (default)**, **English**, **Chinese (中文)**, **Japanese (日本語)**, and **Philippine Ilokano**. |
+| **Game Intro & Auto Demo** | 3-step visual game briefing followed by a live AI Auto-Play demo showcasing bullet dodging, EMP bullet-cancel, and Lv.1→Lv.5 real-time evolutions (unranked). |
 | **100% Open-Source Stack** | Phaser 3 (MIT), TypeScript (Apache-2.0), Vite/Vitest (MIT), Go 1.25 stdlib (BSD-3-Clause), custom high-DPI SVGs, and procedural Web Audio synth. |
 
 ---
