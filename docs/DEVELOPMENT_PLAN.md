@@ -40,7 +40,9 @@
 ┌─────────────────────────────────────────────────────────────────────────┐
 │             Go Single-Binary Game & Leaderboard Server                  │
 │  • Default Listen Port: 10241 (configurable via -port or PORT env)      │
-│  • Static Asset Hosting via //go:embed (server/web)                     │
+│  • Static Asset Hosting via //go:embed (server/web) + gzip compression  │
+│  • Security: Per-IP rate limit (15/min), 5,000-ID cap, HTTP timeouts,   │
+│    same-origin default (no wildcard CORS), defensive security headers   │
 │  • GET  /api/health                                                     │
 │  • GET  /api/leaderboard?limit=50&playerId=<id>                         │
 │  • POST /api/scores  (validation + best-score merge + rank delta)       │
@@ -74,14 +76,16 @@ shooting-game-antigravity/
 │   │   ├── config/                   # constants.ts, evolutions.ts, levels.ts, upgrades.ts
 │   │   ├── i18n/translations.ts      # 5-language support (ko default, en, zh, ja, ilo)
 │   │   ├── api/leaderboard.ts        # REST API client & ID validator
-│   │   ├── systems/                  # ScoreSystem, InputController, SoundEngine
-│   │   ├── ui/OverlayManager.ts      # Accessible DOM modals & language switcher
+│   │   ├── systems/                  # ScoreSystem, InputController, DemoAutopilot, SoundEngine
+│   │   ├── ui/OverlayManager.ts      # Accessible DOM modals, language switcher & live demo keycaps
 │   │   └── scenes/                   # BootScene, TitleScene, GameScene
-│   └── tests/                        # Vitest unit test suite
+│   └── tests/                        # Vitest unit test suite (12 tests across 5 files)
 └── server/
     ├── go.mod / embed.go / main.go
-    ├── leaderboard.go                # Thread-safe atomic JSON leaderboard engine
+    ├── leaderboard.go                # Thread-safe atomic JSON leaderboard engine (5,000-ID cap)
+    ├── security.go                   # Per-IP rate limiter, security headers, gzip middleware
     ├── leaderboard_test.go           # Unit, concurrency (-race), and HTTP integration tests
+    ├── security_test.go              # Rate limit, capacity cap, sanity check, header, gzip tests
     └── web/                          # Embedded client build output
 ```
 
@@ -89,7 +93,7 @@ shooting-game-antigravity/
 
 ## 4. Verification & Quality Gates
 
-- **Client Unit Tests (`cd client && npm test`)**: Scoring & combo multipliers, 5-stage evolution & upgrade modifiers, stage/ID validation, and 5-language i18n key parity (`ko`, `en`, `zh`, `ja`, `ilo`).
-- **Server Tests (`cd server && go test -v -race ./...`)**: Best-score merging, play counts, Korean/ASCII ID validation, concurrent writes under `-race`, disk persistence reload, and HTTP router endpoints.
+- **Client Unit Tests (`cd client && npm test`)**: 12 tests across 5 files covering scoring/combo multipliers, 5-stage evolution & upgrade modifiers, stage/ID validation, 5-language i18n parity (`ko`, `en`, `zh`, `ja`, `ilo`), and DemoAutopilot steering.
+- **Server Tests (`cd server && go test -v -race ./...`)**: 10 tests covering best-score merging, play counts, Korean/ASCII ID validation, concurrent writes under `-race`, disk reload, per-IP rate limiting, 5,000-ID storage cap, score/level sanity checks, security headers, 500 error masking, and `gzip` static compression.
 - **Cross-Platform Builds (`make build-all`)**: Verified standalone executables for `darwin/arm64`, `darwin/amd64`, `windows/amd64`, and `linux/amd64`.
 - **Live Browser E2E Verification**: Verified zero console/HTTP errors, crisp 5-stage CB-Spider SVG rendering, desktop & mobile (`390×844`) responsive symmetry, active combat loop, pause menu, populated ID leaderboard with evolution badges, and real-time 5-language switching.

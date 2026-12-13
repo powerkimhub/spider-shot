@@ -17,15 +17,16 @@
    - Mobile devices use **Relative Drag** anywhere on screen (`1:1.25` sensitivity) so the player's finger never occludes the spider.
    - Desktop supports `WASD`/Arrow keys (`Shift` for focus speed) and mouse drag, enforcing an identical maximum speed cap across all platforms for leaderboard fairness.
 2. **Core Hitbox & Graze Risk-Reward**
-   - Only the glowing 6px center core receives damage, enabling exhilarating narrow dodges.
-   - Enemy projectiles passing within 28px of the core trigger **GRAZE** (+score, combo retention, and Overdrive energy).
+   - Only the glowing 5px center core receives damage, enabling exhilarating narrow dodges.
+   - Enemy projectiles passing within 24px of the core trigger **GRAZE** (+score, combo retention, and Overdrive energy).
 3. **Level-Clear Evolution + 3-Choice Roguelite Draft**
    - Clearing each stage evolves CB-Spider into a visibly stronger icon (`Lv.1` → `Lv.5`) with upgraded weapon geometry and stats.
    - Immediately after evolution, players pick 1 of 3 randomized multi-cloud upgrade cards to shape unique run builds.
 4. **Bullet-Cancel Overdrive (`WEB-PULSE EMP`)**
-   - At 100% energy, activating Overdrive grants 1.6s invulnerability, emits a spider-web EMP shockwave that damages all hostiles, and converts every active enemy projectile into collectible score Data Shards.
-5. **Skill-Based ID Leaderboard**
-   - Scores are driven by combo multipliers (up to `x5.0`), Graze counts, bullet-cancel conversions, No-Hit stage bonuses, and Boss Time-Attack bonuses, persisted per Player ID on the Go server.
+   - At 100% energy, activating Overdrive grants 1.6s invulnerability, emits an expanding 8-spoke spider-web EMP shockwave that damages all hostiles, and continuously converts enemy projectiles inside the wave into collectible score Data Shards.
+5. **Skill-Based ID Leaderboard & Live Auto-Play Demo**
+   - Scores are driven by combo multipliers (up to `x5.0`), Graze counts, bullet-cancel conversions, No-Hit stage bonuses, and Boss Time-Attack bonuses, persisted per Player ID on the Go server (top 5,000 IDs, rate-limited & sanity-checked).
+   - Includes a 3-slide manual game intro followed by a live unranked Auto-Play Demo with real-time lit Arrow/`SPACE` control hints and Lv.1→Lv.5 evolution showcase.
 
 ---
 

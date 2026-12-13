@@ -696,7 +696,7 @@ class OverlayManager {
         visual: `
           <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0;font-size:11px;font-weight:800;text-align:center;">
             <div style="padding:10px 8px;border-radius:10px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;">⚡ AUTO-FIRE</div>
-            <div style="padding:10px 8px;border-radius:10px;background:rgba(250,204,21,0.14);border:1px solid rgba(250,204,21,0.4);color:#fde047;">🎯 6px CORE · GRAZE</div>
+            <div style="padding:10px 8px;border-radius:10px;background:rgba(250,204,21,0.14);border:1px solid rgba(250,204,21,0.4);color:#fde047;">🎯 5px CORE · GRAZE</div>
             <div style="padding:10px 8px;border-radius:10px;background:rgba(192,132,252,0.14);border:1px solid rgba(192,132,252,0.4);color:#e9d5ff;">🕸 WEB-PULSE EMP</div>
             <div style="padding:10px 8px;border-radius:10px;background:rgba(74,222,128,0.14);border:1px solid rgba(74,222,128,0.4);color:#86efac;">🏆 LIVE ID RANK</div>
           </div>

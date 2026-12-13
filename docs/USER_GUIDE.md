@@ -18,6 +18,7 @@ In **SpiderShot**, you pilot **[CB-Spider](https://github.com/cloud-barista/cb-s
 - **Level-Clear Evolution**: Defeating each stage boss evolves CB-Spider's sprite, weapon array, and HUD badge into a visibly stronger form (`Lv.1` through `Lv.5`).
 - **Live ID-Based Leaderboard**: Every Player ID records its personal best score, highest level reached, final evolution icon badge, clear status, and play count on the server in real time.
 - **In-Game Language Switcher**: Switch instantly between **한국어 (default)**, **English**, **中文**, **日本語**, and **Ilokano** from the Title Screen or Pause Menu.
+- **Game Intro & Auto-Play Demo**: Click **🎬 Game Intro & Auto Demo** on the Title Screen to walk through 3 overview slides (click **Next** at your own pace) and watch a live Auto-Play demo with real-time lit Arrow/`SPACE` keycaps (unranked).
 
 ---
 
@@ -83,9 +84,9 @@ Weapons fire automatically (**Auto-Fire**) so you can focus on dodging bullet pa
 | Action | PC (Windows / macOS) | Mobile (Android / iOS) |
 | :--- | :--- | :--- |
 | **Move** | `W`/`A`/`S`/`D`, Arrow keys, or Left-Click Drag | **Touch & Drag anywhere** (relative movement — your finger never blocks the character) |
-| **Focus (Precision Move)** | Hold `Shift` while moving (highlights 6px core hitbox) | Drag slowly |
-| **Overdrive (`WEB-PULSE EMP`)** | `Space`, `X`, Right-Click, or click bottom-right `EMP` button | **Double-tap** screen or tap bottom-right **`EMP READY!`** button |
-| **Pause** | `P`, `Esc`, or click top-right `⏸` button | Tap top-right `⏸` button |
+| **Focus (Precision Move)** | Hold `Shift` while moving (highlights 5px core hitbox) | Drag slowly |
+| **Overdrive (`WEB-PULSE EMP`)** | `Space`, `X`, Right-Click, or click bottom-right `EMP` button | **Double-tap** in place or tap bottom-right **`EMP READY!`** button |
+| **Pause** | `P`, `Esc`, or click top-right `⏸` button (auto-pauses on tab switch) | Tap top-right `⏸` button (auto-pauses on background/call) |
 
 ---
 
@@ -120,7 +121,7 @@ After each boss clear, choose 1 of 3 randomly offered modules to customize your 
 ## 6. High-Score & Leaderboard Strategy
 
 1. **Player ID Rules**: 2–16 characters using ASCII letters, digits, Korean, `_`, or `-` (no spaces). Repeated runs under the same ID preserve the **Best Score** and increment total runs.
-2. **Use the Core Hitbox**: Only the glowing yellow center core (6px radius) takes damage — weave tightly between enemy bullets.
+2. **Use the Core Hitbox**: Only the glowing yellow center core (5px radius) takes damage — weave tightly between enemy bullets.
 3. **Farm Graze**: Skimming enemy bullets near your core awards **GRAZE** bonus points, preserves your combo multiplier (up to `x5.00`), and charges Overdrive rapidly.
 4. **Bullet-Cancel with WEB-PULSE EMP**: Trigger Overdrive when the screen is dense with enemy projectiles to convert every bullet into a `+75` score Data Shard while gaining 1.6s of invulnerability.
 5. **No-Hit & Boss Time-Attack Bonuses**: Clearing a stage without taking damage grants a large No-Hit bonus, and fast boss defeats maximize your Time Bonus.

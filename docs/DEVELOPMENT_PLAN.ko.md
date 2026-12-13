@@ -39,7 +39,8 @@
                                   ▼
 ┌─────────────────────────────────────────────────────────────────────────┐
 │             Go Single-Binary Game & Leaderboard Server                  │
-│  • Static Asset Hosting via //go:embed (client/dist)                    │
+│  • Static Asset Hosting via //go:embed (client/dist) + gzip 압축        │
+│  • Security: IP별 분당 15회 Rate Limit, 상위 5,000 ID 상한, 보안 헤더   │
 │  • GET  /api/health                                                     │
 │  • GET  /api/leaderboard?limit=50&playerId=<id>                         │
 │  • POST /api/scores  (validation + best-score merge + rank delta)       │
@@ -86,31 +87,29 @@ shooting-game-antigravity/
 │   │   │   ├── evolutions.ts       # Lv.1~Lv.5 진화 데이터
 │   │   │   ├── levels.ts           # Lv.1~Lv.5 웨이브 및 보스 시나리오
 │   │   │   └── upgrades.ts         # 로그라이트 업그레이드 카드 6종
+│   │   ├── i18n/translations.ts    # 5개 언어 지원 (ko 기본, en, zh, ja, ilo)
 │   │   ├── systems/
 │   │   │   ├── ScoreSystem.ts      # 점수·콤보·Graze·보너스 순수 엔진
 │   │   │   ├── InputController.ts  # 키보드/마우스/모바일 상대 드래그
-│   │   │   ├── WeaponSystem.ts     # 레벨별 무기 + 유도탄 + 업그레이드 적용
-│   │   │   ├── EnemyPatterns.ts    # 적/보스 이동 및 탄막 패턴 생성기
+│   │   │   ├── DemoAutopilot.ts    # 자동 데모 회피·조준·EMP 오토파일럿
 │   │   │   └── SoundEngine.ts      # Web Audio API 신스 SFX/BGM
 │   │   ├── api/
 │   │   │   └── leaderboard.ts      # 랭킹 REST API 통신 모듈
+│   │   ├── ui/
+│   │   │   └── OverlayManager.ts   # 타이틀/ID/언어/랭킹/데모 키 표시기 오버레이
 │   │   └── scenes/
 │   │       ├── BootScene.ts        # 에셋 프리로드 & 프로시저럴 탄환/파티클 생성
-│   │       ├── TitleScene.ts       # 타이틀, ID 입력, 진화 미리보기, TOP 5 프리뷰
-│   │       ├── GameScene.ts        # 메인 전투, 웨이브, 보스전, HUD, 오버드라이브
-│   │       ├── EvolutionScene.ts   # 진화 연출 + 로그라이트 3지선다 카드
-│   │       ├── GameOverScene.ts    # 점수 정산, 랭킹 등록, 등수 변화 표시
-│   │       └── LeaderboardScene.ts # 전체 ID별 순위표 & 내 순위 하이라이트
-│   └── tests/
-│       ├── scoreSystem.test.ts
-│       ├── evolutions.test.ts
-│       └── levels.test.ts
+│   │       ├── TitleScene.ts       # 타이틀 애니메이션 배경 & 메뉴 연결
+│   │       └── GameScene.ts        # 메인 전투, 웨이브, 보스전, 데모 모드, HUD
+│   └── tests/                      # Vitest 단위 테스트 (5파일 12건)
 ├── server/
 │   ├── go.mod
-│   ├── main.go                     # HTTP 서버, CORS/보안 헤더, LAN URL 출력, 브라우저 열기
-│   ├── leaderboard.go              # 동시성 안전 ID별 랭킹 엔진 및 원자적 JSON 영속화
+│   ├── main.go                     # HTTP 서버(기본 포트 10241), 타임아웃, LAN URL 출력
+│   ├── leaderboard.go              # 동시성 안전 ID별 랭킹 엔진(5,000 ID 상한, 정합성 검증)
+│   ├── security.go                 # IP별 Rate Limit, 보안 헤더, gzip 정적 압축 미들웨어
 │   ├── leaderboard_test.go         # Go 단위 및 HTTP 통합 테스트
-│   ├── embed.go                    # //go:embed web/* (빌드 산출물 내장)
+│   ├── security_test.go            # 보안·Rate Limit·용량 상한·gzip 테스트
+│   ├── embed.go                    # //go:embed all:web (빌드 산출물 내장)
 │   └── web/                        # client/dist 빌드 결과 복사 위치
 ├── Makefile                        # 통합 빌드, 테스트, Win/macOS/Linux 교차 컴파일
 └── README.md
