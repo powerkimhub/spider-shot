@@ -61,8 +61,6 @@ export interface RunSummary {
 }
 
 class OverlayManager {
-  private demoSlideTimer: number | null = null;
-
   private get root(): HTMLElement {
     const el = document.getElementById('ui-overlay');
     if (!el) {
@@ -72,10 +70,6 @@ class OverlayManager {
   }
 
   public clear(): void {
-    if (this.demoSlideTimer !== null) {
-      window.clearTimeout(this.demoSlideTimer);
-      this.demoSlideTimer = null;
-    }
     this.root.innerHTML = '';
   }
 
@@ -686,10 +680,6 @@ class OverlayManager {
     ];
 
     const renderSlide = () => {
-      if (this.demoSlideTimer !== null) {
-        window.clearTimeout(this.demoSlideTimer);
-        this.demoSlideTimer = null;
-      }
       const cur = slides[slideIndex];
       const isLast = slideIndex === slides.length - 1;
       const dotsHtml = slides
@@ -749,17 +739,6 @@ class OverlayManager {
         this.clear();
         callbacks.onCancel();
       });
-
-      // Automatically advance briefing slides and start AI Auto-Play without requiring clicks.
-      this.demoSlideTimer = window.setTimeout(() => {
-        if (slideIndex < slides.length - 1) {
-          slideIndex += 1;
-          renderSlide();
-        } else {
-          this.clear();
-          callbacks.onStartAutoPlay();
-        }
-      }, 3600);
     };
 
     renderSlide();
