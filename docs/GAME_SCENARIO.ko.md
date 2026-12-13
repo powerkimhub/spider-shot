@@ -5,7 +5,7 @@
 > **문서 상태**: 자체 검토 및 밸런스 보완 완료 (Final v1.0)  
 > **장르**: 현대적 아케이드 탄막 슈팅 × 로그라이트 빌드업 (Vertical Bullet-Hell Roguelite Shoot-'em-up)  
 > **실행 환경**: 웹/PWA 기반 크로스 플랫폼 — Windows · macOS · Android · iOS (브라우저 및 PWA 홈 화면 앱, 서버 호스팅용 단일 Go 바이너리 제공)  
-> **컨셉 출처 & 개발**: [CB-Spider GitHub (https://github.com/cloud-barista/cb-spider)](https://github.com/cloud-barista/cb-spider)
+> **컨셉 & 개발**: [SpiderShot GitHub (https://github.com/powerkimhub/spider-shot)](https://github.com/powerkimhub/spider-shot)
 
 ---
 

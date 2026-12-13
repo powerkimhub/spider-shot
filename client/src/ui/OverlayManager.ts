@@ -33,15 +33,14 @@ function formatScore(score: number): string {
 
 function renderLanguageSelectHtml(selectId: string): string {
   const active = getLanguage();
-  const tr = t();
   const options = LANGUAGE_OPTIONS.map(
     (opt) =>
       `<option value="${opt.code}"${opt.code === active ? ' selected' : ''}>${escapeHtml(opt.nativeLabel)}</option>`
   ).join('');
   return `
     <div class="lang-bar">
-      <label for="${selectId}" class="lang-label">🌐 ${escapeHtml(tr.languageLabel)}</label>
-      <select id="${selectId}" class="lang-select" aria-label="${escapeHtml(tr.languageLabel)}">
+      <label for="${selectId}" class="lang-label">🌐 Lang</label>
+      <select id="${selectId}" class="lang-select" aria-label="Language">
         ${options}
       </select>
     </div>
@@ -183,8 +182,8 @@ class OverlayManager {
 
         <div class="credit-footer">
           ${escapeHtml(tr.creditPrefix)}
-          <a href="https://github.com/cloud-barista/cb-spider" target="_blank" rel="noopener noreferrer">
-            CB-Spider GitHub ↗
+          <a href="https://github.com/powerkimhub/spider-shot" target="_blank" rel="noopener noreferrer">
+            SpiderShot GitHub ↗
           </a>
         </div>
       </div>

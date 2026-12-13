@@ -132,7 +132,7 @@ export interface TranslationBundle {
 export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
   ko: {
     subtitle: 'CB-Spider 멀티 클라우드 진화 탄막 슈팅',
-    languageLabel: '언어',
+    languageLabel: 'Lang',
     playerIdLabel: 'PLAYER ID (랭킹 등록용 · 2~16자)',
     playerIdPlaceholder: '예: SpiderAce 또는 김스파이더',
     idErrEmpty: '플레이어 ID를 입력하세요.',
@@ -248,7 +248,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
 
   en: {
     subtitle: 'CB-Spider Multi-Cloud Evolution Bullet-Hell Shooter',
-    languageLabel: 'Language',
+    languageLabel: 'Lang',
     playerIdLabel: 'PLAYER ID (For Ranking · 2–16 chars)',
     playerIdPlaceholder: 'e.g. SpiderAce or Cloud_01',
     idErrEmpty: 'Please enter a Player ID.',
@@ -364,7 +364,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
 
   zh: {
     subtitle: 'CB-Spider 多云进化弹幕射击游戏',
-    languageLabel: '语言',
+    languageLabel: 'Lang',
     playerIdLabel: '玩家 ID（排行榜登记 · 2~16字符）',
     playerIdPlaceholder: '例如: SpiderAce 或 Cloud_01',
     idErrEmpty: '请输入玩家 ID。',
@@ -480,7 +480,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
 
   ja: {
     subtitle: 'CB-Spider マルチクラウド進化弾幕シューティング',
-    languageLabel: '言語',
+    languageLabel: 'Lang',
     playerIdLabel: 'プレイヤー ID（ランキング登録用・2〜16文字）',
     playerIdPlaceholder: '例: SpiderAce または Cloud_01',
     idErrEmpty: 'プレイヤー ID を入力してください。',
@@ -597,7 +597,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
   // Authentic Philippine Ilokano localization
   ilo: {
     subtitle: 'CB-Spider Multi-Cloud Evolution a Panagpaltog',
-    languageLabel: 'Pagsasao',
+    languageLabel: 'Lang',
     playerIdLabel: 'ID TI AGAY-AYAM (Para iti Ranggo · 2–16 letra)',
     playerIdPlaceholder: 'Kas: SpiderAce / Ilokano_01',
     idErrEmpty: 'Pangngaasi ta isuratmo ti ID ti agay-ayam.',

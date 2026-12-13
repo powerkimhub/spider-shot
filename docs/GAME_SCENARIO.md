@@ -5,7 +5,7 @@
 > **Document Status**: Reviewed & Balanced (Final v1.0)  
 > **Genre**: Modern Arcade Bullet-Hell × Roguelite Shoot-'em-up (Vertical)  
 > **Execution Environment**: Web/PWA Cross-Platform — Windows · macOS · Android · iOS (Browser & Home-Screen PWA, hosted by a standalone Go binary)  
-> **Concept Origin & Developer**: [CB-Spider GitHub (https://github.com/cloud-barista/cb-spider)](https://github.com/cloud-barista/cb-spider)
+> **Concept & Development**: [SpiderShot GitHub (https://github.com/powerkimhub/spider-shot)](https://github.com/powerkimhub/spider-shot)
 
 ---
 

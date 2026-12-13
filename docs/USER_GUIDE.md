@@ -4,7 +4,7 @@
 
 > **Execution Model**: Web (Browser) & PWA (Home-Screen App) Cross-Platform (Windows · macOS · Android · iOS)  
 > **Genre**: Level-Evolution × Roguelite Arcade Bullet-Hell Shoot-'em-up  
-> **Concept Origin & Developer**: [CB-Spider GitHub (https://github.com/cloud-barista/cb-spider)](https://github.com/cloud-barista/cb-spider)  
+> **Concept & Development**: [SpiderShot GitHub (https://github.com/powerkimhub/spider-shot)](https://github.com/powerkimhub/spider-shot)  
 > **Highlights**: Live ID Leaderboard · 5-Stage Evolving CB-Spider Icons · 5-Level Campaign + `Lv.6+` Endless Overclock · 5 Languages (`ko` default / `en` / `zh` / `ja` / `ilo`)
 
 > **Platform Support Scope**: SpiderShot runs via a **web/PWA architecture** served by a standalone Go binary. On Windows and macOS, run the executable to launch the local server and play in a browser (or installed PWA window). On Android and iOS, open the server URL in Chrome/Safari and optionally tap **Add to Home Screen** for a full-screen app experience. Native `.apk`/`.ipa` binaries are not included by default; see Section 2.5 for optional Capacitor packaging.

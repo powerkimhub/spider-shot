@@ -3,7 +3,7 @@
 > **Language:** [English](./DEVELOPMENT_PLAN.md) | **한국어**
 
 > **기반 시나리오**: [GAME_SCENARIO.ko.md](./GAME_SCENARIO.ko.md) ([English](./GAME_SCENARIO.md))  
-> **컨셉 출처 & 개발**: [CB-Spider GitHub (https://github.com/cloud-barista/cb-spider)](https://github.com/cloud-barista/cb-spider)  
+> **컨셉 & 개발**: [SpiderShot GitHub (https://github.com/powerkimhub/spider-shot)](https://github.com/powerkimhub/spider-shot)  
 > **목표**: 라이선스 이슈가 없는 최신 오픈소스 스택을 활용해 Windows, macOS, Android, iOS에서 **웹/PWA 방식**으로 실행 가능한 완성도 높은 슈팅 게임과 ID별 실시간 랭킹 서버(단일 Go 바이너리)를 개발·검증한다. (네이티브 `.apk`/`.ipa` 패키징은 선택 확장 설정으로 분리)
 
 ---

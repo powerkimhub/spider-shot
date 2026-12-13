@@ -3,7 +3,7 @@
 > **Language:** **English** | [한국어](./DEVELOPMENT_PLAN.ko.md)
 
 > **Based on Scenario**: [GAME_SCENARIO.md](./GAME_SCENARIO.md)  
-> **Concept Origin & Developer**: [CB-Spider GitHub (https://github.com/cloud-barista/cb-spider)](https://github.com/cloud-barista/cb-spider)  
+> **Concept & Development**: [SpiderShot GitHub (https://github.com/powerkimhub/spider-shot)](https://github.com/powerkimhub/spider-shot)  
 > **Objective**: Build and verify a license-free, open-source cross-platform web/PWA shooting game (Windows, macOS, Android, iOS) paired with a single-binary Go ID-leaderboard server. (Optional native `.apk`/`.ipa` packaging is decoupled via Capacitor configuration.)
 
 ---

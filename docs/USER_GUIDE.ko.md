@@ -4,7 +4,7 @@
 
 > **실행 방식**: 웹(브라우저) · PWA(홈 화면 앱) 기반 크로스 플랫폼 (Windows · macOS · Android · iOS)  
 > **장르**: 레벨별 아이콘 진화 × 로그라이트 아케이드 탄막 슈팅  
-> **컨셉 출처 & 개발**: [CB-Spider GitHub (https://github.com/cloud-barista/cb-spider)](https://github.com/cloud-barista/cb-spider)  
+> **컨셉 & 개발**: [SpiderShot GitHub (https://github.com/powerkimhub/spider-shot)](https://github.com/powerkimhub/spider-shot)  
 > **주요 특징**: ID별 실시간 랭킹 · 5단계 CB-Spider 진화 아이콘 · 5레벨 캠페인 + Lv.6+ 무한 오버클럭 모드 · 5개 언어 지원(한국어 기본 / English / 中文 / 日本語 / Ilokano)
 
 > **플랫폼 지원 범위 안내**: 본 게임은 Go 단일 바이너리 서버가 제공하는 **웹/PWA 방식**으로 동작합니다. Windows/macOS에서는 실행 파일로 로컬 서버를 띄워 브라우저(또는 PWA 창)로 플레이하고, Android/iOS에서는 모바일 브라우저(Chrome/Safari) 접속 및 **홈 화면에 추가(PWA 전체 화면 앱)** 로 플레이합니다. 네이티브 설치 패키지(`.apk`, `.ipa`)는 기본 제공되지 않으며, 필요 시 2.5절의 Capacitor 절차로 별도 빌드할 수 있습니다.
