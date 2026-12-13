@@ -293,10 +293,10 @@ export class GameScene extends Phaser.Scene {
     );
 
     if (this.demoMode) {
-      // Lift bottom EMP HUD above the floating Demo Action Bar & pill with generous clearance.
-      this.hudOdLabel.setY(GAME_HEIGHT - 156);
-      this.odButtonBg.setY(GAME_HEIGHT - 160);
-      this.odButtonText.setY(GAME_HEIGHT - 160);
+      // Lift bottom EMP HUD cleanly above the Demo Keycap Visualizer + Action Bar.
+      this.hudOdLabel.setY(GAME_HEIGHT - 224);
+      this.odButtonBg.setY(GAME_HEIGHT - 228);
+      this.odButtonText.setY(GAME_HEIGHT - 228);
 
       overlayManager.showDemoControlBar({
         onPlayNow: () => this.exitDemoToPlay(),
@@ -2028,7 +2028,7 @@ export class GameScene extends Phaser.Scene {
     // Overdrive Gauge
     const odRatio = Phaser.Math.Clamp(this.overdrive / OVERDRIVE_MAX, 0, 1);
     const odReady = odRatio >= 1;
-    const odBarY = this.demoMode ? GAME_HEIGHT - 138 : GAME_HEIGHT - 26;
+    const odBarY = this.demoMode ? GAME_HEIGHT - 206 : GAME_HEIGHT - 26;
     this.hudOdGraphics.clear();
     this.hudOdGraphics.fillStyle(0x0f172a, 0.85);
     this.hudOdGraphics.fillRoundedRect(18, odBarY, 230, 12, 6);
@@ -2201,6 +2201,17 @@ export class GameScene extends Phaser.Scene {
     if (ai.triggerOverdrive) {
       this.triggerOverdrive();
     }
+
+    // Light up the live virtual arrow/SPACE keycaps so viewers see exact controls in action.
+    const empRecentlyTriggered =
+      ai.triggerOverdrive || this.overdriveActiveMs > OVERDRIVE_DURATION_MS - 700;
+    overlayManager.updateDemoKeys({
+      left: ai.dirX < -0.22,
+      right: ai.dirX > 0.22,
+      up: ai.dirY < -0.22,
+      down: ai.dirY > 0.22,
+      space: empRecentlyTriggered,
+    });
 
     return { vx, vy, isFocus: false };
   }

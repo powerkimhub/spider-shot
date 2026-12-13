@@ -60,7 +60,30 @@ export interface RunSummary {
   durationSec: number;
 }
 
+export interface DemoKeyState {
+  up: boolean;
+  down: boolean;
+  left: boolean;
+  right: boolean;
+  space: boolean;
+}
+
 class OverlayManager {
+  private demoKeyEls: {
+    up: HTMLElement | null;
+    down: HTMLElement | null;
+    left: HTMLElement | null;
+    right: HTMLElement | null;
+    space: HTMLElement | null;
+  } | null = null;
+  private lastDemoKeys: DemoKeyState = {
+    up: false,
+    down: false,
+    left: false,
+    right: false,
+    space: false,
+  };
+
   private get root(): HTMLElement {
     const el = document.getElementById('ui-overlay');
     if (!el) {
@@ -70,6 +93,8 @@ class OverlayManager {
   }
 
   public clear(): void {
+    this.demoKeyEls = null;
+    this.lastDemoKeys = { up: false, down: false, left: false, right: false, space: false };
     this.root.innerHTML = '';
   }
 
@@ -752,6 +777,21 @@ class OverlayManager {
     this.clear();
     this.root.innerHTML = `
       <div class="demo-hud-bar" role="region" aria-label="Auto Demo Controls">
+        <div class="demo-keys-panel" aria-label="Live Demo Input Keys">
+          <div class="demo-arrow-cluster">
+            <div class="demo-arrow-row">
+              <span id="demo-key-up" class="demo-keycap">▲</span>
+            </div>
+            <div class="demo-arrow-row">
+              <span id="demo-key-left" class="demo-keycap">◀</span>
+              <span id="demo-key-down" class="demo-keycap">▼</span>
+              <span id="demo-key-right" class="demo-keycap">▶</span>
+            </div>
+          </div>
+          <div class="demo-space-wrap">
+            <span id="demo-key-space" class="demo-keycap demo-keycap-space">SPACE · EMP</span>
+          </div>
+        </div>
         <div class="demo-pill">🎬 ${escapeHtml(tr.demoBannerBadge)}</div>
         <div class="demo-hud-actions">
           <button id="btn-demo-play-now" class="btn btn-primary demo-mini-btn" type="button">${escapeHtml(tr.demoPlayNowBtn)}</button>
@@ -759,6 +799,15 @@ class OverlayManager {
         </div>
       </div>
     `;
+
+    this.demoKeyEls = {
+      up: document.getElementById('demo-key-up'),
+      down: document.getElementById('demo-key-down'),
+      left: document.getElementById('demo-key-left'),
+      right: document.getElementById('demo-key-right'),
+      space: document.getElementById('demo-key-space'),
+    };
+    this.lastDemoKeys = { up: false, down: false, left: false, right: false, space: false };
 
     document.getElementById('btn-demo-play-now')?.addEventListener('click', () => {
       soundEngine.playUiClick();
@@ -771,6 +820,26 @@ class OverlayManager {
       this.clear();
       callbacks.onBackToTitle();
     });
+  }
+
+  public updateDemoKeys(next: DemoKeyState): void {
+    if (!this.demoKeyEls) return;
+    if (next.up !== this.lastDemoKeys.up) {
+      this.demoKeyEls.up?.classList.toggle('active', next.up);
+    }
+    if (next.down !== this.lastDemoKeys.down) {
+      this.demoKeyEls.down?.classList.toggle('active', next.down);
+    }
+    if (next.left !== this.lastDemoKeys.left) {
+      this.demoKeyEls.left?.classList.toggle('active', next.left);
+    }
+    if (next.right !== this.lastDemoKeys.right) {
+      this.demoKeyEls.right?.classList.toggle('active', next.right);
+    }
+    if (next.space !== this.lastDemoKeys.space) {
+      this.demoKeyEls.space?.classList.toggle('active-emp', next.space);
+    }
+    this.lastDemoKeys = { ...next };
   }
 
   public showDemoCompleteModal(callbacks: {
