@@ -130,6 +130,15 @@ After each boss clear, choose 1 of 3 randomly offered modules to customize your 
 
 ## 7. Server CLI Options & Troubleshooting
 
+### Background Execution Scripts (`start.sh` / `stop.sh`)
+```bash
+# Start in background using nohup (writes spidershot.pid and spidershot.log)
+./start.sh
+
+# Stop cleanly using PID file
+./stop.sh
+```
+
 ### Server CLI Flags
 ```bash
 ./bin/spidershot \

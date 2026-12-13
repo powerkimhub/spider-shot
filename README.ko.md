@@ -36,10 +36,16 @@ make run
 make build-all
 ```
 
-### 원격 VM 다중 사용자 배포 (Linux)
+### 백그라운드 실행 (`nohup`) 및 원격 VM 배포 (Linux/macOS)
 ```bash
-chmod +x bin/spidershot-linux-amd64
-nohup ./bin/spidershot-linux-amd64 -port 10241 -data ./data/leaderboard.json > server.log 2>&1 &
+# 백그라운드 실행 (터미널 종료 후에도 계속 동작)
+./start.sh
+
+# 백그라운드 서버 종료
+./stop.sh
+
+# 필요 시 포트/데이터 경로 변경 실행
+PORT=10241 DATA_FILE=./data/leaderboard.json ./start.sh
 ```
 클라우드 보안그룹/방화벽에서 TCP `10241` 포트를 열거나 앞단에 Caddy/Nginx HTTPS를 연결하면, Windows·macOS·Android·iOS의 여러 원격 사용자가 `http://<VM-공인IP>:10241`에서 동시에 플레이하고 같은 ID별 랭킹을 공유할 수 있습니다.
 

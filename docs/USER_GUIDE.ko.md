@@ -130,6 +130,15 @@ npx cap open android  # 또는 npx cap open ios
 
 ## 7. 서버 실행 옵션 및 문제 해결
 
+### 백그라운드 실행/종료 스크립트 (`start.sh` / `stop.sh`)
+```bash
+# nohup 백그라운드 실행 (spidershot.pid / spidershot.log 자동 생성)
+./start.sh
+
+# PID 기반 안전 종료
+./stop.sh
+```
+
 ### 서버 CLI 옵션
 ```bash
 ./bin/spidershot \

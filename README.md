@@ -36,10 +36,16 @@ make run
 make build-all
 ```
 
-### Remote VM Multi-User Deployment (Linux)
+### Background Execution (`nohup`) & Remote VM Deployment (Linux/macOS)
 ```bash
-chmod +x bin/spidershot-linux-amd64
-nohup ./bin/spidershot-linux-amd64 -port 10241 -data ./data/leaderboard.json > server.log 2>&1 &
+# Start in background (persists after closing terminal)
+./start.sh
+
+# Stop background server
+./stop.sh
+
+# Optional overrides (e.g. custom port or binary path)
+PORT=10241 DATA_FILE=./data/leaderboard.json ./start.sh
 ```
 Open TCP port `10241` in your cloud security group / firewall (or place Caddy/Nginx HTTPS in front), and remote players on Windows, macOS, Android, and iOS can play simultaneously and compete on the shared ID leaderboard at `http://<VM-PUBLIC-IP>:10241`.
 

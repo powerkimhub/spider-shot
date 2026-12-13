@@ -10,6 +10,7 @@ server/web/*
 # Runtime data & logs
 data/
 *.log
+*.pid
 *.tmp
 
 # OS / Editor
