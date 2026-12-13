@@ -17,6 +17,10 @@ export class TitleScene extends Phaser.Scene {
 
   public create(): void {
     soundEngine.stopBgm();
+    if (this.input.keyboard) {
+      this.input.keyboard.clearCaptures();
+      this.input.keyboard.enabled = false;
+    }
     this.bgGraphics = this.add.graphics();
     this.stars = [];
     for (let i = 0; i < 60; i++) {

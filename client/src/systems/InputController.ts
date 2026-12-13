@@ -60,22 +60,43 @@ export class InputController {
     this.bindInputs();
   }
 
+  private isFormElementFocused(): boolean {
+    const tag = (document.activeElement as HTMLElement | null)?.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+  }
+
   private bindInputs(): void {
     const kb = this.scene.input.keyboard;
-    this.boundOverdriveKey = () => this.onOverdriveCallback();
-    this.boundPauseKey = () => this.onPauseCallback();
+    this.boundOverdriveKey = () => {
+      if (!this.isFormElementFocused()) this.onOverdriveCallback();
+    };
+    this.boundPauseKey = () => {
+      if (!this.isFormElementFocused()) this.onPauseCallback();
+    };
 
     if (kb) {
-      this.cursors = kb.createCursorKeys();
-      this.keyW = kb.addKey(Phaser.Input.Keyboard.KeyCodes.W);
-      this.keyA = kb.addKey(Phaser.Input.Keyboard.KeyCodes.A);
-      this.keyS = kb.addKey(Phaser.Input.Keyboard.KeyCodes.S);
-      this.keyD = kb.addKey(Phaser.Input.Keyboard.KeyCodes.D);
-      this.keyShift = kb.addKey(Phaser.Input.Keyboard.KeyCodes.SHIFT);
-      this.keySpace = kb.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
-      this.keyX = kb.addKey(Phaser.Input.Keyboard.KeyCodes.X);
-      this.keyP = kb.addKey(Phaser.Input.Keyboard.KeyCodes.P);
-      this.keyEsc = kb.addKey(Phaser.Input.Keyboard.KeyCodes.ESC);
+      kb.enabled = true;
+      // Never globally capture printable keys (W/A/S/D/P/X) so HTML inputs always receive them cleanly.
+      this.cursors = kb.addKeys(
+        {
+          up: Phaser.Input.Keyboard.KeyCodes.UP,
+          down: Phaser.Input.Keyboard.KeyCodes.DOWN,
+          left: Phaser.Input.Keyboard.KeyCodes.LEFT,
+          right: Phaser.Input.Keyboard.KeyCodes.RIGHT,
+          space: Phaser.Input.Keyboard.KeyCodes.SPACE,
+          shift: Phaser.Input.Keyboard.KeyCodes.SHIFT,
+        },
+        false
+      ) as Phaser.Types.Input.Keyboard.CursorKeys;
+      this.keyW = kb.addKey(Phaser.Input.Keyboard.KeyCodes.W, false);
+      this.keyA = kb.addKey(Phaser.Input.Keyboard.KeyCodes.A, false);
+      this.keyS = kb.addKey(Phaser.Input.Keyboard.KeyCodes.S, false);
+      this.keyD = kb.addKey(Phaser.Input.Keyboard.KeyCodes.D, false);
+      this.keyShift = this.cursors.shift;
+      this.keySpace = this.cursors.space;
+      this.keyX = kb.addKey(Phaser.Input.Keyboard.KeyCodes.X, false);
+      this.keyP = kb.addKey(Phaser.Input.Keyboard.KeyCodes.P, false);
+      this.keyEsc = kb.addKey(Phaser.Input.Keyboard.KeyCodes.ESC, false);
 
       this.keySpace.on('down', this.boundOverdriveKey);
       this.keyX.on('down', this.boundOverdriveKey);
@@ -211,6 +232,10 @@ export class InputController {
     if (this.boundPauseKey) {
       this.keyP?.off('down', this.boundPauseKey);
       this.keyEsc?.off('down', this.boundPauseKey);
+    }
+    if (this.scene.input.keyboard) {
+      this.scene.input.keyboard.clearCaptures();
+      this.scene.input.keyboard.removeAllKeys(true);
     }
     if (this.boundPointerDown) {
       this.scene.input.off('pointerdown', this.boundPointerDown);

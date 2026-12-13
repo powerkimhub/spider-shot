@@ -152,7 +152,10 @@ class OverlayManager {
             class="id-input"
             type="text"
             maxlength="16"
-            autocomplete="username"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
             placeholder="${escapeHtml(tr.playerIdPlaceholder)}"
             value="${escapeHtml(initialId)}"
           />
