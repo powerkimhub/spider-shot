@@ -255,7 +255,7 @@ export class GameScene extends Phaser.Scene {
     this.evolution = getEvolutionForLevel(this.currentLevel);
 
     this.shieldAura = this.add
-      .circle(GAME_WIDTH / 2, GAME_HEIGHT - 165, 38, 0x38bdf8, 0.08)
+      .circle(GAME_WIDTH / 2, GAME_HEIGHT - 165, 28, 0x38bdf8, 0.08)
       .setStrokeStyle(2, 0x38bdf8, 0.45)
       .setDepth(18)
       .setVisible(false);
@@ -486,7 +486,7 @@ export class GameScene extends Phaser.Scene {
     for (let i = 0; i < this.evolution.orbitalDrones; i++) {
       const drone = this.add
         .image(this.player.x, this.player.y, 'drone-orb')
-        .setScale(0.72)
+        .setScale(0.54)
         .setDepth(19);
       this.orbitalDrones.push(drone);
     }
@@ -634,8 +634,8 @@ export class GameScene extends Phaser.Scene {
     // Update orbital drones (Lv.4 & Lv.5)
     for (let i = 0; i < this.orbitalDrones.length; i++) {
       const side = i === 0 ? -1 : 1;
-      const bobY = Math.sin(this.time.now * 0.007 + i * Math.PI) * 8;
-      this.orbitalDrones[i].setPosition(this.player.x + side * 44, this.player.y + 8 + bobY);
+      const bobY = Math.sin(this.time.now * 0.007 + i * Math.PI) * 6;
+      this.orbitalDrones[i].setPosition(this.player.x + side * 34, this.player.y + 6 + bobY);
       this.orbitalDrones[i].rotation += dt * 2.5 * side;
     }
 
@@ -823,7 +823,10 @@ export class GameScene extends Phaser.Scene {
     homing: boolean
   ): void {
     const key = piercing ? 'bullet-rail' : homing ? 'bullet-homing' : 'bullet-player';
-    const sprite = this.add.image(x, y, key).setDepth(16);
+    const sprite = this.add
+      .image(x, y, key)
+      .setScale(piercing ? 0.85 : 0.82)
+      .setDepth(16);
     if (!homing) {
       sprite.rotation = Math.atan2(vy, vx) + Math.PI / 2;
     }
@@ -1849,36 +1852,36 @@ export class GameScene extends Phaser.Scene {
 
     // 1. Dynamic plasma thruster flames behind CB-Spider
     const flicker = 0.78 + Math.sin(this.time.now * 0.045) * 0.22;
-    const baseY = this.player.y + 28 * (this.evolution.displayScale / 0.56);
-    const plumeH = (12 + this.evolution.level * 3) * flicker;
+    const baseY = this.player.y + 20 * (this.evolution.displayScale / 0.36);
+    const plumeH = (9 + this.evolution.level * 2.4) * flicker;
     this.worldFxGraphics.fillStyle(this.evolution.accentColor, 0.55);
     this.worldFxGraphics.fillTriangle(
-      this.player.x - 7,
+      this.player.x - 5,
       baseY,
-      this.player.x + 7,
+      this.player.x + 5,
       baseY,
       this.player.x,
       baseY + plumeH
     );
     this.worldFxGraphics.fillStyle(0xe0f2fe, 0.85);
     this.worldFxGraphics.fillTriangle(
-      this.player.x - 3.5,
+      this.player.x - 2.6,
       baseY,
-      this.player.x + 3.5,
+      this.player.x + 2.6,
       baseY,
       this.player.x,
       baseY + plumeH * 0.65
     );
     if (this.evolution.level >= 4) {
-      for (const side of [-14, 14]) {
+      for (const side of [-10, 10]) {
         this.worldFxGraphics.fillStyle(0x38bdf8, 0.5);
         this.worldFxGraphics.fillTriangle(
-          this.player.x + side - 4,
-          baseY - 4,
-          this.player.x + side + 4,
-          baseY - 4,
+          this.player.x + side - 3,
+          baseY - 3,
+          this.player.x + side + 3,
+          baseY - 3,
           this.player.x + side,
-          baseY + plumeH * 0.72
+          baseY + plumeH * 0.7
         );
       }
     }
@@ -1887,7 +1890,7 @@ export class GameScene extends Phaser.Scene {
     if (this.muzzleFlashMs > 0) {
       const a = this.muzzleFlashMs / 55;
       this.worldFxGraphics.fillStyle(0xe0f2fe, a * 0.8);
-      this.worldFxGraphics.fillCircle(this.player.x, this.player.y - 26, 7 + this.evolution.level);
+      this.worldFxGraphics.fillCircle(this.player.x, this.player.y - 20, 5 + this.evolution.level * 0.8);
     }
 
     // 3. Snipe-Proxy laser sight telegraphs & Heavy Enemy mini HP bars

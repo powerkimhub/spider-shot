@@ -2,8 +2,8 @@ export const GAME_WIDTH = 540;
 export const GAME_HEIGHT = 960;
 
 export const PLAYER_BOUNDS = {
-  minX: 34,
-  maxX: GAME_WIDTH - 34,
+  minX: 28,
+  maxX: GAME_WIDTH - 28,
   minY: 96,
   maxY: GAME_HEIGHT - 54,
 } as const;
@@ -14,8 +14,8 @@ export const PLAYER_FOCUS_SPEED = 200;
 export const MOBILE_DRAG_SENSITIVITY = 1.25;
 
 // Modern bullet-hell core hitbox + graze ring radii (pixels).
-export const PLAYER_CORE_RADIUS = 6;
-export const PLAYER_GRAZE_RADIUS = 28;
+export const PLAYER_CORE_RADIUS = 5;
+export const PLAYER_GRAZE_RADIUS = 24;
 export const PLAYER_INVULN_MS = 1350;
 
 export const OVERDRIVE_MAX = 100;

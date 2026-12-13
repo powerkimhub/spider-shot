@@ -36,7 +36,7 @@ export const SPIDER_EVOLUTIONS: readonly SpiderEvolution[] = [
     hasRailBeam: false,
     orbitalDrones: 0,
     bonusMaxHp: 0,
-    displayScale: 0.56,
+    displayScale: 0.36,
   },
   {
     level: 2,
@@ -55,7 +55,7 @@ export const SPIDER_EVOLUTIONS: readonly SpiderEvolution[] = [
     hasRailBeam: false,
     orbitalDrones: 0,
     bonusMaxHp: 0,
-    displayScale: 0.6,
+    displayScale: 0.38,
   },
   {
     level: 3,
@@ -74,7 +74,7 @@ export const SPIDER_EVOLUTIONS: readonly SpiderEvolution[] = [
     hasRailBeam: false,
     orbitalDrones: 0,
     bonusMaxHp: 1,
-    displayScale: 0.64,
+    displayScale: 0.4,
   },
   {
     level: 4,
@@ -93,7 +93,7 @@ export const SPIDER_EVOLUTIONS: readonly SpiderEvolution[] = [
     hasRailBeam: false,
     orbitalDrones: 2,
     bonusMaxHp: 1,
-    displayScale: 0.68,
+    displayScale: 0.42,
   },
   {
     level: 5,
@@ -112,7 +112,7 @@ export const SPIDER_EVOLUTIONS: readonly SpiderEvolution[] = [
     hasRailBeam: true,
     orbitalDrones: 2,
     bonusMaxHp: 2,
-    displayScale: 0.72,
+    displayScale: 0.45,
   },
 ];
 
