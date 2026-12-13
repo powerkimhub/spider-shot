@@ -175,7 +175,7 @@ func buildRouterWithOptions(store *LeaderboardStore, webFS fs.FS, opts routerOpt
 		fileServer.ServeHTTP(w, r)
 	}))
 
-	return withSecurityHeaders(mux, opts.corsOrigin)
+	return withSecurityHeaders(withGzip(mux), opts.corsOrigin)
 }
 
 func writeJSON(w http.ResponseWriter, status int, payload any) {

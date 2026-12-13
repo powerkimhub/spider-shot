@@ -2,7 +2,9 @@ package main
 
 import (
 	"bytes"
+	"compress/gzip"
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
@@ -161,5 +163,40 @@ func TestInternalServerErrorMasking(t *testing.T) {
 	body := rec.Body.String()
 	if strings.Contains(body, "/dev/null") || strings.Contains(body, "leaderboard.json") {
 		t.Fatalf("internal filesystem path leaked in 500 response: %s", body)
+	}
+}
+
+func TestGzipStaticAssetCompression(t *testing.T) {
+	store, err := NewLeaderboardStore(filepath.Join(t.TempDir(), "gz.json"))
+	if err != nil {
+		t.Fatalf("new store: %v", err)
+	}
+	sampleJS := strings.Repeat("console.log('spidershot');", 100)
+	router := buildRouter(store, fstest.MapFS{
+		"assets/app.js": {Data: []byte(sampleJS)},
+	})
+
+	req := httptest.NewRequest(http.MethodGet, "/assets/app.js", nil)
+	req.Header.Set("Accept-Encoding", "gzip, deflate")
+	rec := httptest.NewRecorder()
+	router.ServeHTTP(rec, req)
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d", rec.Code)
+	}
+	if rec.Header().Get("Content-Encoding") != "gzip" {
+		t.Fatalf("expected Content-Encoding=gzip, got %q", rec.Header().Get("Content-Encoding"))
+	}
+	gzReader, err := gzip.NewReader(rec.Body)
+	if err != nil {
+		t.Fatalf("open gzip body: %v", err)
+	}
+	defer gzReader.Close()
+	decoded, err := io.ReadAll(gzReader)
+	if err != nil {
+		t.Fatalf("read gzip body: %v", err)
+	}
+	if string(decoded) != sampleJS {
+		t.Fatalf("decoded gzip content mismatch")
 	}
 }

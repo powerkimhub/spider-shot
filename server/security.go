@@ -1,6 +1,8 @@
 package main
 
 import (
+	"compress/gzip"
+	"io"
 	"net"
 	"net/http"
 	"strings"
@@ -103,5 +105,51 @@ func withSecurityHeaders(next http.Handler, corsOrigin string) http.Handler {
 		}
 
 		next.ServeHTTP(w, r)
+	})
+}
+
+type gzipResponseWriter struct {
+	http.ResponseWriter
+	writer io.Writer
+}
+
+func (g *gzipResponseWriter) Write(b []byte) (int, error) {
+	return g.writer.Write(b)
+}
+
+func isCompressiblePath(path string) bool {
+	if path == "/" {
+		return true
+	}
+	lower := strings.ToLower(path)
+	return strings.HasSuffix(lower, ".js") ||
+		strings.HasSuffix(lower, ".css") ||
+		strings.HasSuffix(lower, ".html") ||
+		strings.HasSuffix(lower, ".svg") ||
+		strings.HasSuffix(lower, ".json") ||
+		strings.HasSuffix(lower, ".webmanifest")
+}
+
+// withGzip compresses static web assets (JS/CSS/HTML/SVG) for faster mobile & VM loads.
+func withGzip(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet ||
+			!strings.Contains(r.Header.Get("Accept-Encoding"), "gzip") ||
+			!isCompressiblePath(r.URL.Path) {
+			next.ServeHTTP(w, r)
+			return
+		}
+		w.Header().Set("Content-Encoding", "gzip")
+		w.Header().Add("Vary", "Accept-Encoding")
+		w.Header().Del("Content-Length")
+
+		gz, err := gzip.NewWriterLevel(w, gzip.BestSpeed)
+		if err != nil {
+			next.ServeHTTP(w, r)
+			return
+		}
+		defer gz.Close()
+
+		next.ServeHTTP(&gzipResponseWriter{ResponseWriter: w, writer: gz}, r)
 	})
 }

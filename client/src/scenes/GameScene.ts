@@ -23,11 +23,11 @@ import {
   draftUpgradeChoices,
   UpgradeModifiers,
 } from '../config/upgrades';
+import { t } from '../i18n/translations';
 import { InputController } from '../systems/InputController';
 import { ScoreSystem } from '../systems/ScoreSystem';
 import { soundEngine } from '../systems/SoundEngine';
 import { overlayManager, RunSummary } from '../ui/OverlayManager';
-import { t } from '../i18n/translations';
 
 interface PlayerBullet {
   sprite: Phaser.GameObjects.Image;
@@ -61,6 +61,9 @@ interface EnemyEntity {
   vy: number;
   phase: number;
   hitFlashMs: number;
+  // Sniper telegraph state
+  telegraphMs: number;
+  telegraphAngle: number;
 }
 
 interface BossEntity {
@@ -71,6 +74,7 @@ interface BossEntity {
   radius: number;
   ageMs: number;
   entered: boolean;
+  phase: 1 | 2 | 3;
   fireTimerMs: number;
   altTimerMs: number;
   spiralAngle: number;
@@ -87,13 +91,41 @@ interface PickupEntity {
 interface FloatingText {
   text: Phaser.GameObjects.Text;
   lifeMs: number;
+  maxLifeMs: number;
   vy: number;
+}
+
+interface ShockwaveRing {
+  x: number;
+  y: number;
+  radius: number;
+  maxRadius: number;
+  color: number;
+  lineWidth: number;
+  ageMs: number;
+  durationMs: number;
 }
 
 interface ScheduledSpawn {
   triggerMs: number;
   wave: WaveSpawn;
   spawned: boolean;
+}
+
+interface BgNebula {
+  x: number;
+  y: number;
+  radius: number;
+  speed: number;
+  alpha: number;
+}
+
+interface BgStreak {
+  x: number;
+  y: number;
+  len: number;
+  speed: number;
+  alpha: number;
 }
 
 export class GameScene extends Phaser.Scene {
@@ -119,23 +151,31 @@ export class GameScene extends Phaser.Scene {
   private overdriveActiveMs = 0;
   private fireTimerMs = 0;
   private homingTimerMs = 0;
+  private muzzleFlashMs = 0;
+  private hitstopMs = 0;
+  private lastComboDisplayed = 0;
 
   // World & entities
   private bgGraphics!: Phaser.GameObjects.Graphics;
-  private fxGraphics!: Phaser.GameObjects.Graphics;
+  private worldFxGraphics!: Phaser.GameObjects.Graphics;
+  private overlayFxGraphics!: Phaser.GameObjects.Graphics;
   private gridOffset = 0;
   private stars: Array<{ x: number; y: number; speed: number; size: number; alpha: number }> = [];
+  private nebulas: BgNebula[] = [];
+  private streaks: BgStreak[] = [];
   private playerBullets: PlayerBullet[] = [];
   private enemyBullets: EnemyBullet[] = [];
   private enemies: EnemyEntity[] = [];
   private boss: BossEntity | null = null;
   private pickups: PickupEntity[] = [];
   private floatingTexts: FloatingText[] = [];
+  private shockwaves: ShockwaveRing[] = [];
 
   // Level pacing
   private levelElapsedMs = 0;
   private scheduledSpawns: ScheduledSpawn[] = [];
   private bossTriggered = false;
+  private bossWarningMs = 0;
   private bossFightStartMs = 0;
   private stageTransitioning = false;
   private paused = false;
@@ -144,10 +184,12 @@ export class GameScene extends Phaser.Scene {
 
   // Input & HUD
   private inputCtrl!: InputController;
+  private visibilityHandler?: () => void;
   private hudSpiderIcon!: Phaser.GameObjects.Image;
   private hudLevelText!: Phaser.GameObjects.Text;
   private hudEvoText!: Phaser.GameObjects.Text;
   private hudHpGraphics!: Phaser.GameObjects.Graphics;
+  private hudProgressGraphics!: Phaser.GameObjects.Graphics;
   private hudScoreText!: Phaser.GameObjects.Text;
   private hudComboText!: Phaser.GameObjects.Text;
   private hudOdGraphics!: Phaser.GameObjects.Graphics;
@@ -173,6 +215,10 @@ export class GameScene extends Phaser.Scene {
     this.invulnMs = 800;
     this.overdrive = 35;
     this.overdriveActiveMs = 0;
+    this.muzzleFlashMs = 0;
+    this.hitstopMs = 0;
+    this.lastComboDisplayed = 0;
+    this.bossWarningMs = 0;
     this.paused = false;
     this.gameOver = false;
     this.stageTransitioning = false;
@@ -182,6 +228,7 @@ export class GameScene extends Phaser.Scene {
     this.enemyBullets = [];
     this.pickups = [];
     this.floatingTexts = [];
+    this.shockwaves = [];
     this.orbitalDrones = [];
     this.pendingSpawnTimers = [];
   }
@@ -191,18 +238,10 @@ export class GameScene extends Phaser.Scene {
     this.runStartMs = performance.now();
 
     this.bgGraphics = this.add.graphics().setDepth(0);
-    this.fxGraphics = this.add.graphics().setDepth(15);
+    this.worldFxGraphics = this.add.graphics().setDepth(15);
+    this.overlayFxGraphics = this.add.graphics().setDepth(38);
 
-    this.stars = [];
-    for (let i = 0; i < 65; i++) {
-      this.stars.push({
-        x: Phaser.Math.Between(0, GAME_WIDTH),
-        y: Phaser.Math.Between(0, GAME_HEIGHT),
-        speed: Phaser.Math.FloatBetween(30, 125),
-        size: Phaser.Math.FloatBetween(1, 2.5),
-        alpha: Phaser.Math.FloatBetween(0.25, 0.85),
-      });
-    }
+    this.initBackgroundLayers();
 
     this.evolution = getEvolutionForLevel(this.currentLevel);
 
@@ -236,17 +275,69 @@ export class GameScene extends Phaser.Scene {
       () => this.togglePause()
     );
 
+    // Auto-pause if player switches tabs or receives a mobile notification/call.
+    this.visibilityHandler = () => {
+      if (document.hidden && !this.paused && !this.gameOver && !this.stageTransitioning) {
+        this.togglePause();
+      }
+    };
+    document.addEventListener('visibilitychange', this.visibilityHandler);
+
+    // Guarantee clean listener teardown on restart or scene exit.
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.clearPendingTimers();
+      this.inputCtrl?.destroy();
+      if (this.visibilityHandler) {
+        document.removeEventListener('visibilitychange', this.visibilityHandler);
+        this.visibilityHandler = undefined;
+      }
+      soundEngine.stopBgm();
+    });
+
     this.startLevel(this.currentLevel);
+  }
+
+  private initBackgroundLayers(): void {
+    this.stars = [];
+    for (let i = 0; i < 65; i++) {
+      this.stars.push({
+        x: Phaser.Math.Between(0, GAME_WIDTH),
+        y: Phaser.Math.Between(0, GAME_HEIGHT),
+        speed: Phaser.Math.FloatBetween(30, 115),
+        size: Phaser.Math.FloatBetween(1, 2.4),
+        alpha: Phaser.Math.FloatBetween(0.25, 0.85),
+      });
+    }
+
+    this.nebulas = [];
+    for (let i = 0; i < 6; i++) {
+      this.nebulas.push({
+        x: Phaser.Math.Between(40, GAME_WIDTH - 40),
+        y: Phaser.Math.Between(0, GAME_HEIGHT),
+        radius: Phaser.Math.Between(55, 115),
+        speed: Phaser.Math.FloatBetween(14, 28),
+        alpha: Phaser.Math.FloatBetween(0.05, 0.11),
+      });
+    }
+
+    this.streaks = [];
+    for (let i = 0; i < 14; i++) {
+      this.streaks.push({
+        x: Phaser.Math.Between(10, GAME_WIDTH - 10),
+        y: Phaser.Math.Between(0, GAME_HEIGHT),
+        len: Phaser.Math.Between(22, 58),
+        speed: Phaser.Math.FloatBetween(240, 420),
+        alpha: Phaser.Math.FloatBetween(0.08, 0.2),
+      });
+    }
   }
 
   private createHud(): void {
     // Top translucent bar
     this.add
-      .rectangle(GAME_WIDTH / 2, 42, GAME_WIDTH, 84, 0x050b18, 0.78)
+      .rectangle(GAME_WIDTH / 2, 42, GAME_WIDTH, 84, 0x050b18, 0.8)
       .setDepth(40);
-    this.add
-      .line(GAME_WIDTH / 2, 84, 0, 0, GAME_WIDTH, 0, 0x38bdf8, 0.35)
-      .setDepth(40);
+    this.hudProgressGraphics = this.add.graphics().setDepth(41);
 
     // Top-left: Evolving CB-Spider Badge + Level + HP
     this.add
@@ -378,7 +469,6 @@ export class GameScene extends Phaser.Scene {
     this.evolution = getEvolutionForLevel(levelNum);
     this.scoreSystem.startNewLevel();
 
-    // Update CB-Spider sprite and HUD badge to the current level's evolved icon!
     const tr = t();
     const localizedEvoName = tr.evolutions[this.evolution.level]?.name || this.evolution.koreanName;
     const localizedStageName = this.scenario.isOverclock
@@ -400,6 +490,7 @@ export class GameScene extends Phaser.Scene {
 
     this.levelElapsedMs = 0;
     this.bossTriggered = false;
+    this.bossWarningMs = 0;
     this.stageTransitioning = false;
     this.boss = null;
     this.bossNameText.setVisible(false);
@@ -413,6 +504,7 @@ export class GameScene extends Phaser.Scene {
     }));
 
     soundEngine.startBgm(this.currentLevel);
+    this.spawnShockwave(this.player.x, this.player.y, 110, this.evolution.accentColor, 3, 420);
     this.showBanner(
       `LEVEL ${this.currentLevel}\n${localizedStageName}`,
       this.evolution.accentHex,
@@ -421,8 +513,8 @@ export class GameScene extends Phaser.Scene {
   }
 
   private clearPendingTimers(): void {
-    for (const t of this.pendingSpawnTimers) {
-      t.remove(false);
+    for (const timer of this.pendingSpawnTimers) {
+      timer.remove(false);
     }
     this.pendingSpawnTimers = [];
   }
@@ -455,23 +547,39 @@ export class GameScene extends Phaser.Scene {
   public update(_time: number, delta: number): void {
     if (this.paused || this.gameOver) return;
     const clampedDelta = Math.min(50, delta);
-    const dt = clampedDelta / 1000;
 
+    // Brief arcade hitstop freeze for high-impact hits and boss kills.
+    if (this.hitstopMs > 0) {
+      this.hitstopMs = Math.max(0, this.hitstopMs - clampedDelta);
+      this.drawWorldFx(clampedDelta);
+      this.drawOverlayFx();
+      return;
+    }
+
+    const dt = clampedDelta / 1000;
     this.drawBackground(dt);
 
     if (this.stageTransitioning) {
       this.updateFloatingTexts(clampedDelta);
+      this.drawWorldFx(clampedDelta);
+      this.drawOverlayFx();
       this.drawHud();
       return;
     }
 
     this.levelElapsedMs += clampedDelta;
     this.scoreSystem.update(clampedDelta);
+    if (this.muzzleFlashMs > 0) {
+      this.muzzleFlashMs = Math.max(0, this.muzzleFlashMs - clampedDelta);
+    }
+    if (this.bossWarningMs > 0) {
+      this.bossWarningMs = Math.max(0, this.bossWarningMs - clampedDelta);
+    }
 
     // 1. Player movement & visual polish
     const move = this.inputCtrl.updatePlayerPosition(this.player, clampedDelta);
     const targetRot = Phaser.Math.Clamp(move.vx * 0.00045, -0.22, 0.22);
-    this.player.rotation = Phaser.Math.Linear(this.player.rotation, targetRot, 0.18);
+    this.player.rotation = Phaser.Math.Linear(this.player.rotation, targetRot, 0.2);
     this.coreDot.setPosition(this.player.x, this.player.y);
     this.coreDot.setAlpha(move.isFocus ? 1 : 0.72);
     this.grazeRing.setPosition(this.player.x, this.player.y);
@@ -495,7 +603,7 @@ export class GameScene extends Phaser.Scene {
       this.orbitalDrones[i].rotation += dt * 2.5 * side;
     }
 
-    // Invulnerability blink & Overdrive timer
+    // Invulnerability blink & Overdrive active wave
     if (this.invulnMs > 0) {
       this.invulnMs = Math.max(0, this.invulnMs - clampedDelta);
       this.player.setAlpha(Math.floor(this.invulnMs / 75) % 2 === 0 ? 0.45 : 1);
@@ -505,6 +613,7 @@ export class GameScene extends Phaser.Scene {
 
     if (this.overdriveActiveMs > 0) {
       this.overdriveActiveMs = Math.max(0, this.overdriveActiveMs - clampedDelta);
+      this.cancelBulletsInOverdriveWave();
     }
 
     // 2. Auto-Fire Weapons
@@ -521,8 +630,9 @@ export class GameScene extends Phaser.Scene {
     this.updatePickups(dt);
     this.updateFloatingTexts(clampedDelta);
 
-    // 5. Render Overdrive FX & HUD
-    this.drawFx();
+    // 5. Render world effects, screen vignettes, and HUD
+    this.drawWorldFx(clampedDelta);
+    this.drawOverlayFx();
     this.drawHud();
   }
 
@@ -540,24 +650,51 @@ export class GameScene extends Phaser.Scene {
     );
     this.bgGraphics.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
 
-    // Scrolling multi-cloud grid
+    // Layer 1 (Far): Drifting multi-cloud nebula rings
+    for (const n of this.nebulas) {
+      n.y += n.speed * dt;
+      if (n.y - n.radius > GAME_HEIGHT) {
+        n.y = -n.radius;
+        n.x = Phaser.Math.Between(40, GAME_WIDTH - 40);
+      }
+      this.bgGraphics.fillStyle(this.scenario.gridColor, n.alpha);
+      this.bgGraphics.fillCircle(n.x, n.y, n.radius);
+      this.bgGraphics.lineStyle(1, this.scenario.gridColor, n.alpha * 1.6);
+      this.bgGraphics.strokeCircle(n.x, n.y, n.radius * 0.72);
+    }
+
+    // Layer 2 (Mid): Scrolling multi-cloud grid + intersection nodes
     this.bgGraphics.lineStyle(1, this.scenario.gridColor, 0.14);
     for (let x = 0; x <= GAME_WIDTH; x += 45) {
       this.bgGraphics.lineBetween(x, 0, x, GAME_HEIGHT);
     }
     for (let y = this.gridOffset; y <= GAME_HEIGHT; y += 48) {
       this.bgGraphics.lineBetween(0, y, GAME_WIDTH, y);
+      for (let x = 45; x < GAME_WIDTH; x += 90) {
+        this.bgGraphics.fillStyle(this.scenario.gridColor, 0.22);
+        this.bgGraphics.fillCircle(x, y, 1.8);
+      }
     }
 
-    // Star/packet particles
+    // Layer 3 (Near): Stars & high-speed optical fiber streaks
     for (const s of this.stars) {
-      s.y += s.speed * (1 + this.currentLevel * 0.1) * dt;
+      s.y += s.speed * (1 + this.currentLevel * 0.08) * dt;
       if (s.y > GAME_HEIGHT) {
         s.y = -4;
         s.x = Phaser.Math.Between(0, GAME_WIDTH);
       }
       this.bgGraphics.fillStyle(0xe0f2fe, s.alpha);
       this.bgGraphics.fillCircle(s.x, s.y, s.size);
+    }
+
+    for (const st of this.streaks) {
+      st.y += st.speed * (1 + this.currentLevel * 0.06) * dt;
+      if (st.y - st.len > GAME_HEIGHT) {
+        st.y = -st.len;
+        st.x = Phaser.Math.Between(10, GAME_WIDTH - 10);
+      }
+      this.bgGraphics.lineStyle(1.4, this.scenario.gridColor, st.alpha);
+      this.bgGraphics.lineBetween(st.x, st.y, st.x, st.y + st.len);
     }
   }
 
@@ -590,6 +727,7 @@ export class GameScene extends Phaser.Scene {
     const speed = 780;
     const count = evo.shotCount;
 
+    this.muzzleFlashMs = 55;
     soundEngine.playShoot(evo.level);
 
     if (count === 1) {
@@ -600,8 +738,8 @@ export class GameScene extends Phaser.Scene {
     } else {
       const halfSpread = Phaser.Math.DegToRad(evo.spreadDeg / 2);
       for (let i = 0; i < count; i++) {
-        const t = count === 1 ? 0.5 : i / (count - 1);
-        const angle = -Math.PI / 2 + Phaser.Math.Linear(-halfSpread, halfSpread, t);
+        const frac = count === 1 ? 0.5 : i / (count - 1);
+        const angle = -Math.PI / 2 + Phaser.Math.Linear(-halfSpread, halfSpread, frac);
         const vx = Math.cos(angle) * speed;
         const vy = Math.sin(angle) * speed;
         this.spawnPlayerBullet(this.player.x, this.player.y - 24, vx, vy, dmg, false, false);
@@ -666,7 +804,9 @@ export class GameScene extends Phaser.Scene {
 
   private updatePlayerBullets(dt: number): void {
     for (let i = this.playerBullets.length - 1; i >= 0; i--) {
+      if (this.gameOver || this.stageTransitioning) break;
       const b = this.playerBullets[i];
+      if (!b) continue;
 
       if (b.homing) {
         const target = this.findNearestHostile(b.sprite.x, b.sprite.y);
@@ -699,7 +839,7 @@ export class GameScene extends Phaser.Scene {
       // Check enemy collisions
       for (let j = this.enemies.length - 1; j >= 0; j--) {
         const e = this.enemies[j];
-        if (b.hitSet.has(e)) continue;
+        if (!e || b.hitSet.has(e)) continue;
         const dist = Phaser.Math.Distance.Between(b.sprite.x, b.sprite.y, e.sprite.x, e.sprite.y);
         if (dist <= e.radius + 10) {
           b.hitSet.add(e);
@@ -924,6 +1064,8 @@ export class GameScene extends Phaser.Scene {
       vy,
       phase: Phaser.Math.FloatBetween(0, Math.PI * 2),
       hitFlashMs: 0,
+      telegraphMs: 0,
+      telegraphAngle: Math.PI / 2,
     });
   }
 
@@ -931,7 +1073,9 @@ export class GameScene extends Phaser.Scene {
     const bSpeed = 230 * this.scenario.bulletSpeedMultiplier;
 
     for (let i = this.enemies.length - 1; i >= 0; i--) {
+      if (this.gameOver || this.stageTransitioning) break;
       const e = this.enemies[i];
+      if (!e) continue;
       e.ageMs += deltaMs;
 
       if (e.hitFlashMs > 0) {
@@ -969,10 +1113,26 @@ export class GameScene extends Phaser.Scene {
           break;
       }
 
-      // Enemy firing logic
-      e.fireCooldownMs -= deltaMs;
-      if (e.fireCooldownMs <= 0 && e.sprite.y > 40 && e.sprite.y < GAME_HEIGHT * 0.72) {
-        this.fireEnemyPattern(e, bSpeed);
+      // Handle snipe-proxy laser telegraph countdown before firing high-speed bolt.
+      if (e.telegraphMs > 0) {
+        e.telegraphMs -= deltaMs;
+        if (e.telegraphMs <= 0) {
+          const x = e.sprite.x;
+          const y = e.sprite.y + 14;
+          this.spawnEnemyBullet(
+            x,
+            y,
+            Math.cos(e.telegraphAngle) * bSpeed * 1.48,
+            Math.sin(e.telegraphAngle) * bSpeed * 1.48,
+            true
+          );
+          e.fireCooldownMs = 1550;
+        }
+      } else {
+        e.fireCooldownMs -= deltaMs;
+        if (e.fireCooldownMs <= 0 && e.sprite.y > 40 && e.sprite.y < GAME_HEIGHT * 0.72) {
+          this.fireEnemyPattern(e, bSpeed);
+        }
       }
 
       // Direct collision with player core
@@ -1015,14 +1175,9 @@ export class GameScene extends Phaser.Scene {
         e.fireCooldownMs = 1550;
         break;
       case 'snipe-proxy':
-        this.spawnEnemyBullet(
-          x,
-          y,
-          Math.cos(aimAngle) * baseSpeed * 1.45,
-          Math.sin(aimAngle) * baseSpeed * 1.45,
-          true
-        );
-        e.fireCooldownMs = 1600;
+        // Lock aim angle and display a 450ms crimson laser telegraph before shooting.
+        e.telegraphAngle = aimAngle;
+        e.telegraphMs = 450;
         break;
       case 'spin-node':
       case 'lockin-turret':
@@ -1054,11 +1209,13 @@ export class GameScene extends Phaser.Scene {
       const x = e.sprite.x;
       const y = e.sprite.y;
       const kind = e.kind;
+      const isHeavy = e.maxHp >= 100;
       const gained = this.scoreSystem.recordKill(e.score, this.modifiers.scoreBonusMult);
-      this.addOverdrive(3.8);
+      this.addOverdrive(isHeavy ? 6.5 : 3.8);
       this.spawnFloatingText(x, y, `+${gained}`, '#fde047');
-      this.spawnSparkBurst(x, y, 0xfb7185, 10);
-      soundEngine.playEnemyExplode(e.maxHp >= 100);
+      this.spawnSparkBurst(x, y, 0xfb7185, isHeavy ? 16 : 10);
+      this.spawnShockwave(x, y, isHeavy ? 66 : 38, isHeavy ? 0xfacc15 : 0xfb7185, isHeavy ? 3 : 2, 260);
+      soundEngine.playEnemyExplode(isHeavy);
 
       // Death-burst enemies scatter warning projectiles!
       if (kind === 'zombie-vm') {
@@ -1082,6 +1239,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private triggerBossEncounter(): void {
+    this.bossWarningMs = 2100;
     soundEngine.playBossWarning();
     this.showBanner(
       `⚠ WARNING ⚠\n${this.scenario.boss.name}\n${this.scenario.boss.subtitle}`,
@@ -1105,6 +1263,7 @@ export class GameScene extends Phaser.Scene {
         radius: 64,
         ageMs: 0,
         entered: false,
+        phase: 1,
         fireTimerMs: 900,
         altTimerMs: 2400,
         spiralAngle: 0,
@@ -1135,6 +1294,7 @@ export class GameScene extends Phaser.Scene {
       boss.sprite.y = Phaser.Math.Linear(boss.sprite.y, 195, 3.2 * dt);
       if (Math.abs(boss.sprite.y - 195) < 4) {
         boss.entered = true;
+        this.spawnShockwave(boss.sprite.x, boss.sprite.y, 130, boss.config.accentColor, 3, 450);
       }
       return;
     }
@@ -1142,6 +1302,15 @@ export class GameScene extends Phaser.Scene {
     const hpRatio = boss.hp / boss.maxHp;
     const isPhase2 = hpRatio <= 0.55;
     const isPhase3 = boss.config.patternId === 5 && hpRatio <= 0.33;
+
+    // Dramatic boss phase transitions with clear visual & fairness cues!
+    if (isPhase3 && boss.phase < 3) {
+      boss.phase = 3;
+      this.triggerBossPhaseShift(boss, '⚡ FINAL PHASE — SINGULARITY! ⚡', '#fde047');
+    } else if (isPhase2 && boss.phase < 2) {
+      boss.phase = 2;
+      this.triggerBossPhaseShift(boss, '⚠ PHASE 2 — OVERLOAD! ⚠', '#fb7185');
+    }
 
     // Boss horizontal hover movement
     const swaySpeed = isPhase3 ? 0.0022 : isPhase2 ? 0.0017 : 0.0012;
@@ -1160,31 +1329,26 @@ export class GameScene extends Phaser.Scene {
     if (boss.fireTimerMs <= 0) {
       switch (boss.config.patternId) {
         case 1:
-          // NAT-CRUSHER: dual port fans + phase 2 ring
           this.spawnFanBullets(x - 48, y, Math.PI / 2, 5, 0.24, bSpeed * 0.92);
           this.spawnFanBullets(x + 48, y, Math.PI / 2, 5, 0.24, bSpeed * 0.92);
           boss.fireTimerMs = isPhase2 ? 980 : 1250;
           break;
         case 2:
-          // FORK-BOMB: spread volley + periodic VM drone summon
           this.spawnFanBullets(x, y, aimAngle, isPhase2 ? 7 : 5, 0.2, bSpeed * 0.96, true);
           boss.fireTimerMs = isPhase2 ? 900 : 1180;
           break;
         case 3:
-          // BGP-HIJACKER: rotating double spiral from 3 nodes
           boss.spiralAngle += 0.38;
           this.spawnRingBullets(x, y, isPhase2 ? 8 : 6, boss.spiralAngle, bSpeed * 0.9);
           boss.fireTimerMs = isPhase2 ? 420 : 560;
           break;
         case 4:
-          // THROTTLE-LORD: side lane walls + center aimed burst
           this.spawnEnemyBullet(x - 90, y, 0, bSpeed * 1.15, true);
           this.spawnEnemyBullet(x + 90, y, 0, bSpeed * 1.15, true);
           this.spawnFanBullets(x, y, aimAngle, isPhase2 ? 7 : 5, 0.18, bSpeed);
           boss.fireTimerMs = isPhase2 ? 760 : 980;
           break;
         case 5:
-          // MONOLITH-ZERO: 3-phase singularity mandala
           boss.spiralAngle += isPhase3 ? 0.32 : 0.24;
           this.spawnRingBullets(
             x,
@@ -1218,6 +1382,18 @@ export class GameScene extends Phaser.Scene {
     }
   }
 
+  private triggerBossPhaseShift(boss: BossEntity, banner: string, colorHex: string): void {
+    this.cameras.main.shake(220, 0.011);
+    this.spawnShockwave(boss.sprite.x, boss.sprite.y, 200, 0xfb7185, 4, 520);
+    this.spawnSparkBurst(boss.sprite.x, boss.sprite.y, 0xfde047, 16);
+    soundEngine.playBossWarning();
+    this.showBanner(banner, colorHex, 1300);
+
+    // Give a brief fair breather & reward a healing/EMP drop on phase break.
+    boss.fireTimerMs = Math.max(boss.fireTimerMs, 850);
+    this.spawnPickup(boss.sprite.x, boss.sprite.y + 24, this.hp < this.maxHp ? 'heal' : 'emp');
+  }
+
   private damageBoss(damage: number): void {
     if (!this.boss || !this.boss.entered) return;
     this.boss.hp -= damage;
@@ -1234,6 +1410,7 @@ export class GameScene extends Phaser.Scene {
     const boss = this.boss;
     if (!boss) return;
     this.stageTransitioning = true;
+    this.hitstopMs = 70;
     this.clearPendingTimers();
 
     const bx = boss.sprite.x;
@@ -1263,6 +1440,8 @@ export class GameScene extends Phaser.Scene {
 
     const gained = this.scoreSystem.recordKill(bossScore, this.modifiers.scoreBonusMult);
     this.spawnFloatingText(bx, by, `BOSS CLEAR +${gained}`, '#fde047');
+    this.spawnShockwave(bx, by, 260, 0xfde047, 5, 620);
+    this.spawnShockwave(bx, by, 180, 0x38bdf8, 3, 460);
     this.spawnSparkBurst(bx, by, 0xfde047, 28);
     this.spawnSparkBurst(bx, by, 0x38bdf8, 20);
     this.cameras.main.shake(320, 0.015);
@@ -1291,7 +1470,6 @@ export class GameScene extends Phaser.Scene {
           this.modifiers = applyUpgradeCard(this.modifiers, picked.id);
           const nextEvo = getEvolutionForLevel(nextLevel);
           this.maxHp = 5 + nextEvo.bonusMaxHp + this.modifiers.bonusMaxHp;
-          // Heal +1 HP on level clear plus any Cloud Shield heal.
           this.hp = Math.min(this.maxHp, this.hp + 1 + this.modifiers.healHp);
           if (this.modifiers.instantOverdrive > 0) {
             this.addOverdrive(this.modifiers.instantOverdrive);
@@ -1356,7 +1534,9 @@ export class GameScene extends Phaser.Scene {
 
   private updateEnemyBullets(dt: number): void {
     for (let i = this.enemyBullets.length - 1; i >= 0; i--) {
+      if (this.gameOver || this.stageTransitioning) break;
       const b = this.enemyBullets[i];
+      if (!b) continue;
       b.sprite.x += b.vx * dt;
       b.sprite.y += b.vy * dt;
 
@@ -1383,7 +1563,8 @@ export class GameScene extends Phaser.Scene {
         b.sprite.destroy();
         this.enemyBullets.splice(i, 1);
         this.damagePlayer();
-        continue;
+        // damagePlayer clears nearby bullets from this.enemyBullets; stop this frame's pass safely.
+        break;
       }
 
       // Near-Miss Graze Detection
@@ -1398,22 +1579,44 @@ export class GameScene extends Phaser.Scene {
     }
   }
 
+  private cancelBulletsInOverdriveWave(): void {
+    const progress = 1 - this.overdriveActiveMs / OVERDRIVE_DURATION_MS;
+    const waveRadius = 48 + progress * 480;
+    let canceled = 0;
+    for (let i = this.enemyBullets.length - 1; i >= 0; i--) {
+      const eb = this.enemyBullets[i];
+      const d = Phaser.Math.Distance.Between(eb.sprite.x, eb.sprite.y, this.player.x, this.player.y);
+      if (d <= waveRadius) {
+        this.spawnPickup(eb.sprite.x, eb.sprite.y, 'shard');
+        this.spawnSparkBurst(eb.sprite.x, eb.sprite.y, 0x38bdf8, 2);
+        eb.sprite.destroy();
+        this.enemyBullets.splice(i, 1);
+        canceled++;
+      }
+    }
+    if (canceled > 0) {
+      this.scoreSystem.recordBulletCancel(canceled, this.modifiers.scoreBonusMult);
+    }
+  }
+
   private damagePlayer(): void {
     if (this.invulnMs > 0 || this.overdriveActiveMs > 0 || this.gameOver) return;
 
     this.hp -= 1;
     this.invulnMs = PLAYER_INVULN_MS;
+    this.hitstopMs = 45;
     this.scoreSystem.recordPlayerHit();
     soundEngine.playPlayerHit();
     this.cameras.main.shake(180, 0.012);
     this.cameras.main.flash(140, 244, 63, 94);
+    this.spawnShockwave(this.player.x, this.player.y, 115, 0xfb7185, 3, 280);
     this.spawnSparkBurst(this.player.x, this.player.y, 0xfb7185, 14);
     this.spawnFloatingText(this.player.x, this.player.y - 24, 'HIT!', '#fb7185');
 
     // Clear bullets immediately around player to prevent unfair double-hit.
     for (let i = this.enemyBullets.length - 1; i >= 0; i--) {
       const b = this.enemyBullets[i];
-      if (Phaser.Math.Distance.Between(b.sprite.x, b.sprite.y, this.player.x, this.player.y) < 110) {
+      if (Phaser.Math.Distance.Between(b.sprite.x, b.sprite.y, this.player.x, this.player.y) < 115) {
         b.sprite.destroy();
         this.enemyBullets.splice(i, 1);
       }
@@ -1525,6 +1728,26 @@ export class GameScene extends Phaser.Scene {
     }
   }
 
+  private spawnShockwave(
+    x: number,
+    y: number,
+    maxRadius: number,
+    color: number,
+    lineWidth: number,
+    durationMs: number
+  ): void {
+    this.shockwaves.push({
+      x,
+      y,
+      radius: 8,
+      maxRadius,
+      color,
+      lineWidth,
+      ageMs: 0,
+      durationMs,
+    });
+  }
+
   private spawnSparkBurst(x: number, y: number, tint: number, count: number): void {
     for (let i = 0; i < count; i++) {
       const p = this.add.image(x, y, 'particle-spark').setTint(tint).setDepth(25);
@@ -1553,7 +1776,7 @@ export class GameScene extends Phaser.Scene {
       })
       .setOrigin(0.5)
       .setDepth(35);
-    this.floatingTexts.push({ text, lifeMs: 650, vy: -46 });
+    this.floatingTexts.push({ text, lifeMs: 650, maxLifeMs: 650, vy: -46 });
   }
 
   private updateFloatingTexts(deltaMs: number): void {
@@ -1562,7 +1785,7 @@ export class GameScene extends Phaser.Scene {
       const ft = this.floatingTexts[i];
       ft.lifeMs -= deltaMs;
       ft.text.y += ft.vy * dt;
-      ft.text.setAlpha(Math.max(0, ft.lifeMs / 650));
+      ft.text.setAlpha(Math.max(0, ft.lifeMs / ft.maxLifeMs));
       if (ft.lifeMs <= 0) {
         ft.text.destroy();
         this.floatingTexts.splice(i, 1);
@@ -1570,25 +1793,170 @@ export class GameScene extends Phaser.Scene {
     }
   }
 
-  private drawFx(): void {
-    this.fxGraphics.clear();
+  private drawWorldFx(deltaMs: number): void {
+    this.worldFxGraphics.clear();
+
+    // 1. Dynamic plasma thruster flames behind CB-Spider
+    const flicker = 0.78 + Math.sin(this.time.now * 0.045) * 0.22;
+    const baseY = this.player.y + 28 * (this.evolution.displayScale / 0.56);
+    const plumeH = (12 + this.evolution.level * 3) * flicker;
+    this.worldFxGraphics.fillStyle(this.evolution.accentColor, 0.55);
+    this.worldFxGraphics.fillTriangle(
+      this.player.x - 7,
+      baseY,
+      this.player.x + 7,
+      baseY,
+      this.player.x,
+      baseY + plumeH
+    );
+    this.worldFxGraphics.fillStyle(0xe0f2fe, 0.85);
+    this.worldFxGraphics.fillTriangle(
+      this.player.x - 3.5,
+      baseY,
+      this.player.x + 3.5,
+      baseY,
+      this.player.x,
+      baseY + plumeH * 0.65
+    );
+    if (this.evolution.level >= 4) {
+      for (const side of [-14, 14]) {
+        this.worldFxGraphics.fillStyle(0x38bdf8, 0.5);
+        this.worldFxGraphics.fillTriangle(
+          this.player.x + side - 4,
+          baseY - 4,
+          this.player.x + side + 4,
+          baseY - 4,
+          this.player.x + side,
+          baseY + plumeH * 0.72
+        );
+      }
+    }
+
+    // 2. Muzzle flash on shot
+    if (this.muzzleFlashMs > 0) {
+      const a = this.muzzleFlashMs / 55;
+      this.worldFxGraphics.fillStyle(0xe0f2fe, a * 0.8);
+      this.worldFxGraphics.fillCircle(this.player.x, this.player.y - 26, 7 + this.evolution.level);
+    }
+
+    // 3. Snipe-Proxy laser sight telegraphs & Heavy Enemy mini HP bars
+    for (const e of this.enemies) {
+      if (e.telegraphMs > 0) {
+        const pulse = 0.4 + Math.abs(Math.sin(this.time.now * 0.03)) * 0.6;
+        const sx = e.sprite.x;
+        const sy = e.sprite.y + 14;
+        const ex = sx + Math.cos(e.telegraphAngle) * 760;
+        const ey = sy + Math.sin(e.telegraphAngle) * 760;
+        this.worldFxGraphics.lineStyle(2, 0xf43f5e, pulse);
+        this.worldFxGraphics.lineBetween(sx, sy, ex, ey);
+        this.worldFxGraphics.fillStyle(0xfef08a, pulse);
+        this.worldFxGraphics.fillCircle(sx, sy, 4.5);
+      }
+
+      if (e.maxHp >= 60 && e.hp < e.maxHp) {
+        const w = 40;
+        const bx = e.sprite.x - w / 2;
+        const by = e.sprite.y - e.radius - 10;
+        const ratio = Phaser.Math.Clamp(e.hp / e.maxHp, 0, 1);
+        this.worldFxGraphics.fillStyle(0x090d16, 0.85);
+        this.worldFxGraphics.fillRect(bx, by, w, 5);
+        this.worldFxGraphics.fillStyle(ratio > 0.35 ? 0xfacc15 : 0xf43f5e, 1);
+        this.worldFxGraphics.fillRect(bx + 1, by + 1, (w - 2) * ratio, 3);
+      }
+    }
+
+    // 4. Expanding Shockwave Rings
+    for (let i = this.shockwaves.length - 1; i >= 0; i--) {
+      const sw = this.shockwaves[i];
+      sw.ageMs += deltaMs;
+      const p = sw.ageMs / sw.durationMs;
+      if (p >= 1) {
+        this.shockwaves.splice(i, 1);
+        continue;
+      }
+      sw.radius = Phaser.Math.Linear(8, sw.maxRadius, 1 - Math.pow(1 - p, 2));
+      this.worldFxGraphics.lineStyle(sw.lineWidth, sw.color, (1 - p) * 0.85);
+      this.worldFxGraphics.strokeCircle(sw.x, sw.y, sw.radius);
+    }
+
+    // 5. Authentic 8-Spoke Spider-Web EMP Overdrive Shockwave!
     if (this.overdriveActiveMs > 0) {
       const progress = 1 - this.overdriveActiveMs / OVERDRIVE_DURATION_MS;
-      const radius = 36 + progress * 460;
+      const radius = 48 + progress * 480;
       const alpha = Math.max(0, 1 - progress);
-      this.fxGraphics.lineStyle(4, 0x38bdf8, alpha * 0.9);
-      this.fxGraphics.strokeCircle(this.player.x, this.player.y, radius);
-      this.fxGraphics.lineStyle(2, 0xfde047, alpha * 0.75);
-      this.fxGraphics.strokeCircle(this.player.x, this.player.y, radius * 0.72);
+      const px = this.player.x;
+      const py = this.player.y;
+
+      // 8 radial web spokes
+      this.worldFxGraphics.lineStyle(1.6, 0x7dd3fc, alpha * 0.65);
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 4 + progress * 0.35;
+        this.worldFxGraphics.lineBetween(px, py, px + Math.cos(a) * radius, py + Math.sin(a) * radius);
+      }
+
+      // Concentric octagonal spider-web rings
+      for (const scale of [1.0, 0.72, 0.45]) {
+        const r = radius * scale;
+        this.worldFxGraphics.lineStyle(scale === 1.0 ? 3.5 : 1.8, scale === 0.72 ? 0xfde047 : 0x38bdf8, alpha * 0.9);
+        this.worldFxGraphics.beginPath();
+        for (let i = 0; i <= 8; i++) {
+          const a = (i * Math.PI) / 4 + progress * 0.35;
+          const vx = px + Math.cos(a) * r;
+          const vy = py + Math.sin(a) * r;
+          if (i === 0) this.worldFxGraphics.moveTo(vx, vy);
+          else this.worldFxGraphics.lineTo(vx, vy);
+        }
+        this.worldFxGraphics.strokePath();
+      }
+    }
+  }
+
+  private drawOverlayFx(): void {
+    this.overlayFxGraphics.clear();
+
+    // Critical Low-HP (HP === 1) crimson edge pulse
+    if (this.hp === 1 && !this.gameOver) {
+      const pulse = 0.14 + Math.abs(Math.sin(this.time.now * 0.008)) * 0.24;
+      this.overlayFxGraphics.lineStyle(12, 0xf43f5e, pulse);
+      this.overlayFxGraphics.strokeRect(6, 90, GAME_WIDTH - 12, GAME_HEIGHT - 96);
+    }
+
+    // Boss incoming warning pulse frame
+    if (this.bossWarningMs > 0) {
+      const pulse = 0.18 + Math.abs(Math.sin(this.time.now * 0.02)) * 0.35;
+      this.overlayFxGraphics.fillStyle(0xf43f5e, pulse * 0.35);
+      this.overlayFxGraphics.fillRect(0, 84, GAME_WIDTH, 16);
+      this.overlayFxGraphics.fillRect(0, GAME_HEIGHT - 16, GAME_WIDTH, 16);
     }
   }
 
   private drawHud(): void {
-    // Score & Combo
+    // Score & Combo with pop scale feedback
     this.hudScoreText.setText(this.scoreSystem.score.toLocaleString('en-US'));
     this.hudComboText.setText(
       `COMBO ${this.scoreSystem.combo} · x${this.scoreSystem.getMultiplier().toFixed(2)}`
     );
+    if (this.scoreSystem.combo > this.lastComboDisplayed) {
+      this.hudComboText.setScale(1.22);
+      this.tweens.add({
+        targets: this.hudComboText,
+        scale: 1,
+        duration: 140,
+        ease: 'Quad.easeOut',
+      });
+    }
+    this.lastComboDisplayed = this.scoreSystem.combo;
+
+    // Stage progress line under top bar (leads to Boss)
+    this.hudProgressGraphics.clear();
+    this.hudProgressGraphics.fillStyle(0x1e293b, 0.9);
+    this.hudProgressGraphics.fillRect(0, 82, GAME_WIDTH, 3);
+    const stageProgress = this.bossTriggered
+      ? 1
+      : Phaser.Math.Clamp(this.levelElapsedMs / (this.scenario.bossDelaySec * 1000), 0, 1);
+    const progressColor = this.bossTriggered ? 0xf43f5e : this.evolution.accentColor;
+    this.hudProgressGraphics.fillStyle(progressColor, 0.95);
+    this.hudProgressGraphics.fillRect(0, 82, GAME_WIDTH * stageProgress, 3);
 
     // HP Pips
     this.hudHpGraphics.clear();
@@ -1596,9 +1964,10 @@ export class GameScene extends Phaser.Scene {
       const px = 66 + i * 18;
       const py = 54;
       const filled = i < this.hp;
-      this.hudHpGraphics.fillStyle(filled ? 0x4ade80 : 0x1e293b, filled ? 1 : 0.9);
+      const fillColor = this.hp === 1 ? 0xf43f5e : 0x4ade80;
+      this.hudHpGraphics.fillStyle(filled ? fillColor : 0x1e293b, filled ? 1 : 0.9);
       this.hudHpGraphics.fillRoundedRect(px, py, 14, 10, 3);
-      this.hudHpGraphics.lineStyle(1, filled ? 0xbbf7d0 : 0x475569, 0.85);
+      this.hudHpGraphics.lineStyle(1, filled ? 0xe2e8f0 : 0x475569, 0.85);
       this.hudHpGraphics.strokeRoundedRect(px, py, 14, 10, 3);
     }
 
@@ -1634,7 +2003,7 @@ export class GameScene extends Phaser.Scene {
       this.odButtonText.setColor('#e0f2fe');
     }
 
-    // Boss HP Bar
+    // Boss HP Bar with Phase Divider Ticks
     this.bossBarGraphics.clear();
     if (this.boss && this.boss.entered) {
       const barW = GAME_WIDTH - 64;
@@ -1643,16 +2012,27 @@ export class GameScene extends Phaser.Scene {
       const ratio = Phaser.Math.Clamp(this.boss.hp / this.boss.maxHp, 0, 1);
       this.bossBarGraphics.fillStyle(0x090d16, 0.88);
       this.bossBarGraphics.fillRoundedRect(barX, barY, barW, 12, 6);
-      this.bossBarGraphics.fillStyle(0xf43f5e, 1);
+      const hpColor = this.boss.phase === 3 ? 0xfacc15 : this.boss.phase === 2 ? 0xfb7185 : 0xf43f5e;
+      this.bossBarGraphics.fillStyle(hpColor, 1);
       this.bossBarGraphics.fillRoundedRect(barX, barY, barW * ratio, 12, 6);
       this.bossBarGraphics.lineStyle(1.5, 0xfda4af, 0.9);
       this.bossBarGraphics.strokeRoundedRect(barX, barY, barW, 12, 6);
+
+      // Phase marker dividers (55%, plus 33% for MONOLITH-ZERO)
+      this.bossBarGraphics.lineStyle(2, 0xffffff, 0.85);
+      const p2X = barX + barW * 0.55;
+      this.bossBarGraphics.lineBetween(p2X, barY, p2X, barY + 12);
+      if (this.boss.config.patternId === 5) {
+        const p3X = barX + barW * 0.33;
+        this.bossBarGraphics.lineBetween(p3X, barY, p3X, barY + 12);
+      }
     }
   }
 
   private togglePause(): void {
     if (this.gameOver || this.stageTransitioning) return;
     this.paused = !this.paused;
+    this.inputCtrl?.resetPointerState();
     if (this.paused) {
       soundEngine.stopBgm();
       this.time.paused = true;
@@ -1730,7 +2110,6 @@ export class GameScene extends Phaser.Scene {
     this.clearPendingTimers();
     this.time.paused = false;
     soundEngine.stopBgm();
-    this.inputCtrl?.destroy();
     this.scene.start('TitleScene');
   }
 }
