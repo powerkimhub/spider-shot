@@ -1,7 +1,7 @@
 {
   "name": "SpiderShot",
   "short_name": "SpiderShot",
-  "description": "멀티 클라우드 수호자 CB-Spider의 진화형 아케이드 탄막 슈팅 게임",
+  "description": "SpiderShot — CB-Spider multi-cloud evolution arcade bullet-hell shooter",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

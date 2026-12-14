@@ -76,7 +76,7 @@ shooting-game-antigravity/
 │   ├── src/
 │   │   ├── main.ts / style.css
 │   │   ├── config/                   # constants.ts, evolutions.ts, levels.ts, upgrades.ts
-│   │   ├── i18n/translations.ts      # 5-language support (ko default, en, zh, ja, ilo)
+│   │   ├── i18n/translations.ts      # 5-language support (en default, ko, zh, ja, ilo)
 │   │   ├── api/leaderboard.ts        # REST API client & ID validator
 │   │   ├── systems/                  # ScoreSystem, InputController, DemoAutopilot, SoundEngine
 │   │   ├── ui/OverlayManager.ts      # Accessible DOM modals, language switcher & live demo keycaps

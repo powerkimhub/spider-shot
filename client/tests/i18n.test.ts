@@ -11,10 +11,10 @@ import {
 } from '../src/i18n/translations';
 
 describe('Multi-language i18n support', () => {
-  it('defaults to Korean (ko) and lists all 5 requested languages', () => {
-    expect(DEFAULT_LANGUAGE).toBe('ko');
-    expect(getLanguage()).toBe('ko');
-    expect(LANGUAGE_OPTIONS.map((o) => o.code)).toEqual(['ko', 'en', 'zh', 'ja', 'ilo']);
+  it('defaults to English (en) and lists all 5 requested languages', () => {
+    expect(DEFAULT_LANGUAGE).toBe('en');
+    expect(getLanguage()).toBe('en');
+    expect(LANGUAGE_OPTIONS.map((o) => o.code)).toEqual(['en', 'ko', 'zh', 'ja', 'ilo']);
   });
 
   it('has complete translations for evolutions, stages, and upgrades across all 5 languages', () => {
@@ -48,11 +48,11 @@ describe('Multi-language i18n support', () => {
     setLanguage('zh');
     expect(t().btnStart).toContain('出击');
 
-    setLanguage('en');
-    expect(t().btnStart).toContain('Launch');
-
-    // Restore default Korean
     setLanguage('ko');
-    expect(getLanguage()).toBe('ko');
+    expect(t().btnStart).toContain('출격');
+
+    // Restore default English
+    setLanguage('en');
+    expect(getLanguage()).toBe('en');
   });
 });

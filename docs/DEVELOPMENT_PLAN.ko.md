@@ -89,7 +89,7 @@ shooting-game-antigravity/
 │   │   │   ├── evolutions.ts       # Lv.1~Lv.5 진화 데이터
 │   │   │   ├── levels.ts           # Lv.1~Lv.5 웨이브 및 보스 시나리오
 │   │   │   └── upgrades.ts         # 로그라이트 업그레이드 카드 6종
-│   │   ├── i18n/translations.ts    # 5개 언어 지원 (ko 기본, en, zh, ja, ilo)
+│   │   ├── i18n/translations.ts    # 5개 언어 지원 (en 기본, ko, zh, ja, ilo)
 │   │   ├── systems/
 │   │   │   ├── ScoreSystem.ts      # 점수·콤보·Graze·보너스 순수 엔진
 │   │   │   ├── InputController.ts  # 키보드/마우스/모바일 상대 드래그

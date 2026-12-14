@@ -46,7 +46,7 @@ Simply open the hosted game URL in any browser on **Windows, macOS, Android, or 
 | **Roguelite Progression** | Escalating Lv.1→Lv.5 campaign + `Lv.6+` Endless Overclock mode with 3-choice upgrade cards after every boss. |
 | **Live ID Leaderboard** | Register any Player ID (2–16 chars) to compete on the shared live leaderboard displaying rank medals, evolution icon badges, and clear status. |
 | **Intro & Auto-Play Demo** | Click **🎬 Game Intro & Auto Demo** for a 3-step overview followed by a live unranked Auto-Play demo with real-time lit Arrow/`SPACE` keycaps. |
-| **5-Language Support (`🌐 Lang`)** | Switch anytime between **한국어 (default)**, **English**, **中文**, **日本語**, and **Ilokano**. |
+| **5-Language Support (`🌐 Lang`)** | Switch anytime between **English (default)**, **한국어**, **中文**, **日本語**, and **Ilokano**. |
 
 ---
 

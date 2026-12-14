@@ -13,7 +13,7 @@
 **SpiderShot** runs directly in your browser on **Windows, macOS, Android, and iOS**.
 
 1. **Open the Game URL** provided by your server host (e.g., `http://<server-address>:10241` or HTTPS URL).
-2. **Choose Language (`🌐 Lang`)**: Select from **한국어 (default)**, **English**, **中文**, **日本語**, or **Ilokano** in the top-right corner of the Title Screen or Pause Menu.
+2. **Choose Language (`🌐 Lang`)**: Select from **English (default)**, **한국어**, **中文**, **日本語**, or **Ilokano** in the top-right corner of the Title Screen or Pause Menu.
 3. **Preview with Demo (Optional)**: Click **🎬 Game Intro & Auto Demo** to read the 3-step overview (click **Next** at your own pace) and watch a live Auto-Play demo showing real-time lit Arrow/`SPACE` controls and Lv.1→Lv.6+ evolutions (unranked).
 4. **Enter Your Player ID & Launch**: Enter a 2–16 character ID (letters, numbers, Korean, `_`, `-`) and press **🚀 Launch Mission**!
 

@@ -6,14 +6,14 @@ export interface LanguageOption {
 }
 
 export const LANGUAGE_OPTIONS: readonly LanguageOption[] = [
-  { code: 'ko', nativeLabel: '한국어' },
   { code: 'en', nativeLabel: 'English' },
+  { code: 'ko', nativeLabel: '한국어' },
   { code: 'zh', nativeLabel: '中文' },
   { code: 'ja', nativeLabel: '日本語' },
   { code: 'ilo', nativeLabel: 'Ilokano' },
 ];
 
-export const DEFAULT_LANGUAGE: LanguageCode = 'ko';
+export const DEFAULT_LANGUAGE: LanguageCode = 'en';
 const LANG_STORAGE_KEY = 'spidershot_lang';
 
 export interface EvolutionText {
