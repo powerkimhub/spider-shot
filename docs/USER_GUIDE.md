@@ -8,7 +8,7 @@
 
 ---
 
-## 1. Getting Started (No Installation Required)
+## 1. Getting Started
 
 **SpiderShot** runs directly in your browser on **Windows, macOS, Android, and iOS**.
 

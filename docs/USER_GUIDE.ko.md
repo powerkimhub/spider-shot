@@ -8,7 +8,7 @@
 
 ---
 
-## 1. 바로 시작하기 (설치 불필요)
+## 1. 바로 시작하기
 
 **SpiderShot**은 **Windows · macOS · Android · iOS** 어디서나 브라우저로 바로 실행됩니다.
 
