@@ -8,7 +8,7 @@
 
 - **컨셉 & 개발**: [SpiderShot GitHub (https://github.com/powerkimhub/spider-shot)](https://github.com/powerkimhub/spider-shot)
 - **모티브 프로젝트**: [CB-Spider 멀티 클라우드 프레임워크 (https://github.com/cloud-barista/cb-spider)](https://github.com/cloud-barista/cb-spider)
-- **제작 도구**: **Google Antigravity** (사용 모델: **Gemini 4 Neon**)를 활용해 게임 시나리오를 기획하고 개발했습니다.
+- **제작 도구**: <img src="docs/assets/antigravity-icon.svg" width="18" height="18" alt="Google Antigravity" align="absmiddle" /> **Google Antigravity** (사용 모델: **Gemini 4 Neon**)를 활용해 게임 시나리오를 기획하고 개발했습니다.
 
 ---
 

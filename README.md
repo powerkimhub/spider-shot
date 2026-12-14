@@ -8,7 +8,7 @@ In **SpiderShot**, you pilot **CB-Spider** across five multi-cloud infrastructur
 
 - **Concept & Development**: [SpiderShot GitHub (https://github.com/powerkimhub/spider-shot)](https://github.com/powerkimhub/spider-shot)
 - **Inspired By**: [CB-Spider Multi-Cloud Framework (https://github.com/cloud-barista/cb-spider)](https://github.com/cloud-barista/cb-spider)
-- **Built With**: Game scenario designed and developed with **Google Antigravity** (model: **Gemini 4 Neon**).
+- **Built With**: <img src="docs/assets/antigravity-icon.svg" width="18" height="18" alt="Google Antigravity" align="absmiddle" /> Game scenario designed and developed with **Google Antigravity** (model: **Gemini 4 Neon**).
 
 ---
 
