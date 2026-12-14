@@ -125,6 +125,7 @@ After each boss clear, choose 1 of 3 randomly offered modules to customize your 
 3. **Farm Graze**: Skimming enemy bullets near your core awards **GRAZE** bonus points, preserves your combo multiplier (up to `x5.00`), and charges Overdrive rapidly.
 4. **Bullet-Cancel with WEB-PULSE EMP**: Trigger Overdrive when the screen is dense with enemy projectiles to convert every bullet into a `+75` score Data Shard while gaining 1.6s of invulnerability.
 5. **No-Hit & Boss Time-Attack Bonuses**: Clearing a stage without taking damage grants a large No-Hit bonus, and fast boss defeats maximize your Time Bonus.
+6. **Point-Blank Spread Focus (Lv.3+)**: Enemies & bosses grow substantially tougher from Lv.2 onward. Moving closer to high-HP bosses lets all 3-way/5-way spread bolts hit simultaneously for much faster kills!
 
 ---
 

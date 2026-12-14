@@ -64,7 +64,8 @@ interface EnemyEntity {
   vy: number;
   phase: number;
   hitFlashMs: number;
-  // Sniper telegraph state
+  baseTint: number | null;
+  // Sniper / Laser Drone telegraph state
   telegraphMs: number;
   telegraphAngle: number;
 }
@@ -875,10 +876,10 @@ export class GameScene extends Phaser.Scene {
 
       let consumed = false;
 
-      // Check enemy collisions
+      // Check enemy collisions (only once enemies visibly emerge below the top HUD bar!)
       for (let j = this.enemies.length - 1; j >= 0; j--) {
         const e = this.enemies[j];
-        if (!e || b.hitSet.has(e)) continue;
+        if (!e || e.sprite.y < 88 || b.hitSet.has(e)) continue;
         const dist = Phaser.Math.Distance.Between(b.sprite.x, b.sprite.y, e.sprite.x, e.sprite.y);
         if (dist <= e.radius + 10) {
           b.hitSet.add(e);
@@ -919,7 +920,7 @@ export class GameScene extends Phaser.Scene {
     let best: { x: number; y: number } | null = null;
     let bestDist = Infinity;
     for (const e of this.enemies) {
-      if (e.sprite.y < 20) continue;
+      if (e.sprite.y < 92) continue;
       const d = Phaser.Math.Distance.Between(x, y, e.sprite.x, e.sprite.y);
       if (d < bestDist) {
         bestDist = d;
@@ -993,12 +994,17 @@ export class GameScene extends Phaser.Scene {
   }
 
   private spawnEnemy(kind: EnemyKind, x: number, y: number): void {
-    const hpMult = this.scenario.hpMultiplier;
+    const demoHpBoost = this.demoMode ? 1 + (this.demoEvoStep - 1) * 0.55 : 1;
+    const hpMult = this.scenario.hpMultiplier * demoHpBoost;
+    const moveMult = this.scenario.moveSpeedMultiplier;
+    const fireMult = this.scenario.fireRateMultiplier;
+
     let spriteKey = 'enemy-scout';
     let baseHp = 32;
     let radius = 22;
     let score = 200;
     let vy = 118;
+    let baseTint: number | null = null;
 
     switch (kind) {
       case 'rogue-packet':
@@ -1019,6 +1025,13 @@ export class GameScene extends Phaser.Scene {
         radius = 30;
         vy = 72;
         score = 450;
+        break;
+      case 'flank-raider':
+        spriteKey = 'enemy-sniper';
+        baseHp = 44;
+        vy = 132;
+        score = 320;
+        baseTint = 0xfbbf24;
         break;
       case 'zombie-vm':
         spriteKey = 'enemy-turret';
@@ -1058,6 +1071,14 @@ export class GameScene extends Phaser.Scene {
         vy = 175;
         score = 340;
         break;
+      case 'shield-orbiter':
+        spriteKey = 'enemy-heavy';
+        baseHp = 135;
+        radius = 31;
+        vy = 74;
+        score = 680;
+        baseTint = 0x38bdf8;
+        break;
       case 'ddos-carrier':
         spriteKey = 'enemy-heavy';
         baseHp = 170;
@@ -1077,6 +1098,14 @@ export class GameScene extends Phaser.Scene {
         vy = 86;
         score = 420;
         break;
+      case 'laser-drone':
+        spriteKey = 'enemy-sniper';
+        baseHp = 74;
+        radius = 24;
+        vy = 95;
+        score = 540;
+        baseTint = 0xf43f5e;
+        break;
       case 'core-sentinel':
         spriteKey = 'enemy-heavy';
         baseHp = 185;
@@ -1084,10 +1113,23 @@ export class GameScene extends Phaser.Scene {
         vy = 60;
         score = 880;
         break;
+      case 'void-splitter':
+        spriteKey = 'enemy-heavy';
+        baseHp = 215;
+        radius = 35;
+        vy = 64;
+        score = 1150;
+        baseTint = 0xfacc15;
+        break;
     }
 
     const hp = Math.round(baseHp * hpMult);
     const sprite = this.add.image(x, y, spriteKey).setScale(0.75).setDepth(17);
+    if (baseTint !== null) {
+      sprite.setTint(baseTint);
+    }
+
+    const initialDelay = Math.max(550, Math.round(Phaser.Math.Between(900, 1550) / fireMult));
 
     this.enemies.push({
       sprite,
@@ -1097,12 +1139,13 @@ export class GameScene extends Phaser.Scene {
       radius,
       score,
       ageMs: 0,
-      fireCooldownMs: Phaser.Math.Between(900, 1550),
+      fireCooldownMs: initialDelay,
       baseX: x,
-      vx: 0,
-      vy,
+      vx: x < GAME_WIDTH / 2 ? 120 * moveMult : -120 * moveMult,
+      vy: vy * moveMult,
       phase: Phaser.Math.FloatBetween(0, Math.PI * 2),
       hitFlashMs: 0,
+      baseTint,
       telegraphMs: 0,
       telegraphAngle: Math.PI / 2,
     });
@@ -1110,6 +1153,7 @@ export class GameScene extends Phaser.Scene {
 
   private updateEnemies(deltaMs: number, dt: number): void {
     const bSpeed = 230 * this.scenario.bulletSpeedMultiplier;
+    const fireMult = this.scenario.fireRateMultiplier;
 
     for (let i = this.enemies.length - 1; i >= 0; i--) {
       if (this.gameOver || this.stageTransitioning) break;
@@ -1120,7 +1164,11 @@ export class GameScene extends Phaser.Scene {
       if (e.hitFlashMs > 0) {
         e.hitFlashMs -= deltaMs;
         if (e.hitFlashMs <= 0) {
-          e.sprite.clearTint();
+          if (e.baseTint !== null) {
+            e.sprite.setTint(e.baseTint);
+          } else {
+            e.sprite.clearTint();
+          }
         }
       }
 
@@ -1128,23 +1176,60 @@ export class GameScene extends Phaser.Scene {
       switch (e.kind) {
         case 'drift-ping':
           e.sprite.x = Phaser.Math.Clamp(
-            e.baseX + Math.sin(e.ageMs * 0.004 + e.phase) * 78,
+            e.baseX + Math.sin(e.ageMs * 0.004 * this.scenario.moveSpeedMultiplier + e.phase) * 82,
             34,
             GAME_WIDTH - 34
           );
           e.sprite.y += e.vy * dt;
           break;
+        case 'flank-raider':
+          // Swoop diagonally toward center, curve outward after mid-screen.
+          e.sprite.x = Phaser.Math.Clamp(
+            e.sprite.x + e.vx * Math.cos(e.ageMs * 0.0018) * dt,
+            34,
+            GAME_WIDTH - 34
+          );
+          e.sprite.y += e.vy * dt;
+          break;
+        case 'shield-orbiter':
+          // Descend into upper arena then strafe horizontally before descending again.
+          if (e.sprite.y < 210 || e.ageMs > 5200) {
+            e.sprite.y += e.vy * dt;
+          }
+          e.sprite.x = Phaser.Math.Clamp(
+            GAME_WIDTH / 2 + Math.sin(e.ageMs * 0.0022 * this.scenario.moveSpeedMultiplier + e.phase) * 185,
+            46,
+            GAME_WIDTH - 46
+          );
+          break;
+        case 'void-splitter':
+          // Figure-8 Lissajous orbit in upper arena.
+          if (e.sprite.y < 225 || e.ageMs > 6200) {
+            e.sprite.y += e.vy * dt;
+          } else {
+            e.sprite.y = 225 + Math.sin(e.ageMs * 0.0036 + e.phase) * 34;
+          }
+          e.sprite.x = Phaser.Math.Clamp(
+            GAME_WIDTH / 2 + Math.sin(e.ageMs * 0.0018 + e.phase) * 165,
+            48,
+            GAME_WIDTH - 48
+          );
+          break;
         case 'mirror-stalker':
-          e.sprite.x = Phaser.Math.Linear(e.sprite.x, this.player.x, 1.8 * dt);
+          e.sprite.x = Phaser.Math.Linear(
+            e.sprite.x,
+            this.player.x,
+            2.1 * this.scenario.moveSpeedMultiplier * dt
+          );
           e.sprite.y += e.vy * dt;
           break;
         case 'cloaked-dash':
-          e.sprite.alpha = 0.55 + Math.abs(Math.sin(e.ageMs * 0.009)) * 0.45;
+          e.sprite.alpha = 0.5 + Math.abs(Math.sin(e.ageMs * 0.01)) * 0.5;
           e.sprite.y += e.vy * dt;
           break;
         case 'spin-node':
         case 'billing-mine':
-          e.sprite.rotation += dt * 2.2;
+          e.sprite.rotation += dt * 2.4 * this.scenario.moveSpeedMultiplier;
           e.sprite.y += e.vy * dt;
           break;
         default:
@@ -1152,24 +1237,36 @@ export class GameScene extends Phaser.Scene {
           break;
       }
 
-      // Handle snipe-proxy laser telegraph countdown before firing high-speed bolt.
+      // Handle snipe-proxy & laser-drone telegraph countdown before firing high-speed bolts.
       if (e.telegraphMs > 0) {
         e.telegraphMs -= deltaMs;
         if (e.telegraphMs <= 0) {
           const x = e.sprite.x;
           const y = e.sprite.y + 14;
-          this.spawnEnemyBullet(
-            x,
-            y,
-            Math.cos(e.telegraphAngle) * bSpeed * 1.48,
-            Math.sin(e.telegraphAngle) * bSpeed * 1.48,
-            true
-          );
-          e.fireCooldownMs = 1550;
+          const speed = bSpeed * (e.kind === 'laser-drone' ? 1.6 : 1.48);
+          this.spawnEnemyBullet(x, y, Math.cos(e.telegraphAngle) * speed, Math.sin(e.telegraphAngle) * speed, true);
+          if (e.kind === 'laser-drone') {
+            // Fire 2 rapid follow-up shots along the locked laser line!
+            const lockAngle = e.telegraphAngle;
+            for (const delay of [100, 200]) {
+              const tmr = this.time.delayedCall(delay, () => {
+                if (this.gameOver || this.stageTransitioning || !e.sprite.active) return;
+                this.spawnEnemyBullet(
+                  e.sprite.x,
+                  e.sprite.y + 14,
+                  Math.cos(lockAngle) * speed,
+                  Math.sin(lockAngle) * speed,
+                  true
+                );
+              });
+              this.pendingSpawnTimers.push(tmr);
+            }
+          }
+          e.fireCooldownMs = Math.max(850, Math.round(1550 / fireMult));
         }
       } else {
         e.fireCooldownMs -= deltaMs;
-        if (e.fireCooldownMs <= 0 && e.sprite.y > 40 && e.sprite.y < GAME_HEIGHT * 0.72) {
+        if (e.fireCooldownMs <= 0 && e.sprite.y >= 92 && e.sprite.y < GAME_HEIGHT * 0.72) {
           this.fireEnemyPattern(e, bSpeed);
         }
       }
@@ -1197,42 +1294,58 @@ export class GameScene extends Phaser.Scene {
     const x = e.sprite.x;
     const y = e.sprite.y + 14;
     const aimAngle = Math.atan2(this.player.y - y, this.player.x - x);
+    const cd = (ms: number) => Math.max(680, Math.round(ms / this.scenario.fireRateMultiplier));
 
     switch (e.kind) {
       case 'rogue-packet':
       case 'drift-ping':
         this.spawnEnemyBullet(x, y, Math.cos(aimAngle) * baseSpeed, Math.sin(aimAngle) * baseSpeed);
-        e.fireCooldownMs = 1750;
+        e.fireCooldownMs = cd(1750);
         break;
       case 'edge-shielder':
         this.spawnFanBullets(x, y, Math.PI / 2, 3, 0.32, baseSpeed * 0.95);
-        e.fireCooldownMs = 1650;
+        e.fireCooldownMs = cd(1650);
+        break;
+      case 'flank-raider':
+        this.spawnFanBullets(x, y, aimAngle, 2, 0.14, baseSpeed * 1.12);
+        e.fireCooldownMs = cd(1420);
         break;
       case 'burst-worker':
       case 'mirror-stalker':
         this.spawnFanBullets(x, y, aimAngle, 3, 0.16, baseSpeed * 1.05);
-        e.fireCooldownMs = 1550;
+        e.fireCooldownMs = cd(1520);
         break;
       case 'snipe-proxy':
-        // Lock aim angle and display a 450ms crimson laser telegraph before shooting.
         e.telegraphAngle = aimAngle;
         e.telegraphMs = 450;
         break;
+      case 'laser-drone':
+        e.telegraphAngle = aimAngle;
+        e.telegraphMs = 410;
+        break;
       case 'spin-node':
       case 'lockin-turret':
-        this.spawnRingBullets(x, y, 8, e.ageMs * 0.002, baseSpeed * 0.82);
-        e.fireCooldownMs = 1800;
+        this.spawnRingBullets(x, y, 8, e.ageMs * 0.002, baseSpeed * 0.84);
+        e.fireCooldownMs = cd(1750);
+        break;
+      case 'shield-orbiter':
+        this.spawnRingBullets(x, y, 6, e.ageMs * 0.003, baseSpeed * 0.92, true);
+        e.fireCooldownMs = cd(1450);
         break;
       case 'ddos-carrier':
       case 'core-sentinel':
-        this.spawnFanBullets(x, y, aimAngle, 5, 0.2, baseSpeed * 0.96, true);
-        e.fireCooldownMs = 1500;
+        this.spawnFanBullets(x, y, aimAngle, 5, 0.2, baseSpeed * 0.98, true);
+        e.fireCooldownMs = cd(1450);
+        break;
+      case 'void-splitter':
+        this.spawnRingBullets(x, y, 10, e.ageMs * 0.003, baseSpeed * 0.88, true);
+        e.fireCooldownMs = cd(1500);
         break;
       case 'zombie-vm':
       case 'billing-mine':
       case 'cloaked-dash':
         this.spawnEnemyBullet(x, y, 0, baseSpeed * 1.05);
-        e.fireCooldownMs = 1850;
+        e.fireCooldownMs = cd(1800);
         break;
     }
   }
@@ -1256,11 +1369,16 @@ export class GameScene extends Phaser.Scene {
       this.spawnShockwave(x, y, isHeavy ? 66 : 38, isHeavy ? 0xfacc15 : 0xfb7185, isHeavy ? 3 : 2, 260);
       soundEngine.playEnemyExplode(isHeavy);
 
-      // Death-burst enemies scatter warning projectiles!
+      // Death-burst & split behaviors!
       if (kind === 'zombie-vm') {
         this.spawnRingBullets(x, y, 4, Math.PI / 4, 195 * this.scenario.bulletSpeedMultiplier);
       } else if (kind === 'billing-mine') {
         this.spawnRingBullets(x, y, 8, 0, 205 * this.scenario.bulletSpeedMultiplier);
+      } else if (kind === 'void-splitter') {
+        this.spawnRingBullets(x, y, 8, Math.PI / 8, 215 * this.scenario.bulletSpeedMultiplier);
+        const spawnY = Math.max(110, y);
+        this.spawnEnemy('cloaked-dash', Phaser.Math.Clamp(x - 36, 48, GAME_WIDTH - 48), spawnY);
+        this.spawnEnemy('cloaked-dash', Phaser.Math.Clamp(x + 36, 48, GAME_WIDTH - 48), spawnY);
       }
 
       // Drop loot
@@ -1365,58 +1483,86 @@ export class GameScene extends Phaser.Scene {
     boss.fireTimerMs -= deltaMs;
     boss.altTimerMs -= deltaMs;
 
+    const bossFireScale = Math.max(0.65, 1 / Math.sqrt(this.scenario.fireRateMultiplier));
+
     if (boss.fireTimerMs <= 0) {
       switch (boss.config.patternId) {
         case 1:
+          // Level 1 Boss remains at the original approachable baseline!
           this.spawnFanBullets(x - 48, y, Math.PI / 2, 5, 0.24, bSpeed * 0.92);
           this.spawnFanBullets(x + 48, y, Math.PI / 2, 5, 0.24, bSpeed * 0.92);
           boss.fireTimerMs = isPhase2 ? 980 : 1250;
           break;
         case 2:
-          this.spawnFanBullets(x, y, aimAngle, isPhase2 ? 7 : 5, 0.2, bSpeed * 0.96, true);
-          boss.fireTimerMs = isPhase2 ? 900 : 1180;
+          this.spawnFanBullets(x, y, aimAngle, isPhase2 ? 7 : 5, 0.2, bSpeed * 0.98, true);
+          if (isPhase2) {
+            this.spawnFanBullets(x - 52, y, Math.PI / 2 + 0.2, 3, 0.22, bSpeed * 0.9);
+            this.spawnFanBullets(x + 52, y, Math.PI / 2 - 0.2, 3, 0.22, bSpeed * 0.9);
+          }
+          boss.fireTimerMs = Math.round((isPhase2 ? 840 : 1120) * bossFireScale);
           break;
         case 3:
-          boss.spiralAngle += 0.38;
-          this.spawnRingBullets(x, y, isPhase2 ? 8 : 6, boss.spiralAngle, bSpeed * 0.9);
-          boss.fireTimerMs = isPhase2 ? 420 : 560;
+          // Twin counter-rotating spirals
+          boss.spiralAngle += 0.36;
+          this.spawnRingBullets(x, y, isPhase2 ? 8 : 6, boss.spiralAngle, bSpeed * 0.92);
+          this.spawnRingBullets(x, y, isPhase2 ? 6 : 4, -boss.spiralAngle, bSpeed * 0.78);
+          boss.fireTimerMs = Math.round((isPhase2 ? 420 : 540) * bossFireScale);
           break;
         case 4:
-          this.spawnEnemyBullet(x - 90, y, 0, bSpeed * 1.15, true);
-          this.spawnEnemyBullet(x + 90, y, 0, bSpeed * 1.15, true);
-          this.spawnFanBullets(x, y, aimAngle, isPhase2 ? 7 : 5, 0.18, bSpeed);
-          boss.fireTimerMs = isPhase2 ? 760 : 980;
+          this.spawnEnemyBullet(x - 95, y, 0, bSpeed * 1.18, true);
+          this.spawnEnemyBullet(x + 95, y, 0, bSpeed * 1.18, true);
+          this.spawnFanBullets(x, y, aimAngle, isPhase2 ? 9 : 7, 0.17, bSpeed * 1.04, true);
+          boss.fireTimerMs = Math.round((isPhase2 ? 700 : 920) * bossFireScale);
           break;
         case 5:
+          // MONOLITH-ZERO 3-Phase Singularity Climax
           boss.spiralAngle += isPhase3 ? 0.32 : 0.24;
           this.spawnRingBullets(
             x,
             y,
-            isPhase3 ? 12 : isPhase2 ? 10 : 8,
+            isPhase3 ? 14 : isPhase2 ? 10 : 8,
             boss.spiralAngle,
-            bSpeed * (isPhase3 ? 1.05 : 0.92),
+            bSpeed * (isPhase3 ? 1.08 : 0.94),
             isPhase3
           );
-          boss.fireTimerMs = isPhase3 ? 440 : isPhase2 ? 540 : 680;
+          if (isPhase2) {
+            this.spawnRingBullets(x, y, isPhase3 ? 8 : 6, -boss.spiralAngle, bSpeed * 0.76);
+          }
+          boss.fireTimerMs = Math.round((isPhase3 ? 420 : isPhase2 ? 520 : 640) * bossFireScale);
           break;
       }
     }
 
     if (boss.altTimerMs <= 0) {
       if (boss.config.patternId === 2 && this.enemies.length < 4) {
-        this.spawnEnemy('rogue-packet', x - 65, y);
-        this.spawnEnemy('rogue-packet', x + 65, y);
-        boss.altTimerMs = 4200;
+        const escortKind: EnemyKind = isPhase2 ? 'flank-raider' : 'rogue-packet';
+        this.spawnEnemy(escortKind, x - 68, Math.max(96, y));
+        this.spawnEnemy(escortKind, x + 68, Math.max(96, y));
+        boss.altTimerMs = isPhase2 ? 3600 : 4200;
+      } else if (boss.config.patternId === 3 && isPhase2) {
+        this.spawnFanBullets(x - 62, y, aimAngle, 3, 0.12, bSpeed * 1.18, true);
+        this.spawnFanBullets(x + 62, y, aimAngle, 3, 0.12, bSpeed * 1.18, true);
+        boss.altTimerMs = 2100;
+      } else if (boss.config.patternId === 4 && isPhase2 && this.enemies.length < 4) {
+        this.spawnEnemy('billing-mine', x - 80, Math.max(96, y));
+        this.spawnEnemy('billing-mine', x + 80, Math.max(96, y));
+        boss.altTimerMs = 3400;
       } else if (boss.config.patternId === 5 && isPhase2) {
-        this.spawnFanBullets(x - 62, y, aimAngle, 3, 0.16, bSpeed * 1.15, true);
-        this.spawnFanBullets(x + 62, y, aimAngle, 3, 0.16, bSpeed * 1.15, true);
-        boss.altTimerMs = isPhase3 ? 1500 : 2200;
+        this.spawnFanBullets(x - 66, y, aimAngle, isPhase3 ? 5 : 3, 0.15, bSpeed * 1.18, true);
+        this.spawnFanBullets(x + 66, y, aimAngle, isPhase3 ? 5 : 3, 0.15, bSpeed * 1.18, true);
+        if (isPhase3) {
+          this.spawnFanBullets(x, y, aimAngle, 3, 0.1, bSpeed * 1.28, true);
+        }
+        if (this.enemies.length < 2) {
+          this.spawnEnemy('cloaked-dash', x < GAME_WIDTH / 2 ? GAME_WIDTH - 70 : 70, 100);
+        }
+        boss.altTimerMs = isPhase3 ? 1450 : 2000;
       } else if (isPhase2) {
         this.spawnRingBullets(x, y, 10, boss.ageMs * 0.003, bSpeed * 0.84);
-        boss.altTimerMs = 2600;
+        boss.altTimerMs = 2500;
       } else {
         this.spawnFanBullets(x, y, aimAngle, 3, 0.18, bSpeed * 1.08);
-        boss.altTimerMs = 2800;
+        boss.altTimerMs = 2700;
       }
     }
   }
@@ -1720,10 +1866,12 @@ export class GameScene extends Phaser.Scene {
       this.spawnFloatingText(this.player.x, this.player.y - 44, 'WEB-PULSE OVERDRIVE!', '#38bdf8');
     }
 
-    // Heavy EMP AoE damage to all enemies and boss
+    // Heavy EMP AoE damage to visible enemies and boss
     const empDamage = Math.round((130 + this.evolution.level * 45) * this.modifiers.damageMult);
     for (let i = this.enemies.length - 1; i >= 0; i--) {
-      this.damageEnemy(i, empDamage);
+      if (this.enemies[i] && this.enemies[i].sprite.y >= 72) {
+        this.damageEnemy(i, empDamage);
+      }
     }
     if (this.boss && this.boss.entered) {
       this.damageBoss(empDamage * 1.4);
@@ -2234,6 +2382,21 @@ export class GameScene extends Phaser.Scene {
       this.spawnShockwave(this.player.x, this.player.y, 160, this.evolution.accentColor, 4, 480);
       soundEngine.playEvolution();
       this.showBanner(`${tr.demoEvoToast(targetEvo)}\n${evoName}`, this.evolution.accentHex, 1500);
+
+      // Showcase newly added diverse enemy archetypes as the demo evolves!
+      if (!this.boss) {
+        const showcaseByStep: Record<number, EnemyKind> = {
+          2: 'flank-raider',
+          3: 'snipe-proxy',
+          4: 'shield-orbiter',
+          5: 'laser-drone',
+        };
+        const bonusKind = showcaseByStep[targetEvo];
+        if (bonusKind) {
+          this.spawnEnemy(bonusKind, 135, -36);
+          this.spawnEnemy(bonusKind, GAME_WIDTH - 135, -36);
+        }
+      }
     }
 
     // Wrap up demo cleanly after ~32 seconds if boss fight is still ongoing.

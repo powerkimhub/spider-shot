@@ -61,11 +61,11 @@ Each stage is paced at **45–65 seconds** (3 escalating wave phases → `WARNIN
 
 | Level | Stage Name | Enemy Archetypes | Boss & Signature Patterns |
 | :---: | :--- | :--- | :--- |
-| **1** | **EDGE GATEWAY** | Rogue Packet, Drift Ping, Edge Shielder | **GATEKEEPER-01 `NAT-CRUSHER`** — Dual-port 5-way fans + Phase 2 radial rings. |
-| **2** | **COMPUTE FOUNDRY** | Zombie VM (death-burst), Burst Worker, Spin-Node | **HYPERVISOR-X `FORK-BOMB`** — Aimed spreads + periodic Rogue Packet summons. |
-| **3** | **VPC LABYRINTH** | Snipe-Proxy, Lock-in Turret, Cloaked Dash | **ROUTING-HYDRA `BGP-HIJACKER`** — Rotating multi-node spiral streams + dense ring bursts. |
-| **4** | **REGION NEXUS** | DDoS Carrier, Billing Mine (8-way burst), Mirror Stalker | **QUOTA-TITAN `THROTTLE-LORD`** — Side lane pressure walls + 7-way aimed volleys. |
-| **5** | **SINGULARITY CORE** | Elite mixed formations + Core Sentinel | **MONOLITH-ZERO `VENDOR-LOCK SINGULARITY`** — 3-phase finale: rotating double spirals, twin aimed barrages, and 12-way desperation mandala. |
+| **1** | **EDGE GATEWAY** | Rogue Packet, Drift Ping, Edge Shielder *(1.0× baseline)* | **GATEKEEPER-01 `NAT-CRUSHER`** (HP 820) — Dual-port 5-way fans + Phase 2 radial rings. |
+| **2** | **COMPUTE FOUNDRY** | Burst Worker, **Flank Raider** (diagonal swoop), Zombie VM (death-burst), Spin-Node *(1.75× HP)* | **HYPERVISOR-X `FORK-BOMB`** (HP 3,400) — Aimed spreads, Phase 2 cross-fans & Flank Raider summons. |
+| **3** | **VPC LABYRINTH** | Snipe-Proxy (450ms laser lock), **Shield Orbiter** (horizontal strafer), Cloaked Dash, Lock-in Turret *(2.9× HP)* | **ROUTING-HYDRA `BGP-HIJACKER`** (HP 7,200) — Counter-rotating dual spirals + Phase 2 twin aimed sniper lances. |
+| **4** | **REGION NEXUS** | Mirror Stalker, **Laser Drone** (3-round locked burst), DDoS Carrier, Billing Mine, Shield Orbiter *(4.6× HP)* | **QUOTA-TITAN `THROTTLE-LORD`** (HP 14,500) — Side lane pressure walls, 7/9-way spreads & Phase 2 Billing Mine drops. |
+| **5** | **SINGULARITY CORE** | Laser Drone, **Void Splitter** (figure-8 elite splitting into 2 Cloaked Dashers), Core Sentinel, Mirror Stalker, Billing Mine *(7.2× HP)* | **MONOLITH-ZERO `VENDOR-LOCK SINGULARITY`** (HP 28,000) — 3-phase finale: counter-spirals, alternating rings + escorts, and 14-way desperation mandala + triple aimed volleys. |
 
 ---
 
@@ -97,3 +97,4 @@ Each stage is paced at **45–65 seconds** (3 escalating wave phases → `WARNIN
 | **Cross-Platform Fairness** | Finger occlusion on mobile vs mouse teleport on PC | Relative drag (`1:1.25`) on mobile + shared max speed cap on all platforms |
 | **Bullet Readability** | Visual clutter hiding enemy bullets | High-contrast neon red/amber enemy bullets with white cores vs translucent cyan/gold player bolts |
 | **Audio & Licensing** | External audio copyright & mobile autoplay issues | 100% procedural Web Audio API synth SFX/BGM with touch unlock |
+| **Lv.2–Lv.5 Difficulty Curve** | High-level multi-shot DPS melted enemies off-screen before entry | Added visible playfield spawn-protection (`y >= 88`), scaled enemy HP/speed/cadence & Boss HP (`820 → 28,000`), and added 4 advanced enemy archetypes while keeping Lv.1 approachable |
