@@ -67,7 +67,7 @@ shooting-game-antigravity/
 │   ├── DEVELOPMENT_PLAN.md (.ko.md)  # Architecture & development plan
 │   └── assets/cb-spider-original.png # Original CB-Spider icon reference
 ├── client/
-│   ├── index.html                    # PWA/mobile viewport entry + Lv.3 Spider favicon
+│   ├── index.html                    # PWA/mobile viewport entry & CB-Spider favicon
 │   ├── package.json / tsconfig.json / vite.config.ts / capacitor.config.ts
 │   ├── public/
 │   │   ├── manifest.webmanifest / sw.js

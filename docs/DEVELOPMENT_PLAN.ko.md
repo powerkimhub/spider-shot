@@ -63,7 +63,7 @@ shooting-game-antigravity/
 │   └── assets/
 │       └── cb-spider-original.png      # 참고용 원본 CB-Spider 아이콘
 ├── client/
-│   ├── index.html                      # PWA/모바일 뷰포트 엔트리 + Lv.3 스파이더 favicon
+│   ├── index.html                      # PWA/모바일 뷰포트 엔트리 & CB-Spider favicon
 │   ├── package.json
 │   ├── tsconfig.json
 │   ├── vite.config.ts
