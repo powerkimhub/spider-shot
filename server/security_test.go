@@ -102,11 +102,39 @@ func TestScorePlausibilityAndSpiderLevelCheck(t *testing.T) {
 		PlayerID:     "LevelSpoof",
 		Score:        1000,
 		LevelReached: 1,
-		SpiderLevel:  5,
+		SpiderLevel:  6,
 		DurationSec:  20,
 	})
 	if err == nil {
 		t.Fatalf("expected error when spiderLevel > levelReached")
+	}
+
+	// Valid Overclock Lv.6+ submission must be accepted.
+	res, err := store.Submit(ScoreSubmission{
+		PlayerID:     "OverclockAce",
+		Score:        250_000,
+		LevelReached: 6,
+		SpiderLevel:  6,
+		Cleared:      true,
+		DurationSec:  420,
+	})
+	if err != nil {
+		t.Fatalf("expected Lv.6 Overclock submission to succeed, got %v", err)
+	}
+	if res.Entry.SpiderLevel != 6 {
+		t.Fatalf("expected SpiderLevel 6, got %d", res.Entry.SpiderLevel)
+	}
+
+	// SpiderLevel > 6 must be rejected.
+	_, err = store.Submit(ScoreSubmission{
+		PlayerID:     "OverMaxSpider",
+		Score:        100_000,
+		LevelReached: 7,
+		SpiderLevel:  7,
+		DurationSec:  300,
+	})
+	if err == nil {
+		t.Fatalf("expected error when spiderLevel > 6")
 	}
 }
 

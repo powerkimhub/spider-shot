@@ -14,13 +14,13 @@
 
 ## 레벨별 CB-Spider 진화 라인업
 
-각 스테이지 보스를 격파할 때마다 **CB-Spider**가 더 강력한 멀티 클라우드 수호 형태로 진화하며 외형과 무기가 함께 업그레이드됩니다.
+각 스테이지 보스를 격파할 때마다 **CB-Spider**가 더 강력한 멀티 클라우드 수호 형태로 진화하며, 5단계 캠페인 클리어 후 무한 랭킹 루프에서는 전용 각성 형태 **Lv.6+ 오버클럭 소버린**으로 진화합니다.
 
-| Lv.1 정찰 스파이더 | Lv.2 트윈링크 스파이더 | Lv.3 메시가드 스파이더 | Lv.4 하이퍼클러스터 스파이더 | Lv.5 소버린 옴니 스파이더 |
-| :---: | :---: | :---: | :---: | :---: |
-| <img src="client/public/assets/sprites/spider-lv1.svg" width="64" alt="Lv.1 Scout Spider" /> | <img src="client/public/assets/sprites/spider-lv2.svg" width="64" alt="Lv.2 Twin-Link Spider" /> | <img src="client/public/assets/sprites/spider-lv3.svg" width="64" alt="Lv.3 Mesh-Guard Spider" /> | <img src="client/public/assets/sprites/spider-lv4.svg" width="64" alt="Lv.4 Hyper-Cluster Spider" /> | <img src="client/public/assets/sprites/spider-lv5.svg" width="64" alt="Lv.5 Sovereign Omni-Spider" /> |
-| **엣지 연동 진입** | **멀티 리전 듀얼 링크** | **통합 메쉬 방어막** | **클러스터 연합 드론** | **오픈 멀티 클라우드 각성** |
-| 고속 직선 단일 연사 | 쌍발 블래스터 (연사 +15%) | 3방향 확산 + 육각 쉴드 (HP +1) | 5방향 빔 + 궤도 유도 드론 2기 | 관통 레일건 + 5방향 플라즈마 + 드론 |
+| Lv.1 정찰 스파이더 | Lv.2 트윈링크 스파이더 | Lv.3 메시가드 스파이더 | Lv.4 하이퍼클러스터 스파이더 | Lv.5 소버린 옴니 스파이더 | Lv.6+ 오버클럭 소버린 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="client/public/assets/sprites/spider-lv1.svg" width="58" alt="Lv.1 Scout Spider" /> | <img src="client/public/assets/sprites/spider-lv2.svg" width="58" alt="Lv.2 Twin-Link Spider" /> | <img src="client/public/assets/sprites/spider-lv3.svg" width="58" alt="Lv.3 Mesh-Guard Spider" /> | <img src="client/public/assets/sprites/spider-lv4.svg" width="58" alt="Lv.4 Hyper-Cluster Spider" /> | <img src="client/public/assets/sprites/spider-lv5.svg" width="58" alt="Lv.5 Sovereign Omni-Spider" /> | <img src="client/public/assets/sprites/spider-lv6.svg" width="58" alt="Lv.6+ Overclock Sovereign" /> |
+| **엣지 연동 진입** | **멀티 리전 듀얼 링크** | **통합 메쉬 방어막** | **클러스터 연합 드론** | **캠페인 최종 각성** | **무한 오버클럭 각성** |
+| 고속 직선 단일 연사 | 쌍발 블래스터 (연사 +15%) | 3방향 확산 + 육각 쉴드 (HP +1) | 5방향 빔 + 궤도 유도 드론 2기 | 관통 레일건 + 5방향 플라즈마 + 드론 | 프리즘 오라 + 초고속 레일건 + 드론 |
 
 ---
 

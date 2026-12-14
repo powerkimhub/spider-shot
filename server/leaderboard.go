@@ -102,7 +102,7 @@ func validateSubmission(sub ScoreSubmission) error {
 	if sub.LevelReached < 1 || sub.LevelReached > 99 {
 		return ErrInvalidScore
 	}
-	if sub.SpiderLevel < 1 || sub.SpiderLevel > 5 || sub.SpiderLevel > sub.LevelReached {
+	if sub.SpiderLevel < 1 || sub.SpiderLevel > 6 || sub.SpiderLevel > sub.LevelReached {
 		return ErrInvalidScore
 	}
 	if sub.MaxCombo < 0 || sub.MaxCombo > 100_000 || sub.GrazeCount < 0 || sub.GrazeCount > 100_000 {

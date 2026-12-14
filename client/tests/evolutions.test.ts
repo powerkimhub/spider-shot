@@ -3,16 +3,19 @@ import { getEvolutionForLevel, SPIDER_EVOLUTIONS } from '../src/config/evolution
 import { applyUpgradeCard, createInitialModifiers, draftUpgradeChoices } from '../src/config/upgrades';
 
 describe('CB-Spider Evolutions & Upgrades', () => {
-  it('provides progressively stronger evolution icons from Lv.1 to Lv.5', () => {
-    expect(SPIDER_EVOLUTIONS).toHaveLength(5);
-    for (let lv = 1; lv <= 5; lv++) {
+  it('provides progressively stronger evolution icons from Lv.1 to Lv.6+', () => {
+    expect(SPIDER_EVOLUTIONS).toHaveLength(6);
+    for (let lv = 1; lv <= 6; lv++) {
       const evo = getEvolutionForLevel(lv);
       expect(evo.level).toBe(lv);
       expect(evo.spriteKey).toBe(`spider-lv${lv}`);
       expect(evo.spriteUrl).toContain(`spider-lv${lv}.svg`);
     }
 
-    // Fire interval gets faster and firepower increases from Lv.1 to Lv.5.
+    // Fire interval gets faster and firepower increases from Lv.1 to Lv.6+.
+    expect(getEvolutionForLevel(6).fireIntervalMs).toBeLessThan(
+      getEvolutionForLevel(5).fireIntervalMs
+    );
     expect(getEvolutionForLevel(5).fireIntervalMs).toBeLessThan(
       getEvolutionForLevel(1).fireIntervalMs
     );
@@ -20,10 +23,11 @@ describe('CB-Spider Evolutions & Upgrades', () => {
       getEvolutionForLevel(1).shotCount
     );
     expect(getEvolutionForLevel(5).hasRailBeam).toBe(true);
+    expect(getEvolutionForLevel(6).hasRailBeam).toBe(true);
     expect(getEvolutionForLevel(4).orbitalDrones).toBe(2);
 
-    // Overclock Lv.6+ keeps Lv.5 Sovereign form.
-    expect(getEvolutionForLevel(7).level).toBe(5);
+    // Overclock Lv.7+ retains Lv.6 Overclock Sovereign form.
+    expect(getEvolutionForLevel(7).level).toBe(6);
   });
 
   it('drafts 3 unique roguelite upgrade cards and applies modifiers accurately', () => {

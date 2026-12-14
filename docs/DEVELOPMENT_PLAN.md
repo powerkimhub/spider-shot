@@ -18,7 +18,7 @@
 | **Backend & Host** | **Go 1.25** (stdlib only) | BSD-3-Clause | Zero external Go dependencies; `//go:embed` bundles the built client with the REST API into single cross-compiled executables (`darwin`, `windows`, `linux`). |
 | **Mobile Support** | **PWA** (Manifest + Service Worker) + **Capacitor** config | MIT | Zero-friction full-screen installation on Android/iOS browsers; optional native wrapper path ready via `capacitor.config.ts`. |
 | **Audio** | **Web Audio API** procedural synth | W3C Standard | Zero copyright concerns, minimal bundle overhead, automatic mobile unlock on user tap. |
-| **Visual Assets** | Custom high-DPI **Vector SVGs** | Original | Razor-sharp on Retina/4K screens, faithful to the CB-Spider logo across all 5 evolutions. |
+| **Visual Assets** | Custom high-DPI **Vector SVGs** | Original | Razor-sharp on Retina/4K screens, faithful to the CB-Spider logo across all 6 evolutions (`Lv.1`–`Lv.6+`). |
 
 ---
 
@@ -72,7 +72,7 @@ shooting-game-antigravity/
 │   ├── public/
 │   │   ├── manifest.webmanifest / sw.js
 │   │   ├── icons/                    # PWA PNG icons (180, 192, 512)
-│   │   └── assets/sprites/           # spider-lv1..lv5.svg, enemy-*.svg, boss-*.svg, drone-orb.svg
+│   │   └── assets/sprites/           # spider-lv1..lv6.svg, enemy-*.svg, boss-*.svg, drone-orb.svg
 │   ├── src/
 │   │   ├── main.ts / style.css
 │   │   ├── config/                   # constants.ts, evolutions.ts, levels.ts, upgrades.ts
@@ -95,7 +95,7 @@ shooting-game-antigravity/
 
 ## 4. Verification & Quality Gates
 
-- **Client Unit Tests (`cd client && npm test`)**: 12 tests across 5 files covering scoring/combo multipliers, 5-stage evolution & upgrade modifiers, stage/ID validation, 5-language i18n parity (`ko`, `en`, `zh`, `ja`, `ilo`), and DemoAutopilot steering.
+- **Client Unit Tests (`cd client && npm test`)**: 12 tests across 5 files covering scoring/combo multipliers, 6-stage evolution (`Lv.1`–`Lv.6+`) & upgrade modifiers, stage/ID validation, 5-language i18n parity (`ko`, `en`, `zh`, `ja`, `ilo`), and DemoAutopilot steering.
 - **Server Tests (`cd server && go test -v -race ./...`)**: 10 tests covering best-score merging, play counts, Korean/ASCII ID validation, concurrent writes under `-race`, disk reload, per-IP rate limiting, 5,000-ID storage cap, score/level sanity checks, security headers, 500 error masking, and `gzip` static compression.
 - **Cross-Platform Builds (`make build-all`)**: Verified standalone executables for `darwin/arm64`, `darwin/amd64`, `windows/amd64`, and `linux/amd64`.
 - **Live Browser E2E Verification**: Verified zero console/HTTP errors, crisp 5-stage CB-Spider SVG rendering, desktop & mobile (`390×844`) responsive symmetry, active combat loop, pause menu, populated ID leaderboard with evolution badges, and real-time 5-language switching.

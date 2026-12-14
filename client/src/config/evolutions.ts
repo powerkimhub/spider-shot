@@ -114,6 +114,25 @@ export const SPIDER_EVOLUTIONS: readonly SpiderEvolution[] = [
     bonusMaxHp: 2,
     displayScale: 0.45,
   },
+  {
+    level: 6,
+    codeName: 'OVERCLOCK SOVEREIGN',
+    koreanName: '오버클럭 소버린',
+    spriteKey: 'spider-lv6',
+    spriteUrl: './assets/sprites/spider-lv6.svg',
+    accentHex: '#F472B6',
+    accentColor: 0xf472b6,
+    weaponName: 'Overclock Prism Rail-Array + Dual Drones',
+    description: 'Lv.6+ 무한 오버클럭 각성 폼! 프리즘 오라·초고속 관통 레일건·5방향 오버드라이브 플라즈마.',
+    fireIntervalMs: 118,
+    baseDamage: 13,
+    shotCount: 5,
+    spreadDeg: 38,
+    hasRailBeam: true,
+    orbitalDrones: 2,
+    bonusMaxHp: 2,
+    displayScale: 0.46,
+  },
 ];
 
 export function getEvolutionForLevel(gameLevel: number): SpiderEvolution {

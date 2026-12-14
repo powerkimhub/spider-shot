@@ -123,7 +123,7 @@ export interface TranslationBundle {
   overdriveHud: (pct: number) => string;
   empReadyBtn: string;
 
-  // Evolutions (1..5)
+  // Evolutions (1..6)
   evolutions: Record<number, EvolutionText>;
   // Upgrades
   upgrades: Record<string, UpgradeText>;
@@ -145,7 +145,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     demoIntroTitle: '🎬 SpiderShot 소개',
     demoSlide1Title: '1. 멀티 클라우드 수호전',
     demoSlide1Desc: '오픈소스 수호자 CB-Spider가 되어 독점 AI MONOLITH-ZERO의 침공을 막아내는 세로형 탄막 슈팅 게임입니다.',
-    demoSlide2Title: '2. 레벨 클리어 진화 (Lv.1 ➔ Lv.5)',
+    demoSlide2Title: '2. 레벨 클리어 진화 (Lv.1 ➔ Lv.6+)',
     demoSlide2Desc: '스테이지 보스를 격파할 때마다 CB-Spider 아이콘이 더 강력한 외형·무기·궤도 드론으로 진화하고 강화 카드를 선택합니다.',
     demoSlide3Title: '3. 코어 회피 · GRAZE · 거미줄 EMP',
     demoSlide3Desc: '자동 사격 중 탄막을 아슬아슬하게 스치면(GRAZE) 게이지가 차오르며, WEB-PULSE EMP로 모든 적 탄막을 보석으로 바꿉니다!',
@@ -192,7 +192,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     bonusNoHit: '노히트',
     bonusTime: '타임',
     overclockReadyTitle: (nextLv) => `⚡ OVERCLOCK LV.${nextLv} 진입 준비`,
-    overclockReadyDesc: '최강 Sovereign 폼으로 무한 랭킹 도전을 이어갑니다!',
+    overclockReadyDesc: '오버클럭 소버린 각성 폼으로 무한 랭킹 도전을 이어갑니다!',
     pickUpgradePrompt: (nextLv) => `강화 모듈 1개를 선택하여 다음 레벨(Lv.${nextLv}) 출격:`,
     btnFinishCampaign: '🏁 캠페인 완료 & 즉시 랭킹 등록',
 
@@ -234,7 +234,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       2: { name: '트윈링크 스파이더', desc: '듀얼 안테나 & 쌍발 블래스터 장착! 연사속도 +15% 향상.' },
       3: { name: '메시가드 스파이더', desc: '코발트 외골격 & 육각 쉴드 전개! 3방향 확산 웹 캐논 + 최대 HP +1.' },
       4: { name: '하이퍼클러스터 스파이더', desc: '좌우 궤도 드론 2기 합체! 5방향 고화력 + 자동 유도 패킷 발사.' },
-      5: { name: '소버린 옴니 스파이더', desc: '최종 각성 폼! 중앙 관통 레일빔 + 5방향 플라즈마 + 고속 유도 드론.' },
+      5: { name: '소버린 옴니 스파이더', desc: '최종 캠페인 각성 폼! 중앙 관통 레일빔 + 5방향 플라즈마 + 고속 유도 드론.' },
+      6: { name: '오버클럭 소버린', desc: '무한 오버클럭 전용 각성 폼! 프리즘 오라·초고속 관통 레일건·5방향 오버드라이브.' },
     },
     upgrades: {
       'turbo-clock': { title: '연사 클럭 가속', desc: '무기 연사 속도 +18% (중첩 가능)' },
@@ -261,7 +262,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     demoIntroTitle: '🎬 About SpiderShot',
     demoSlide1Title: '1. Defend the Multi-Cloud Mesh',
     demoSlide1Desc: 'Pilot open-source guardian CB-Spider against rogue monopoly AI MONOLITH-ZERO in fast vertical bullet-hell action.',
-    demoSlide2Title: '2. Level-Clear Evolution (Lv.1 ➔ Lv.5)',
+    demoSlide2Title: '2. Level-Clear Evolution (Lv.1 ➔ Lv.6+)',
     demoSlide2Desc: 'Every boss victory evolves CB-Spider’s icon, weapon spread, and orbital drones — plus a 3-choice roguelite upgrade draft.',
     demoSlide3Title: '3. Core Dodge · GRAZE · Web-Pulse EMP',
     demoSlide3Desc: 'Auto-fire lets you focus on dodging. Skim bullets (GRAZE) to charge WEB-PULSE EMP and convert enemy bullets into score gems!',
@@ -308,7 +309,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     bonusNoHit: 'No-Hit',
     bonusTime: 'Time',
     overclockReadyTitle: (nextLv) => `⚡ ENTERING OVERCLOCK LV.${nextLv}`,
-    overclockReadyDesc: 'Continue endless rank challenge in apex Sovereign form!',
+    overclockReadyDesc: 'Continue endless rank challenge in Overclock Sovereign form!',
     pickUpgradePrompt: (nextLv) => `Choose 1 module to deploy for Lv.${nextLv}:`,
     btnFinishCampaign: '🏁 Finish Campaign & Submit Rank',
 
@@ -350,7 +351,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       2: { name: 'Twin-Link Spider', desc: 'Dual cloud antennae & twin blasters! +15% fire rate.' },
       3: { name: 'Mesh-Guard Spider', desc: 'Cobalt exoskeleton & hex shield! 3-way web cannon + Max HP +1.' },
       4: { name: 'Hyper-Cluster Spider', desc: 'Dual orbital drones deployed! 5-way beam + homing packets.' },
-      5: { name: 'Sovereign Omni-Spider', desc: 'Apex awakened form! Piercing railgun + 5-way plasma + fast drones.' },
+      5: { name: 'Sovereign Omni-Spider', desc: 'Campaign apex form! Piercing railgun + 5-way plasma + fast drones.' },
+      6: { name: 'Overclock Sovereign', desc: 'Endless Overclock awakened form! Prism aura + hyper piercing rail-array + dual drones.' },
     },
     upgrades: {
       'turbo-clock': { title: 'Turbo Clock', desc: 'Fire rate +18% (stackable)' },
@@ -377,7 +379,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     demoIntroTitle: '🎬 SpiderShot 简介',
     demoSlide1Title: '1. 多云网络防卫战',
     demoSlide1Desc: '操控开源守护者 CB-Spider，迎击垄断 AI MONOLITH-ZERO 的纵版弹幕射击游戏。',
-    demoSlide2Title: '2. 通关进化系统 (Lv.1 ➔ Lv.5)',
+    demoSlide2Title: '2. 通关进化系统 (Lv.1 ➔ Lv.6+)',
     demoSlide2Desc: '每击败关卡 Boss，CB-Spider 图标与火力都会强力进化，并可从 3 张强化卡中任选 1 张构建流派。',
     demoSlide3Title: '3. 核心闪避 · 擦弹 · 蛛网 EMP',
     demoSlide3Desc: '自动射击专注走位！擦弹(GRAZE)快速充能，释放 WEB-PULSE EMP 将全屏敌弹转化为高分宝石！',
@@ -424,7 +426,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     bonusNoHit: '无伤',
     bonusTime: '竞速',
     overclockReadyTitle: (nextLv) => `⚡ 准备进入超频第 ${nextLv} 关`,
-    overclockReadyDesc: '以最强主宰形态继续挑战无限高分榜！',
+    overclockReadyDesc: '以超频主宰觉醒形态继续挑战无限高分榜！',
     pickUpgradePrompt: (nextLv) => `选择 1 个强化模块出击第 ${nextLv} 关：`,
     btnFinishCampaign: '🏁 结束战役并立即登记排名',
 
@@ -466,7 +468,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       2: { name: '双链蜘蛛', desc: '搭载双天线与双联炮塔，射速提升 +15%。' },
       3: { name: '网格守卫蜘蛛', desc: '钴蓝外骨骼与六边形护盾，3向扩散炮 + 最大生命 +1。' },
       4: { name: '超集群蜘蛛', desc: '部署双侧轨道无人机，5向强力光束 + 自动追踪弹。' },
-      5: { name: '主宰全能蜘蛛', desc: '终极觉醒形态！中央穿透磁轨炮 + 5向等离子 + 高速无人机。' },
+      5: { name: '主宰全能蜘蛛', desc: '战役终极觉醒形态！中央穿透磁轨炮 + 5向等离子 + 高速无人机。' },
+      6: { name: '超频主宰蜘蛛', desc: '无限超频专属觉醒形态！棱镜光环 + 超高速穿透磁轨炮 + 双无人机。' },
     },
     upgrades: {
       'turbo-clock': { title: '射速超频', desc: '武器射速 +18%（可叠加）' },
@@ -493,7 +496,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     demoIntroTitle: '🎬 SpiderShot ガイド',
     demoSlide1Title: '1. マルチクラウド防衛戦',
     demoSlide1Desc: 'オープンソース守護者 CB-Spider を操作し、独占AI MONOLITH-ZERO を撃退する縦スクロール弾幕シューティング！',
-    demoSlide2Title: '2. レベル進化 (Lv.1 ➔ Lv.5)',
+    demoSlide2Title: '2. レベル進化 (Lv.1 ➔ Lv.6+)',
     demoSlide2Desc: 'ボス撃破ごとに CB-Spider のアイコンと武装が大幅進化！さらに3択アップグレードカードでビルドを構築できます。',
     demoSlide3Title: '3. コア回避・グレイズ・EMP',
     demoSlide3Desc: 'オート射撃で回避に集中！弾をかすめて(GRAZE)ゲージを溜め、WEB-PULSE EMP で敵弾をすべてスコア宝石に変換！',
@@ -540,7 +543,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     bonusNoHit: 'ノーミス',
     bonusTime: 'タイム',
     overclockReadyTitle: (nextLv) => `⚡ OVERCLOCK LV.${nextLv} 突入準備`,
-    overclockReadyDesc: '最強ソブリン形態で無限ランキング挑戦を続けます！',
+    overclockReadyDesc: 'オーバークロック・ソブリン形態で無限ランキング挑戦を続けます！',
     pickUpgradePrompt: (nextLv) => `強化モジュールを1つ選んで Lv.${nextLv} へ出撃:`,
     btnFinishCampaign: '🏁 キャンペーン終了＆ランキング登録',
 
@@ -582,7 +585,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       2: { name: 'ツインリンクスパイダー', desc: 'デュアルアンテナ＆連装ブラスター装備！連射速度 +15%。' },
       3: { name: 'メッシュガードスパイダー', desc: 'コバルト装甲＆六角シールド展開！3方向拡散砲 + 最大HP +1。' },
       4: { name: 'ハイパークラスタースパイダー', desc: '左右に軌道ドローン2機配備！5方向ビーム + 追尾弾。' },
-      5: { name: 'ソブリンオムニスパイダー', desc: '最終覚醒形態！貫通レールガン + 5方向プラズマ + 高速ドローン。' },
+      5: { name: 'ソブリンオムニスパイダー', desc: 'キャンペーン最終形態！貫通レールガン + 5方向プラズマ + 高速ドローン。' },
+      6: { name: 'オーバークロック・ソブリン', desc: '無限オーバークロック専用覚醒形態！プリズムオーラ＋超高速貫通レールガン。' },
     },
     upgrades: {
       'turbo-clock': { title: 'ターボクロック', desc: '武器連射速度 +18%（重複可）' },
@@ -610,7 +614,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     demoIntroTitle: '🎬 Maipapan iti SpiderShot',
     demoSlide1Title: '1. Salakniban ti Multi-Cloud',
     demoSlide1Desc: 'Agsakayka ken CB-Spider tapno labanan ti dakes nga AI a MONOLITH-ZERO iti napardas a panagpaltog!',
-    demoSlide2Title: '2. Panagbalin a Napigpigsa (Lv.1 ➔ Lv.5)',
+    demoSlide2Title: '2. Panagbalin a Napigpigsa (Lv.1 ➔ Lv.6+)',
     demoSlide2Desc: 'Tunggal maabakmo ti boss, umadu ti pigsa ken agbaliw ti porma ni CB-Spider, ken makapilika iti 1 a modyul.',
     demoSlide3Title: '3. Lisian ti Bala · GRAZE · EMP',
     demoSlide3Desc: 'Automatiko ti paltog! Ti asideg a pananglisia (GRAZE) ket mangkarga iti WEB-PULSE EMP a mangbalin kadagiti bala a puntos!',
@@ -657,7 +661,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
     bonusNoHit: 'Di Natamaan',
     bonusTime: 'Oras',
     overclockReadyTitle: (nextLv) => `⚡ AGSAKANA ITI OVERCLOCK LV.${nextLv}`,
-    overclockReadyDesc: 'Ituloy ti kangatuan a ranggo babaen ti napigsa a Sovereign!',
+    overclockReadyDesc: 'Ituloy ti kangatuan a ranggo babaen ti Overclock Sovereign!',
     pickUpgradePrompt: (nextLv) => `Piliem ti 1 a modyul para iti sumaruno a lebel (Lv.${nextLv}):`,
     btnFinishCampaign: '🏁 Iringpas ti Mision ken Ilista ti Ranggo',
 
@@ -699,7 +703,8 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationBundle> = {
       2: { name: 'Twin-Link Spider', desc: 'Addaan dua nga antena ken doble a paltog! +15% kapardas.' },
       3: { name: 'Mesh-Guard Spider', desc: 'Napigsa a kalasag ken 3 a direksion a paltog + Max HP +1.' },
       4: { name: 'Hyper-Cluster Spider', desc: 'Dua a drone iti sikigan! 5 a paltog ken agsapsapul a bala.' },
-      5: { name: 'Sovereign Omni-Spider', desc: 'Kangatuan a porma! Tumagos a railgun + 5 a plasma + napardas a drone.' },
+      5: { name: 'Sovereign Omni-Spider', desc: 'Kangatuan a porma ti kampania! Tumagos a railgun + 5 a plasma + napardas a drone.' },
+      6: { name: 'Overclock Sovereign', desc: 'Espesial a porma para iti Overclock! Prism aura + napartak a railgun + dua a drone.' },
     },
     upgrades: {
       'turbo-clock': { title: 'Napardas a Paltog', desc: 'Kapardas ti paltog +18% (mabalin nga agtipon)' },

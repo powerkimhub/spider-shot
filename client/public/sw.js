@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spidershot-v1';
+const CACHE_NAME = 'spidershot-v2';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const PRECACHE_URLS = [
   './assets/sprites/spider-lv3.svg',
   './assets/sprites/spider-lv4.svg',
   './assets/sprites/spider-lv5.svg',
+  './assets/sprites/spider-lv6.svg',
 ];
 
 self.addEventListener('install', (event) => {

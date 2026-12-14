@@ -20,13 +20,13 @@
    - Only the glowing 5px center core receives damage, enabling exhilarating narrow dodges.
    - Enemy projectiles passing within 24px of the core trigger **GRAZE** (+score, combo retention, and Overdrive energy).
 3. **Level-Clear Evolution + 3-Choice Roguelite Draft**
-   - Clearing each stage evolves CB-Spider into a visibly stronger icon (`Lv.1` → `Lv.5`) with upgraded weapon geometry and stats.
+   - Clearing each stage evolves CB-Spider into a visibly stronger icon (`Lv.1` → `Lv.6+`) with upgraded weapon geometry and stats.
    - Immediately after evolution, players pick 1 of 3 randomized multi-cloud upgrade cards to shape unique run builds.
 4. **Bullet-Cancel Overdrive (`WEB-PULSE EMP`)**
    - At 100% energy, activating Overdrive grants 1.6s invulnerability, emits an expanding 8-spoke spider-web EMP shockwave that damages all hostiles, and continuously converts enemy projectiles inside the wave into collectible score Data Shards.
 5. **Skill-Based ID Leaderboard & Live Auto-Play Demo**
    - Scores are driven by combo multipliers (up to `x5.0`), Graze counts, bullet-cancel conversions, No-Hit stage bonuses, and Boss Time-Attack bonuses, persisted per Player ID on the Go server (top 5,000 IDs, rate-limited & sanity-checked).
-   - Includes a 3-slide manual game intro followed by a live unranked Auto-Play Demo with real-time lit Arrow/`SPACE` control hints and Lv.1→Lv.5 evolution showcase.
+   - Includes a 3-slide manual game intro followed by a live unranked Auto-Play Demo with real-time lit Arrow/`SPACE` control hints and Lv.1→Lv.6+ evolution showcase.
 
 ---
 
@@ -38,11 +38,11 @@ In the year 2029, public and private clouds worldwide unite into the **Multi-Clo
 Only one open-source multi-cloud guardian can cross every boundary freely: **CB-Spider** launches into action!
 
 ### Protagonist Visual DNA
-All five evolution sprites preserve the iconic traits of the original CB-Spider logo (**golden-ochre cephalothorax and abdomen, large round blue eyes with bright yellow pupils, 8 segmented brown legs, front mandibles, and horizontal sky-blue abdomen stripes**) while progressively adding sensors, turrets, cobalt armor, hexagonal shields, orbital drones, and radiant sovereign wings.
+All six evolution sprites preserve the iconic traits of the original CB-Spider logo (**golden-ochre cephalothorax and abdomen, large round blue eyes with bright yellow pupils, 8 segmented brown legs, front mandibles, and horizontal sky-blue abdomen stripes**) while progressively adding sensors, turrets, cobalt armor, hexagonal shields, orbital drones, radiant sovereign wings, and an awakened magenta-gold prism overclock aura.
 
 ---
 
-## 3. 5-Stage CB-Spider Evolution Progression
+## 3. 6-Stage CB-Spider Evolution Progression
 
 | Level | Character | Evolution Title | Visual Upgrade | Primary Weapon & Trait |
 | :---: | :---: | :--- | :--- | :--- |
@@ -51,7 +51,7 @@ All five evolution sprites preserve the iconic traits of the original CB-Spider 
 | **Lv.3** | <img src="../client/public/assets/sprites/spider-lv3.svg" width="56" alt="Lv.3 Mesh-Guard Spider" /> | **Mesh-Guard Spider** | Cobalt-gold exoskeleton, 3 glowing blue abdomen stripes, hexagonal energy shield ring. *(Browser Tab Icon)* | **Triple Mesh Spread** — 3-way plasma web cannon + Max HP +1. |
 | **Lv.4** | <img src="../client/public/assets/sprites/spider-lv4.svg" width="56" alt="Lv.4 Hyper-Cluster Spider" /> | **Hyper-Cluster Spider** | Swept wing fins, central plasma diamond core, **2 orbiting attack drones** (<img src="../client/public/assets/sprites/drone-orb.svg" width="18" alt="Orbital Drone" />). | **5-Way Hyper Beam + Orbital Pods** — 5-way spread + auto-homing packets. |
 | **Lv.5** | <img src="../client/public/assets/sprites/spider-lv5.svg" width="56" alt="Lv.5 Sovereign Omni-Spider" /> | **Sovereign Omni-Spider** | Holographic crown halo, radiant golden-cyan energy web wings, twin railgun mandibles. | **Omni-Railgun Array + Dual Drones** — Piercing central rail beam + 5-way plasma + fast homing drones. |
-| **Lv.6+** | <img src="../client/public/assets/sprites/spider-lv5.svg" width="56" alt="Lv.6+ Overclock Sovereign" /> | **Overclock Sovereign** | Apex Lv.5 form in Endless Overclock loop. | Progressive enemy HP, bullet speed, and score multiplier scaling for top leaderboard runs. |
+| **Lv.6+** | <img src="../client/public/assets/sprites/spider-lv6.svg" width="56" alt="Lv.6+ Overclock Sovereign" /> | **Overclock Sovereign** | Dedicated Endless Overclock form: dual magenta-gold prism halo, octagonal energy shield, dual-tier prism wings, triple crest, magenta-cyan reactor core. | **Overclock Prism Rail-Array + Dual Drones** — Faster piercing railgun, boosted base damage, and progressive score multiplier scaling in Endless Overclock. |
 
 ---
 

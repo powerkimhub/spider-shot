@@ -48,7 +48,7 @@
 | **Lv.3** | <img src="../client/public/assets/sprites/spider-lv3.svg" width="52" alt="Lv.3 메시가드 스파이더" /> | **메시가드 스파이더**<br>*통합 메쉬 방어 수호자* | 코발트 외골격 & 육각 쉴드 전개, 3방향 확산 웹 캐논, 최대 HP +1. |
 | **Lv.4** | <img src="../client/public/assets/sprites/spider-lv4.svg" width="52" alt="Lv.4 하이퍼클러스터 스파이더" /> | **하이퍼클러스터 스파이더**<br>*멀티 클러스터 오케스트레이터* | 윙 핀 + **좌우 궤도 드론 2기** 합체, 5방향 빔 + 자동 유도 패킷. |
 | **Lv.5** | <img src="../client/public/assets/sprites/spider-lv5.svg" width="52" alt="Lv.5 소버린 옴니 스파이더" /> | **소버린 옴니 스파이더**<br>*오픈 멀티 클라우드 최종 각성* | 크라운 헤일로 & 에너지 윙; **관통 중앙 레일빔** + 5방향 플라즈마 + 고속 드론. |
-| **Lv.6+** | <img src="../client/public/assets/sprites/spider-lv5.svg" width="52" alt="오버클럭 소버린" /> | **오버클럭 소버린**<br>*무한 랭킹 도전 루프* | 5레벨 클리어 후 선택 가능. 난이도와 점수 배율이 계속 상승하는 무한 루프. |
+| **Lv.6+** | <img src="../client/public/assets/sprites/spider-lv6.svg" width="52" alt="Lv.6+ 오버클럭 소버린" /> | **오버클럭 소버린**<br>*무한 랭킹 도전 각성* | 5레벨 클리어 후 해금되는 전용 마젠타-골드 프리즘 각성 폼. 초고속 관통 레일건·강화 화력 + 무한 점수 상승 루프. |
 
 ---
 

@@ -22,10 +22,12 @@ describe('Multi-language i18n support', () => {
       const bundle = TRANSLATIONS[opt.code];
       expect(bundle.btnStart.length).toBeGreaterThan(0);
       expect(bundle.lbTitle.length).toBeGreaterThan(0);
-      for (let lv = 1; lv <= 5; lv++) {
+      for (let lv = 1; lv <= 6; lv++) {
         expect(bundle.evolutions[lv].name.length).toBeGreaterThan(0);
         expect(bundle.evolutions[lv].desc.length).toBeGreaterThan(0);
-        expect(bundle.stageNames[lv].length).toBeGreaterThan(0);
+        if (lv <= 5) {
+          expect(bundle.stageNames[lv].length).toBeGreaterThan(0);
+        }
       }
       for (const card of UPGRADE_CARDS) {
         expect(bundle.upgrades[card.id].title.length).toBeGreaterThan(0);

@@ -78,6 +78,7 @@ shooting-game-antigravity/
 │   │       ├── spider-lv3.svg      # Lv.3 Mesh-Guard Spider
 │   │       ├── spider-lv4.svg      # Lv.4 Hyper-Cluster Spider
 │   │       ├── spider-lv5.svg      # Lv.5 Sovereign Omni-Spider
+│   │       ├── spider-lv6.svg      # Lv.6+ Overclock Sovereign
 │   │       ├── enemy-*.svg         # 적군/보스 전용 벡터 스프라이트
 │   │       └── drone-orb.svg       # Lv.4~5 궤도 공격 드론
 │   ├── src/
@@ -123,7 +124,7 @@ shooting-game-antigravity/
 
 ### Phase 1: 프로젝트 초기화 및 에셋 파이프라인
 1. `client` npm 프로젝트 초기화 (`phaser`, `typescript`, `vite`, `vitest`) 및 `server` Go 모듈 초기화.
-2. 원본 CB-Spider 아이콘을 기반으로 **Lv.1 ~ Lv.5 진화형 CB-Spider SVG 스프라이트 5종**과 **적군/보스/드론 SVG** 제작.
+2. 원본 CB-Spider 아이콘을 기반으로 **Lv.1 ~ Lv.6+ 진화형 CB-Spider SVG 스프라이트 6종**과 **적군/보스/드론 SVG** 제작.
 3. PWA 아이콘(`192x192`, `512x512`, `apple-touch-icon.png`) 생성 및 `manifest.webmanifest`, `sw.js` 작성.
 
 ### Phase 2: Go 백엔드 ID별 랭킹 서버 구현 및 검증
@@ -168,7 +169,7 @@ shooting-game-antigravity/
 
 ## 5. 품질 및 완료 기준 (Definition of Done)
 
-- [ ] 원본 CB-Spider 아이콘의 시각 정체성을 반영한 Lv.1~Lv.5 진화 아이콘이 모두 선명하게 렌더링되고, 레벨 클리어 시 실제 캐릭터 외형·무기·HUD 배지가 진화한다.
+- [x] 원본 CB-Spider 아이콘의 시각 정체성을 반영한 Lv.1~Lv.6+ 진화 아이콘이 모두 선명하게 렌더링되고, 레벨 클리어 시 실제 캐릭터 외형·무기·HUD 배지가 진화한다.
 - [ ] Level 1~5 전체 스테이지 및 보스전 + Lv.6+ 무한 오버클럭 모드가 오류 없이 동작한다.
 - [ ] 플레이어 ID 입력 후 게임 종료 시 Go 서버에 점수가 영구 저장되고, ID별 순위가 정확히 산출·표시된다.
 - [ ] Go 백엔드 테스트(`go test -race`) 및 프론트엔드 테스트(`vitest`) 100% 통과.

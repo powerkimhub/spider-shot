@@ -7,7 +7,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   public preload(): void {
-    // Load high-DPI SVG sprites for all 5 evolving CB-Spider forms.
+    // Load high-DPI SVG sprites for all 6 evolving CB-Spider forms (Lv.1..Lv.6+).
     for (const evo of SPIDER_EVOLUTIONS) {
       this.load.svg(evo.spriteKey, evo.spriteUrl, { width: 160, height: 160 });
     }

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="bodyGrad6" cx="45%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#FEF08A"/>
+      <stop offset="72%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#831843"/>
+    </radialGradient>
+    <linearGradient id="overclockWing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F472B6" stop-opacity="0.95"/>
+      <stop offset="48%" stop-color="#FDE047" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="overclockRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F472B6"/>
+      <stop offset="50%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="overclockCore" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#F472B6"/>
+      <stop offset="100%" stop-color="#7E22CE"/>
+    </radialGradient>
+    <filter id="apexGlow6" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Dual Quantum Overclock Halo Rings (Magenta-Gold + Octagonal Prism Shield) -->
+  <circle cx="64" cy="64" r="59" fill="none" stroke="url(#overclockRing)" stroke-width="2.4" stroke-dasharray="14 5" opacity="0.88" filter="url(#apexGlow6)"/>
+  <polygon points="64,9 103,25 119,64 103,103 64,119 25,103 9,64 25,25" fill="none" stroke="#C084FC" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.72"/>
+
+  <!-- Swept Dual-Tier Prism Overclock Energy Wings -->
+  <path d="M46,52 L2,28 L12,56 L2,76 L14,94 L46,86 Z" fill="url(#overclockWing)" stroke="#F9A8D4" stroke-width="1.9" filter="url(#apexGlow6)"/>
+  <path d="M82,52 L126,28 L116,56 L126,76 L114,94 L82,86 Z" fill="url(#overclockWing)" stroke="#F9A8D4" stroke-width="1.9" filter="url(#apexGlow6)"/>
+  <!-- Wing Energy Lattice Ribs -->
+  <g stroke="#FFF1F2" stroke-width="1.3" opacity="0.9">
+    <line x1="44" y1="58" x2="7" y2="38"/>
+    <line x1="44" y1="68" x2="10" y2="66"/>
+    <line x1="44" y1="78" x2="14" y2="86"/>
+    <line x1="84" y1="58" x2="121" y2="38"/>
+    <line x1="84" y1="68" x2="118" y2="66"/>
+    <line x1="84" y1="78" x2="114" y2="86"/>
+  </g>
+  <!-- Overclock Wingtip Prism Nodes -->
+  <g fill="#F472B6" stroke="#FEF08A" stroke-width="1.2" filter="url(#apexGlow6)">
+    <circle cx="4" cy="30" r="3.2"/>
+    <circle cx="124" cy="30" r="3.2"/>
+    <circle cx="4" cy="76" r="2.8"/>
+    <circle cx="124" cy="76" r="2.8"/>
+  </g>
+
+  <!-- Triple Overclock Magenta-Gold Thruster Plumes -->
+  <path d="M52,102 L64,127 L76,102 Z" fill="#F472B6" filter="url(#apexGlow6)"/>
+  <path d="M57,103 L64,122 L71,103 Z" fill="#FEF08A"/>
+  <path d="M38,94 L46,119 L54,99 Z" fill="#C084FC" opacity="0.92" filter="url(#apexGlow6)"/>
+  <path d="M90,94 L82,119 L74,99 Z" fill="#C084FC" opacity="0.92" filter="url(#apexGlow6)"/>
+
+  <!-- 8 Overclock Obsidian-Gold-Magenta Mech Legs -->
+  <g fill="none" stroke="#1E1B4B" stroke-width="8.8" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="50,43 37,23 46,6"/>
+    <polyline points="78,43 91,23 82,6"/>
+    <polyline points="45,54 24,39 14,18"/>
+    <polyline points="83,54 104,39 114,18"/>
+    <polyline points="43,72 23,78 14,103"/>
+    <polyline points="85,72 105,78 114,103"/>
+    <polyline points="48,91 35,104 31,121"/>
+    <polyline points="80,91 93,104 97,121"/>
+  </g>
+  <g fill="none" stroke="url(#overclockRing)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="50,43 37,23 46,6"/>
+    <polyline points="78,43 91,23 82,6"/>
+    <polyline points="45,54 24,39 14,18"/>
+    <polyline points="83,54 104,39 114,18"/>
+    <polyline points="43,72 23,78 14,103"/>
+    <polyline points="85,72 105,78 114,103"/>
+    <polyline points="48,91 35,104 31,121"/>
+    <polyline points="80,91 93,104 97,121"/>
+  </g>
+  <!-- Plasma Overclock Claws -->
+  <g fill="#FEF08A" stroke="#F472B6" stroke-width="1.2" filter="url(#apexGlow6)">
+    <circle cx="46" cy="6" r="3.3"/>
+    <circle cx="82" cy="6" r="3.3"/>
+    <circle cx="14" cy="18" r="3"/>
+    <circle cx="114" cy="18" r="3"/>
+  </g>
+
+  <!-- Triple Holographic Overclock Crest + Twin Prism Railgun Mandibles -->
+  <polygon points="64,0 71,21 64,16 57,21" fill="#F472B6" stroke="#FEF08A" stroke-width="1.5" filter="url(#apexGlow6)"/>
+  <polygon points="55,6 60,21 53,19" fill="#38BDF8" opacity="0.9"/>
+  <polygon points="73,6 68,21 75,19" fill="#38BDF8" opacity="0.9"/>
+  <rect x="43" y="8" width="8" height="28" rx="3.2" fill="#3B0764" stroke="#F472B6" stroke-width="1.5"/>
+  <rect x="77" y="8" width="8" height="28" rx="3.2" fill="#3B0764" stroke="#F472B6" stroke-width="1.5"/>
+  <circle cx="47" cy="8" r="3.8" fill="#FEF08A" filter="url(#apexGlow6)"/>
+  <circle cx="81" cy="8" r="3.8" fill="#FEF08A" filter="url(#apexGlow6)"/>
+
+  <!-- Head & Overclock Armored Abdomen -->
+  <ellipse cx="64" cy="48" rx="18.5" ry="16" fill="url(#bodyGrad6)" stroke="#4C1D95" stroke-width="3.6"/>
+  <ellipse cx="64" cy="81" rx="25.5" ry="26.5" fill="url(#bodyGrad6)" stroke="#4C1D95" stroke-width="4.2"/>
+
+  <!-- Overclock Singularity Reactor Core -->
+  <polygon points="64,53 76,65 64,77 52,65" fill="#1E1B4B" stroke="#F472B6" stroke-width="2"/>
+  <polygon points="64,57 72,65 64,73 56,65" fill="url(#overclockCore)" filter="url(#apexGlow6)"/>
+  <circle cx="64" cy="65" r="3.2" fill="#FFFFFF"/>
+
+  <!-- Signature Multi-Cloud Abdomen Stripes (Prism Neon Edition) -->
+  <rect x="42" y="79" width="44" height="5.5" rx="2.5" fill="#38BDF8" stroke="#3B0764" stroke-width="1.1" filter="url(#apexGlow6)"/>
+  <rect x="45" y="87" width="38" height="5.5" rx="2.5" fill="#F472B6" stroke="#3B0764" stroke-width="1.1" filter="url(#apexGlow6)"/>
+  <rect x="50" y="95" width="28" height="5" rx="2.5" fill="#FEF08A" stroke="#3B0764" stroke-width="1.1"/>
+
+  <!-- Overclock Crown Visor & Radiant Cyan-Gold Eyes -->
+  <path d="M41,34 L51,25 L64,30 L77,25 L87,34 L84,47 Q64,53 44,47 Z" fill="#1E1B4B" stroke="#F472B6" stroke-width="2.1"/>
+  <circle cx="55" cy="39.5" r="8" fill="#0284C7" stroke="#F9A8D4" stroke-width="1.5"/>
+  <circle cx="73" cy="39.5" r="8" fill="#0284C7" stroke="#F9A8D4" stroke-width="1.5"/>
+  <circle cx="56" cy="39.5" r="4.2" fill="#FEF08A" filter="url(#apexGlow6)"/>
+  <circle cx="72" cy="39.5" r="4.2" fill="#FEF08A" filter="url(#apexGlow6)"/>
+  <circle cx="56" cy="39.5" r="1.8" fill="#FFFFFF"/>
+  <circle cx="72" cy="39.5" r="1.8" fill="#FFFFFF"/>
+</svg>

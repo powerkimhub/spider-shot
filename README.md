@@ -14,13 +14,13 @@ In **SpiderShot**, you pilot **CB-Spider** across five multi-cloud infrastructur
 
 ## Evolving CB-Spider Lineup
 
-Each cleared stage evolves **CB-Spider** into a stronger multi-cloud guardian with upgraded armor, weapons, and orbital pods:
+Each cleared stage evolves **CB-Spider** into a stronger multi-cloud guardian with upgraded armor, weapons, and orbital pods — culminating in the awakened **Lv.6+ Overclock Sovereign** for endless leaderboard runs:
 
-| Lv.1 Scout Spider | Lv.2 Twin-Link Spider | Lv.3 Mesh-Guard Spider | Lv.4 Hyper-Cluster Spider | Lv.5 Sovereign Omni-Spider |
-| :---: | :---: | :---: | :---: | :---: |
-| <img src="client/public/assets/sprites/spider-lv1.svg" width="64" alt="Lv.1 Scout Spider" /> | <img src="client/public/assets/sprites/spider-lv2.svg" width="64" alt="Lv.2 Twin-Link Spider" /> | <img src="client/public/assets/sprites/spider-lv3.svg" width="64" alt="Lv.3 Mesh-Guard Spider" /> | <img src="client/public/assets/sprites/spider-lv4.svg" width="64" alt="Lv.4 Hyper-Cluster Spider" /> | <img src="client/public/assets/sprites/spider-lv5.svg" width="64" alt="Lv.5 Sovereign Omni-Spider" /> |
-| **Edge Entry** | **Multi-Region Link** | **Unified Mesh Shield** | **Cluster Federation** | **Open Multi-Cloud Apex** |
-| Single Silk-Packet stream | Twin parallel blasters (+15% fire rate) | 3-way web spread + hex shield (+1 Max HP) | 5-way beam + 2 orbital homing drones | Piercing railgun + 5-way plasma + dual drones |
+| Lv.1 Scout Spider | Lv.2 Twin-Link Spider | Lv.3 Mesh-Guard Spider | Lv.4 Hyper-Cluster Spider | Lv.5 Sovereign Omni-Spider | Lv.6+ Overclock Sovereign |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="client/public/assets/sprites/spider-lv1.svg" width="58" alt="Lv.1 Scout Spider" /> | <img src="client/public/assets/sprites/spider-lv2.svg" width="58" alt="Lv.2 Twin-Link Spider" /> | <img src="client/public/assets/sprites/spider-lv3.svg" width="58" alt="Lv.3 Mesh-Guard Spider" /> | <img src="client/public/assets/sprites/spider-lv4.svg" width="58" alt="Lv.4 Hyper-Cluster Spider" /> | <img src="client/public/assets/sprites/spider-lv5.svg" width="58" alt="Lv.5 Sovereign Omni-Spider" /> | <img src="client/public/assets/sprites/spider-lv6.svg" width="58" alt="Lv.6+ Overclock Sovereign" /> |
+| **Edge Entry** | **Multi-Region Link** | **Unified Mesh Shield** | **Cluster Federation** | **Campaign Apex** | **Endless Overclock** |
+| Single Silk-Packet stream | Twin parallel blasters (+15% fire rate) | 3-way web spread + hex shield (+1 Max HP) | 5-way beam + 2 orbital homing drones | Piercing railgun + 5-way plasma + dual drones | Prism aura + hyper rail-array + dual drones |
 
 ---
 

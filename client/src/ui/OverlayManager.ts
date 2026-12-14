@@ -127,10 +127,11 @@ class OverlayManager {
 
     const evoHtml = SPIDER_EVOLUTIONS.map((evo) => {
       const evoName = tr.evolutions[evo.level]?.name || evo.koreanName;
+      const lvLabel = evo.level >= 6 ? 'Lv.6+' : `Lv.${evo.level}`;
       return `
         <div class="evo-chip" title="${escapeHtml(evoName)}">
-          <img src="${evo.spriteUrl}" alt="Lv.${evo.level}" />
-          <span style="color:${evo.accentHex};font-weight:800;">Lv.${evo.level}</span>
+          <img src="${evo.spriteUrl}" alt="${lvLabel}" />
+          <span style="color:${evo.accentHex};font-weight:800;">${lvLabel}</span>
         </div>
       `;
     }).join('');
@@ -448,9 +449,9 @@ class OverlayManager {
         </div>
       `
       : `
-        <div style="text-align:center;margin:12px 0;padding:12px;border-radius:14px;background:rgba(250,204,21,0.12);border:1.5px solid #facc15;">
-          <img src="${nextEvo.spriteUrl}" alt="Sovereign" style="width:72px;height:72px;filter:drop-shadow(0 0 14px #facc15);" />
-          <div style="font-size:13px;color:#fde047;font-weight:800;margin-top:4px;">${escapeHtml(tr.overclockReadyTitle(params.nextLevel))}</div>
+        <div style="text-align:center;margin:12px 0;padding:12px;border-radius:14px;background:rgba(244,114,182,0.14);border:1.5px solid ${nextEvo.accentHex};">
+          <img src="${nextEvo.spriteUrl}" alt="Overclock Sovereign" style="width:72px;height:72px;filter:drop-shadow(0 0 14px ${nextEvo.accentHex});" />
+          <div style="font-size:13px;color:${nextEvo.accentHex};font-weight:800;margin-top:4px;">${escapeHtml(tr.overclockReadyTitle(params.nextLevel))}</div>
           <div style="font-size:11px;color:#cbd5e1;">${escapeHtml(tr.overclockReadyDesc)}</div>
         </div>
       `;
@@ -666,14 +667,15 @@ class OverlayManager {
     const tr = t();
     let slideIndex = 0;
 
-    const evoStripHtml = SPIDER_EVOLUTIONS.map(
-      (evo) => `
+    const evoStripHtml = SPIDER_EVOLUTIONS.map((evo) => {
+      const lvLabel = evo.level >= 6 ? 'Lv.6+' : `Lv.${evo.level}`;
+      return `
         <div class="evo-chip">
-          <img src="${evo.spriteUrl}" alt="Lv.${evo.level}" />
-          <span style="color:${evo.accentHex};font-weight:800;">Lv.${evo.level}</span>
+          <img src="${evo.spriteUrl}" alt="${lvLabel}" />
+          <span style="color:${evo.accentHex};font-weight:800;">${lvLabel}</span>
         </div>
-      `
-    ).join('');
+      `;
+    }).join('');
 
     const slides = [
       {

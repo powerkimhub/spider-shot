@@ -14,7 +14,7 @@
 
 1. **Open the Game URL** provided by your server host (e.g., `http://<server-address>:10241` or HTTPS URL).
 2. **Choose Language (`🌐 Lang`)**: Select from **한국어 (default)**, **English**, **中文**, **日本語**, or **Ilokano** in the top-right corner of the Title Screen or Pause Menu.
-3. **Preview with Demo (Optional)**: Click **🎬 Game Intro & Auto Demo** to read the 3-step overview (click **Next** at your own pace) and watch a live Auto-Play demo showing real-time lit Arrow/`SPACE` controls and Lv.1→Lv.5 evolutions (unranked).
+3. **Preview with Demo (Optional)**: Click **🎬 Game Intro & Auto Demo** to read the 3-step overview (click **Next** at your own pace) and watch a live Auto-Play demo showing real-time lit Arrow/`SPACE` controls and Lv.1→Lv.6+ evolutions (unranked).
 4. **Enter Your Player ID & Launch**: Enter a 2–16 character ID (letters, numbers, Korean, `_`, `-`) and press **🚀 Launch Mission**!
 
 ### Optional Full-Screen Mobile App Shortcut (PWA)
@@ -48,7 +48,7 @@ Clearing each level triggers an **EVOLUTION SEQUENCE** that transforms CB-Spider
 | **Lv.3** | <img src="../client/public/assets/sprites/spider-lv3.svg" width="52" alt="Lv.3 Mesh-Guard Spider" /> | **Mesh-Guard Spider**<br>*Unified Mesh Defender* | Cobalt armor & hex energy shield; 3-way web spread + Max HP +1. |
 | **Lv.4** | <img src="../client/public/assets/sprites/spider-lv4.svg" width="52" alt="Lv.4 Hyper-Cluster Spider" /> | **Hyper-Cluster Spider**<br>*Multi-Cluster Orchestrator* | Swept wing fins + **2 orbiting drones**; 5-way beam + homing packets. |
 | **Lv.5** | <img src="../client/public/assets/sprites/spider-lv5.svg" width="52" alt="Lv.5 Sovereign Omni-Spider" /> | **Sovereign Omni-Spider**<br>*Open Multi-Cloud Apex* | Crown halo & energy wings; **piercing central railgun** + 5-way plasma + fast drones. |
-| **Lv.6+** | <img src="../client/public/assets/sprites/spider-lv5.svg" width="52" alt="Overclock Sovereign" /> | **Overclock Sovereign**<br>*Endless Ranking Loop* | Optional endless challenge after clearing Lv.5 with escalating difficulty & scores. |
+| **Lv.6+** | <img src="../client/public/assets/sprites/spider-lv6.svg" width="52" alt="Lv.6+ Overclock Sovereign" /> | **Overclock Sovereign**<br>*Endless Ranking Loop* | Dedicated magenta-gold prism overclock form unlocked after Lv.5; faster hyper rail-array + higher damage & escalating leaderboard scores. |
 
 ---
 

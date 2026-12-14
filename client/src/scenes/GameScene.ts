@@ -2365,8 +2365,8 @@ export class GameScene extends Phaser.Scene {
   }
 
   private updateDemoShowcase(): void {
-    // Showcase Lv.1 -> Lv.5 CB-Spider evolutions every 4.5s during live demo!
-    const targetEvo = Math.min(5, 1 + Math.floor(this.demoElapsedMs / 4500));
+    // Showcase Lv.1 -> Lv.6+ CB-Spider evolutions every 4.0s during live demo!
+    const targetEvo = Math.min(6, 1 + Math.floor(this.demoElapsedMs / 4000));
     if (targetEvo > this.demoEvoStep) {
       this.demoEvoStep = targetEvo;
       this.evolution = getEvolutionForLevel(targetEvo);
@@ -2390,6 +2390,7 @@ export class GameScene extends Phaser.Scene {
           3: 'snipe-proxy',
           4: 'shield-orbiter',
           5: 'laser-drone',
+          6: 'void-splitter',
         };
         const bonusKind = showcaseByStep[targetEvo];
         if (bonusKind) {
