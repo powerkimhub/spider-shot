@@ -86,6 +86,14 @@ func NewLeaderboardStore(filePath string) (*LeaderboardStore, error) {
 	return store, nil
 }
 
+func (s *LeaderboardStore) FilePath() string {
+	return s.filePath
+}
+
+func (s *LeaderboardStore) Capacity() int {
+	return s.maxRecords
+}
+
 func normalizePlayerID(raw string) (string, string, error) {
 	trimmed := strings.TrimSpace(raw)
 	if !validIDPattern.MatchString(trimmed) {

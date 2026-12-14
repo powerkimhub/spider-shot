@@ -58,14 +58,24 @@ When running on a local network, the server console also prints `Mobile (Wi-Fi):
 
 ## 3. Public Cloud VM Deployment (Linux)
 
-### Option A — Background Scripts (`nohup`: `start.sh` / `stop.sh`)
-Copy `bin/spidershot-linux-amd64`, `start.sh`, and `stop.sh` to your VM (or clone & build on the VM):
+### Option A — Background Scripts (`nohup`: `start.sh` / `stop.sh` / `status.sh`)
+Copy `bin/spidershot-linux-amd64`, `start.sh`, `stop.sh`, and `status.sh` to your VM (or clone & build on the VM):
 
 ```bash
-chmod +x spidershot-linux-amd64 start.sh stop.sh
+chmod +x spidershot-linux-amd64 start.sh stop.sh status.sh
 
 # Start in background (persists after closing SSH terminal)
 ./start.sh
+
+# Check active players (IDs & counts), upgrade safety, memory & DB health
+./status.sh
+
+# Live-watch connected players before upgrading (refreshes every 3s)
+./status.sh --watch
+
+# Raw JSON output (for monitoring/scripts) or append recent log lines
+./status.sh --json
+./status.sh --tail 20
 
 # Stop cleanly using PID file
 ./stop.sh
@@ -73,6 +83,16 @@ chmod +x spidershot-linux-amd64 start.sh stop.sh
 # Custom port or data path
 PORT=10241 DATA_FILE=./data/leaderboard.json ./start.sh
 ```
+
+### Pre-Upgrade Operational Checklist (`status.sh`)
+Before stopping or upgrading a live VM server, run `./status.sh` (or `./status.sh --watch`):
+- **Upgrade Status Verdict**:
+  - `[SAFE]`: `0` active connections — safe to restart/upgrade immediately.
+  - `[CAUTION]`: Only idle/title/demo visitors connected (`0` players in active combat).
+  - `[BUSY]`: Active player(s) currently in gameplay — wait until their run finishes so their score is saved.
+- **Live Player Telemetry**: Total active connections, unique connected Player IDs, per-session state (`PLAYING`/`PAUSED`/`DEMO`/`TITLE`/`GAMEOVER`), current Stage & Spider Lv, language, connection duration, last heartbeat age, and client IP.
+- **Server & Host Health**: PID, uptime, OS process CPU/RSS, Go heap/sys memory, goroutines, GC count, HTTP/score submission traffic, leaderboard DB capacity (`N / 5,000` & file size), Top 3 leaders, host disk space, load average, and log size.
+- **Security**: `GET /api/admin/status` is strictly **localhost-only (`127.0.0.1` / `::1`)** — requests from the public internet receive `403 Forbidden`.
 
 ### Option B — Production `systemd` Service (Auto-Restart on Reboot)
 Create `/etc/systemd/system/spidershot.service`:

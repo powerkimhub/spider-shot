@@ -4,6 +4,9 @@ import { GAME_HEIGHT, GAME_WIDTH } from './config/constants';
 import { BootScene } from './scenes/BootScene';
 import { GameScene } from './scenes/GameScene';
 import { TitleScene } from './scenes/TitleScene';
+import { presenceClient } from './systems/PresenceClient';
+
+presenceClient.start();
 
 const config: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,

@@ -82,13 +82,17 @@ func main() {
 }
 
 type routerOptions struct {
-	corsOrigin string
-	limiter    *ipRateLimiter
+	corsOrigin      string
+	limiter         *ipRateLimiter
+	presenceLimiter *ipRateLimiter
+	presence        *PresenceTracker
 }
 
 func buildRouter(store *LeaderboardStore, webFS fs.FS) http.Handler {
 	return buildRouterWithOptions(store, webFS, routerOptions{
-		limiter: newIPRateLimiter(defaultScoreRateLimit, defaultScoreRateWindow),
+		limiter:         newIPRateLimiter(defaultScoreRateLimit, defaultScoreRateWindow),
+		presenceLimiter: newIPRateLimiter(defaultPresenceRateLimit, defaultPresenceRateWindow),
+		presence:        NewPresenceTracker(defaultSessionTTL),
 	})
 }
 
@@ -97,6 +101,14 @@ func buildRouterWithOptions(store *LeaderboardStore, webFS fs.FS, opts routerOpt
 	limiter := opts.limiter
 	if limiter == nil {
 		limiter = newIPRateLimiter(defaultScoreRateLimit, defaultScoreRateWindow)
+	}
+	presenceLimiter := opts.presenceLimiter
+	if presenceLimiter == nil {
+		presenceLimiter = newIPRateLimiter(defaultPresenceRateLimit, defaultPresenceRateWindow)
+	}
+	presence := opts.presence
+	if presence == nil {
+		presence = NewPresenceTracker(defaultSessionTTL)
 	}
 
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
@@ -117,6 +129,52 @@ func buildRouterWithOptions(store *LeaderboardStore, webFS fs.FS, opts routerOpt
 		playerID := r.URL.Query().Get("playerId")
 		resp := store.GetLeaderboard(limit, playerID)
 		writeJSON(w, http.StatusOK, resp)
+	})
+
+	mux.HandleFunc("POST /api/presence", func(w http.ResponseWriter, r *http.Request) {
+		if !presenceLimiter.Allow(clientIP(r), time.Now()) {
+			writeJSON(w, http.StatusTooManyRequests, map[string]string{"error": "presence rate limit exceeded"})
+			return
+		}
+		r.Body = http.MaxBytesReader(w, r.Body, 2048)
+		var update PresenceUpdate
+		dec := json.NewDecoder(r.Body)
+		dec.DisallowUnknownFields()
+		if err := dec.Decode(&update); err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid presence payload"})
+			return
+		}
+		if !presence.Heartbeat(update, clientIP(r), time.Now()) {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid or rejected session"})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true})
+	})
+
+	mux.HandleFunc("POST /api/presence/leave", func(w http.ResponseWriter, r *http.Request) {
+		r.Body = http.MaxBytesReader(w, r.Body, 1024)
+		var leave PresenceLeave
+		if err := json.NewDecoder(r.Body).Decode(&leave); err == nil {
+			presence.Leave(leave.SessionID)
+		}
+		w.WriteHeader(http.StatusNoContent)
+	})
+
+	// Localhost-only operational status endpoint for VM admins & status.sh.
+	mux.HandleFunc("GET /api/admin/status", func(w http.ResponseWriter, r *http.Request) {
+		if !isLoopbackIP(clientIP(r)) {
+			writeJSON(w, http.StatusForbidden, map[string]string{"error": "admin status endpoint is restricted to localhost"})
+			return
+		}
+		status := presence.BuildStatus(store, time.Now())
+		if strings.EqualFold(r.URL.Query().Get("format"), "text") {
+			w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+			w.Header().Set("Cache-Control", "no-store")
+			w.WriteHeader(http.StatusOK)
+			_, _ = w.Write([]byte(formatAdminStatusText(status)))
+			return
+		}
+		writeJSON(w, http.StatusOK, status)
 	})
 
 	mux.HandleFunc("POST /api/scores", func(w http.ResponseWriter, r *http.Request) {
@@ -145,6 +203,7 @@ func buildRouterWithOptions(store *LeaderboardStore, webFS fs.FS, opts routerOpt
 			writeJSON(w, http.StatusInternalServerError, map[string]string{"error": "internal server error"})
 			return
 		}
+		presence.RecordScoreSubmission(time.Now())
 		writeJSON(w, http.StatusOK, res)
 	})
 
@@ -175,7 +234,14 @@ func buildRouterWithOptions(store *LeaderboardStore, webFS fs.FS, opts routerOpt
 		fileServer.ServeHTTP(w, r)
 	}))
 
-	return withSecurityHeaders(withGzip(mux), opts.corsOrigin)
+	countedMux := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !strings.HasPrefix(r.URL.Path, "/api/admin/") {
+			presence.RecordRequest()
+		}
+		mux.ServeHTTP(w, r)
+	})
+
+	return withSecurityHeaders(withGzip(countedMux), opts.corsOrigin)
 }
 
 func writeJSON(w http.ResponseWriter, status int, payload any) {

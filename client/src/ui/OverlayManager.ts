@@ -16,6 +16,7 @@ import {
   t,
 } from '../i18n/translations';
 import { LevelClearBonus } from '../systems/ScoreSystem';
+import { presenceClient } from '../systems/PresenceClient';
 import { soundEngine } from '../systems/SoundEngine';
 
 function escapeHtml(value: string): string {
@@ -204,6 +205,7 @@ class OverlayManager {
     langSelect.addEventListener('change', () => {
       const nextLang = langSelect.value as LanguageCode;
       setLanguage(nextLang);
+      presenceClient.notifyLanguageChange();
       soundEngine.unlock();
       soundEngine.playUiClick();
       this.showTitleMenu(callbacks, inputEl.value);
@@ -550,6 +552,7 @@ class OverlayManager {
     const langSelect = document.getElementById('lang-select-pause') as HTMLSelectElement;
     langSelect.addEventListener('change', () => {
       setLanguage(langSelect.value as LanguageCode);
+      presenceClient.notifyLanguageChange();
       soundEngine.playUiClick();
       callbacks.onLanguageChanged?.();
       this.showPauseMenu(callbacks);

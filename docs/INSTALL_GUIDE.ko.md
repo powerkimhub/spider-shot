@@ -58,14 +58,24 @@ make build-all
 
 ## 3. Public Cloud VM 배포 (Linux)
 
-### 방법 A — 백그라운드 실행 스크립트 (`nohup`: `start.sh` / `stop.sh`)
-VM에 `bin/spidershot-linux-amd64`, `start.sh`, `stop.sh`를 복사(또는 저장소 클론 후 빌드)하여 실행합니다.
+### 방법 A — 백그라운드 실행 및 상태 점검 스크립트 (`start.sh` / `stop.sh` / `status.sh`)
+VM에 `bin/spidershot-linux-amd64`, `start.sh`, `stop.sh`, `status.sh`를 복사(또는 저장소 클론 후 빌드)하여 운영합니다.
 
 ```bash
-chmod +x spidershot-linux-amd64 start.sh stop.sh
+chmod +x spidershot-linux-amd64 start.sh stop.sh status.sh
 
 # 백그라운드 실행 (SSH 터미널 종료 후에도 계속 유지)
 ./start.sh
+
+# 서버 업그레이드 전 현재 접속자 ID·접속자 수·서버 상태 점검
+./status.sh
+
+# 접속자가 게임을 마칠 때까지 실시간 모니터링 (3초마다 자동 갱신)
+./status.sh --watch
+
+# 모니터링 스크립트용 JSON 출력 또는 최근 로그 함께 확인
+./status.sh --json
+./status.sh --tail 20
 
 # PID 기반 안전 종료
 ./stop.sh
@@ -73,6 +83,16 @@ chmod +x spidershot-linux-amd64 start.sh stop.sh
 # 포트/데이터 파일 경로 커스텀 실행
 PORT=10241 DATA_FILE=./data/leaderboard.json ./start.sh
 ```
+
+### 서버 업그레이드 전 점검 항목 (`status.sh`)
+운영 중인 서버를 중지·업그레이드하기 전 `./status.sh` 또는 `./status.sh --watch`로 아래 정보를 확인하세요:
+- **업그레이드 가능 여부 판정**:
+  - `[SAFE]`: 현재 접속자 `0명` — 즉시 업그레이드 가능
+  - `[CAUTION]`: 타이틀/데모 대기 방문자만 존재 (실제 전투 중인 플레이어 `0명`)
+  - `[BUSY]`: 실제 게임 플레이 중인 접속자 존재 — 점수 등록이 끝날 때까지 대기 권장
+- **실시간 접속자 현황**: 전체 접속 세션 수, 고유 접속자 ID 목록, 세션별 상태(`PLAYING`/`PAUSED`/`DEMO`/`TITLE`/`GAMEOVER`), 진행 스테이지·스파이더 레벨, 언어, 접속 유지 시간, 마지막 하트비트 경과, 클라이언트 IP
+- **서버·호스트 상태 요약**: PID, 업타임, OS 프로세스 CPU/메모리(RSS), Go 힙 메모리·Goroutine·GC 횟수, 누적 HTTP/점수 등록 트래픽, 랭킹 DB 용량(`N / 5,000` 및 파일 크기), TOP 3 리더, 디스크 여유 공간, 호스트 로드 애버리지, 로그 파일 크기
+- **보안 보호**: `GET /api/admin/status`는 **로컬호스트(`127.0.0.1` / `::1`) 전용**으로 외부 인터넷 접속 시 `403 Forbidden`을 반환합니다.
 
 ### 방법 B — `systemd` 서비스 등록 (VM 재부팅 시 자동 재시작 권장)
 `/etc/systemd/system/spidershot.service` 파일을 생성합니다.

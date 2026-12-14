@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config/constants';
 import { overlayManager } from '../ui/OverlayManager';
+import { presenceClient } from '../systems/PresenceClient';
 import { soundEngine } from '../systems/SoundEngine';
 
 export class TitleScene extends Phaser.Scene {
@@ -42,11 +43,29 @@ export class TitleScene extends Phaser.Scene {
   }
 
   private openMenu(): void {
+    presenceClient.update({
+      playerId: overlayManager.getSavedPlayerId(),
+      state: 'title',
+      level: 0,
+      spiderLevel: 0,
+    });
     overlayManager.showTitleMenu({
       onStart: (playerId) => {
+        presenceClient.update({
+          playerId,
+          state: 'playing',
+          level: 1,
+          spiderLevel: 1,
+        });
         this.scene.start('GameScene', { playerId, demoMode: false });
       },
       onOpenDemo: (draftPlayerId) => {
+        presenceClient.update({
+          playerId: draftPlayerId,
+          state: 'demo',
+          level: 1,
+          spiderLevel: 1,
+        });
         overlayManager.showDemoIntroBriefing({
           onStartAutoPlay: () => {
             this.scene.start('GameScene', { playerId: draftPlayerId, demoMode: true });
@@ -95,7 +114,7 @@ export class TitleScene extends Phaser.Scene {
     this.showcaseTimer += delta;
     if (this.showcaseTimer > 2200) {
       this.showcaseTimer = 0;
-      this.showcaseLevel = (this.showcaseLevel % 5) + 1;
+      this.showcaseLevel = (this.showcaseLevel % 6) + 1;
       this.showcaseSpider.setTexture(`spider-lv${this.showcaseLevel}`);
     }
     this.showcaseSpider.y = 128 + Math.sin(this.time.now * 0.0025) * 12;

@@ -44,6 +44,8 @@
 │  • Security: Per-IP rate limit (15/min), 5,000-ID cap, HTTP timeouts,   │
 │    same-origin default (no wildcard CORS), defensive security headers   │
 │  • GET  /api/health                                                     │
+│  • POST /api/presence & /api/presence/leave  (live session heartbeats)  │
+│  • GET  /api/admin/status  (localhost-only operational status & users)  │
 │  • GET  /api/leaderboard?limit=50&playerId=<id>                         │
 │  • POST /api/scores  (validation + best-score merge + rank delta)       │
 │  • GET  /api/players/{id}                                               │
@@ -59,7 +61,7 @@
 shooting-game-antigravity/
 ├── README.md / README.ko.md
 ├── Makefile                          # Test, build, run, and 4-target cross-compilation
-├── start.sh / stop.sh                # Background nohup server launcher & stopper for Linux/macOS VMs
+├── start.sh / stop.sh / status.sh    # VM background launcher, stopper & live status monitor
 ├── docs/
 │   ├── USER_GUIDE.md (.ko.md)        # Player gameplay, evolution & scoring guide
 │   ├── GAME_SCENARIO.md (.ko.md)     # Final game scenario specification
@@ -78,15 +80,17 @@ shooting-game-antigravity/
 │   │   ├── config/                   # constants.ts, evolutions.ts, levels.ts, upgrades.ts
 │   │   ├── i18n/translations.ts      # 5-language support (en default, ko, zh, ja, ilo)
 │   │   ├── api/leaderboard.ts        # REST API client & ID validator
-│   │   ├── systems/                  # ScoreSystem, InputController, DemoAutopilot, SoundEngine
+│   │   ├── systems/                  # ScoreSystem, InputController, DemoAutopilot, PresenceClient, SoundEngine
 │   │   ├── ui/OverlayManager.ts      # Accessible DOM modals, language switcher & live demo keycaps
 │   │   └── scenes/                   # BootScene, TitleScene, GameScene
 │   └── tests/                        # Vitest unit test suite (12 tests across 5 files)
 └── server/
     ├── go.mod / embed.go / main.go
     ├── leaderboard.go                # Thread-safe atomic JSON leaderboard engine (5,000-ID cap)
+    ├── presence.go                   # Active session tracker & localhost-only admin status report
     ├── security.go                   # Per-IP rate limiter, security headers, gzip middleware
     ├── leaderboard_test.go           # Unit, concurrency (-race), and HTTP integration tests
+    ├── presence_test.go              # Active presence, upgrade advisory & loopback-only security tests
     ├── security_test.go              # Rate limit, capacity cap, sanity check, header, gzip tests
     └── web/                          # Embedded client build output
 ```

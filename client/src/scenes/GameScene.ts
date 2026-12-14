@@ -28,6 +28,7 @@ import {
 import { t } from '../i18n/translations';
 import { computeDemoAutopilot } from '../systems/DemoAutopilot';
 import { InputController } from '../systems/InputController';
+import { presenceClient } from '../systems/PresenceClient';
 import { ScoreSystem } from '../systems/ScoreSystem';
 import { soundEngine } from '../systems/SoundEngine';
 import { overlayManager, RunSummary } from '../ui/OverlayManager';
@@ -498,6 +499,12 @@ export class GameScene extends Phaser.Scene {
     this.scenario = getLevelScenario(levelNum);
     this.evolution = getEvolutionForLevel(levelNum);
     this.scoreSystem.startNewLevel();
+    presenceClient.update({
+      playerId: this.playerId,
+      state: this.demoMode ? 'demo' : 'playing',
+      level: this.currentLevel,
+      spiderLevel: this.evolution.level,
+    });
 
     const tr = t();
     const localizedEvoName = tr.evolutions[this.evolution.level]?.name || this.evolution.koreanName;
@@ -2241,12 +2248,24 @@ export class GameScene extends Phaser.Scene {
     this.paused = !this.paused;
     this.inputCtrl?.resetPointerState();
     if (this.paused) {
+      presenceClient.update({
+        playerId: this.playerId,
+        state: 'paused',
+        level: this.currentLevel,
+        spiderLevel: this.evolution.level,
+      });
       soundEngine.stopBgm();
       this.time.paused = true;
       overlayManager.showPauseMenu({
         onResume: () => {
           this.paused = false;
           this.time.paused = false;
+          presenceClient.update({
+            playerId: this.playerId,
+            state: 'playing',
+            level: this.currentLevel,
+            spiderLevel: this.evolution.level,
+          });
           soundEngine.startBgm(this.currentLevel);
         },
         onQuitToTitle: () => {
@@ -2262,6 +2281,12 @@ export class GameScene extends Phaser.Scene {
     } else {
       overlayManager.clear();
       this.time.paused = false;
+      presenceClient.update({
+        playerId: this.playerId,
+        state: 'playing',
+        level: this.currentLevel,
+        spiderLevel: this.evolution.level,
+      });
       soundEngine.startBgm(this.currentLevel);
     }
   }
@@ -2275,6 +2300,12 @@ export class GameScene extends Phaser.Scene {
     this.gameOver = true;
     this.clearPendingTimers();
     soundEngine.stopBgm();
+    presenceClient.update({
+      playerId: this.playerId,
+      state: 'gameover',
+      level: this.currentLevel,
+      spiderLevel: this.evolution.level,
+    });
 
     const durationSec = Math.max(1, Math.round((performance.now() - this.runStartMs) / 1000));
     const summary: RunSummary = {
@@ -2411,6 +2442,12 @@ export class GameScene extends Phaser.Scene {
     this.gameOver = true;
     this.clearPendingTimers();
     soundEngine.stopBgm();
+    presenceClient.update({
+      playerId: this.playerId,
+      state: 'gameover',
+      level: this.currentLevel,
+      spiderLevel: this.evolution.level,
+    });
 
     overlayManager.showDemoCompleteModal({
       onPlayNow: () => this.exitDemoToPlay(),

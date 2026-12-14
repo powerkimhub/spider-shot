@@ -42,6 +42,8 @@
 │  • Static Asset Hosting via //go:embed (client/dist) + gzip 압축        │
 │  • Security: IP별 분당 15회 Rate Limit, 상위 5,000 ID 상한, 보안 헤더   │
 │  • GET  /api/health                                                     │
+│  • POST /api/presence & /api/presence/leave  (실시간 접속 하트비트)       │
+│  • GET  /api/admin/status  (로컬호스트 전용 운영·접속자 상태 API)          │
 │  • GET  /api/leaderboard?limit=50&playerId=<id>                         │
 │  • POST /api/scores  (validation + best-score merge + rank delta)       │
 │  • GET  /api/players/{id}                                               │
@@ -94,6 +96,7 @@ shooting-game-antigravity/
 │   │   │   ├── ScoreSystem.ts      # 점수·콤보·Graze·보너스 순수 엔진
 │   │   │   ├── InputController.ts  # 키보드/마우스/모바일 상대 드래그
 │   │   │   ├── DemoAutopilot.ts    # 자동 데모 회피·조준·EMP 오토파일럿
+│   │   │   ├── PresenceClient.ts   # 실시간 접속 세션 하트비트 & 종료 비콘
 │   │   │   └── SoundEngine.ts      # Web Audio API 신스 SFX/BGM
 │   │   ├── api/
 │   │   │   └── leaderboard.ts      # 랭킹 REST API 통신 모듈
@@ -108,13 +111,15 @@ shooting-game-antigravity/
 │   ├── go.mod
 │   ├── main.go                     # HTTP 서버(기본 포트 10241), 타임아웃, LAN URL 출력
 │   ├── leaderboard.go              # 동시성 안전 ID별 랭킹 엔진(5,000 ID 상한, 정합성 검증)
+│   ├── presence.go                 # 실시간 접속자 추적기 & 로컬 전용 관리자 상태 보고서
 │   ├── security.go                 # IP별 Rate Limit, 보안 헤더, gzip 정적 압축 미들웨어
 │   ├── leaderboard_test.go         # Go 단위 및 HTTP 통합 테스트
+│   ├── presence_test.go            # 실시간 접속자·업그레이드 판정·로컬 제한 보안 테스트
 │   ├── security_test.go            # 보안·Rate Limit·용량 상한·gzip 테스트
 │   ├── embed.go                    # //go:embed all:web (빌드 산출물 내장)
 │   └── web/                        # client/dist 빌드 결과 복사 위치
 ├── Makefile                        # 통합 빌드, 테스트, Win/macOS/Linux 교차 컴파일
-├── start.sh / stop.sh              # Linux/macOS VM용 nohup 백그라운드 실행/종료 스크립트
+├── start.sh / stop.sh / status.sh  # VM용 백그라운드 실행·종료·실시간 접속자/상태 점검 스크립트
 └── README.md / README.ko.md
 ```
 
