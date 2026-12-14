@@ -56,13 +56,14 @@
 ```text
 shooting-game-antigravity/
 ├── docs/
-│   ├── GAME_SCENARIO.md            # 최종 게임 시나리오 기획서
-│   ├── DEVELOPMENT_PLAN.md         # 상세 개발 계획서 (본 문서)
-│   ├── USER_GUIDE.md               # 사용자 가이드
+│   ├── USER_GUIDE.ko.md (.md)          # 플레이어용 게임 사용자 가이드
+│   ├── GAME_SCENARIO.ko.md (.md)       # 최종 게임 시나리오 기획서
+│   ├── INSTALL_GUIDE.ko.md (.md)       # 서버 설치 · VM 배포 · 빌드 가이드
+│   ├── DEVELOPMENT_PLAN.ko.md (.md)    # 상세 개발 계획서 (본 문서)
 │   └── assets/
-│       └── cb-spider-original.png  # 참고용 원본 CB-Spider 아이콘
+│       └── cb-spider-original.png      # 참고용 원본 CB-Spider 아이콘
 ├── client/
-│   ├── index.html                  # PWA/iOS/Android 뷰포트 최적화 엔트리
+│   ├── index.html                      # PWA/모바일 뷰포트 엔트리 + Lv.3 스파이더 favicon
 │   ├── package.json
 │   ├── tsconfig.json
 │   ├── vite.config.ts
@@ -112,7 +113,8 @@ shooting-game-antigravity/
 │   ├── embed.go                    # //go:embed all:web (빌드 산출물 내장)
 │   └── web/                        # client/dist 빌드 결과 복사 위치
 ├── Makefile                        # 통합 빌드, 테스트, Win/macOS/Linux 교차 컴파일
-└── README.md
+├── start.sh / stop.sh              # Linux/macOS VM용 nohup 백그라운드 실행/종료 스크립트
+└── README.md / README.ko.md
 ```
 
 ---
@@ -158,8 +160,9 @@ shooting-game-antigravity/
    - `linux/amd64` (클라우드/서버 배포용)
 3. 실제 Go 서버 실행 후 **브라우저 실동작 E2E 검증** (데스크톱 + 모바일 뷰포트 확인, 실제 플레이·조작·진화·랭킹 등록 검증 및 발견된 이슈 즉시 수정).
 
-### Phase 5: 사용자 가이드 작성
-- [USER_GUIDE.md](./USER_GUIDE.md) 작성: Windows, macOS, Android, iOS별 실행/설치 방법, 조작법, CB-Spider 진화표, 고득점 공략, 랭킹 시스템 안내, 네이티브 앱 패키징(Capacitor) 가이드 포함.
+### Phase 5: 사용자 가이드 및 설치 문서 작성
+- [USER_GUIDE.ko.md](./USER_GUIDE.ko.md) ([English](./USER_GUIDE.md)): 플레이어 중심 조작법, CB-Spider 진화표, 적군·보스 도감, 고득점 공략, ID별 랭킹 안내.
+- [INSTALL_GUIDE.ko.md](./INSTALL_GUIDE.ko.md) ([English](./INSTALL_GUIDE.md)): 운영자용 소스 빌드, 퍼블릭 클라우드 VM 배포(`start.sh`/`stop.sh`/`systemd`), 포트·보안 설정, 선택적 Capacitor 패키징 가이드.
 
 ---
 

@@ -2,52 +2,51 @@
 
 > **Language:** [English](./README.md) | **한국어**
 
-**SpiderShot**은 멀티 클라우드 연동 프레임워크 **[CB-Spider](https://github.com/cloud-barista/cb-spider)** 를 주인공으로 한 **웹/PWA 기반 크로스 플랫폼**(Windows · macOS · Android · iOS 브라우저 및 홈 화면 앱) 아케이드 로그라이트 탄막 슈팅 게임입니다.
+**SpiderShot**은 서로 다른 이기종 클라우드를 단일 인터페이스로 연결하는 오픈소스 멀티 클라우드 연동 프레임워크 **[CB-Spider](https://github.com/cloud-barista/cb-spider)** 에서 영감을 받아 제작된 크로스 플랫폼(웹/PWA) 아케이드 탄막 슈팅 게임입니다.
+
+플레이어는 오픈소스 멀티 클라우드 수호자 **CB-Spider**를 조종해 엣지 게이트웨이부터 싱귤래리티 코어까지 5개 멀티 클라우드 계층을 돌파하며, 벤더 종속(Vendor Lock-in)·좀비 VM·BGP 하이재커·DDoS 스웜으로부터 열린 **Multi-Cloud Mesh**를 지켜냅니다.
 
 - **컨셉 & 개발**: [SpiderShot GitHub (https://github.com/powerkimhub/spider-shot)](https://github.com/powerkimhub/spider-shot)
+- **모티브 프로젝트**: [CB-Spider 멀티 클라우드 프레임워크 (https://github.com/cloud-barista/cb-spider)](https://github.com/cloud-barista/cb-spider)
 - **제작 도구**: **Google Antigravity** (사용 모델: **Gemini 4 Neon**)를 활용해 게임 시나리오를 기획하고 개발했습니다.
-- **플랫폼 지원 범위**: Windows·macOS·Linux용 단일 Go 실행 바이너리(`windows-amd64`, `macos-arm64`, `macos-amd64`, `linux-amd64`)가 내장 웹/PWA 클라이언트와 실시간 ID 랭킹 API를 함께 호스팅합니다. PC 및 Android·iOS 사용자는 브라우저 접속 또는 홈 화면 앱(PWA)으로 플레이합니다. 네이티브 모바일 설치 파일(`.apk`, `.ipa`)은 기본 빌드 산출물에 포함되지 않으며, 필요 시 [`client/capacitor.config.ts`](./client/capacitor.config.ts)를 통해 별도 패키징할 수 있습니다.
 
 ---
 
-## 주요 특징
+## 레벨별 CB-Spider 진화 라인업
+
+각 스테이지 보스를 격파할 때마다 **CB-Spider**가 더 강력한 멀티 클라우드 수호 형태로 진화하며 외형과 무기가 함께 업그레이드됩니다.
+
+| Lv.1 정찰 스파이더 | Lv.2 트윈링크 스파이더 | Lv.3 메시가드 스파이더 | Lv.4 하이퍼클러스터 스파이더 | Lv.5 소버린 옴니 스파이더 |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="client/public/assets/sprites/spider-lv1.svg" width="64" alt="Lv.1 Scout Spider" /> | <img src="client/public/assets/sprites/spider-lv2.svg" width="64" alt="Lv.2 Twin-Link Spider" /> | <img src="client/public/assets/sprites/spider-lv3.svg" width="64" alt="Lv.3 Mesh-Guard Spider" /> | <img src="client/public/assets/sprites/spider-lv4.svg" width="64" alt="Lv.4 Hyper-Cluster Spider" /> | <img src="client/public/assets/sprites/spider-lv5.svg" width="64" alt="Lv.5 Sovereign Omni-Spider" /> |
+| **엣지 연동 진입** | **멀티 리전 듀얼 링크** | **통합 메쉬 방어막** | **클러스터 연합 드론** | **오픈 멀티 클라우드 각성** |
+| 고속 직선 단일 연사 | 쌍발 블래스터 (연사 +15%) | 3방향 확산 + 육각 쉴드 (HP +1) | 5방향 빔 + 궤도 유도 드론 2기 | 관통 레일건 + 5방향 플라즈마 + 드론 |
+
+---
+
+## 멀티 클라우드 위협 적군 및 보스
+
+실제 클라우드 인프라 장애와 벤더 종속 위협을 모티브로 한 **17종 적군**과 **5종 멀티 페이즈 보스**가 레벨이 오를수록 더욱 강력하게 출현합니다.
+
+| 정찰·스웜 기체 | 저격·측면 강습기 | 터렛·과금 지뢰 | 중장갑 순양기 | 리전 보스 | 최종 보스 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="client/public/assets/sprites/enemy-scout.svg" width="48" alt="Enemy Scout" /> | <img src="client/public/assets/sprites/enemy-sniper.svg" width="48" alt="Enemy Sniper" /> | <img src="client/public/assets/sprites/enemy-turret.svg" width="48" alt="Enemy Turret" /> | <img src="client/public/assets/sprites/enemy-heavy.svg" width="54" alt="Enemy Heavy" /> | <img src="client/public/assets/sprites/boss-frame.svg" width="76" alt="Regional Boss" /> | <img src="client/public/assets/sprites/boss-singularity.svg" width="82" alt="MONOLITH-ZERO" /> |
+| Rogue Packet, Drift Ping, Burst Worker | Snipe-Proxy, Flank Raider, Laser Drone, Mirror Stalker | Zombie VM, Spin-Node, Billing Mine | Edge Shielder, Shield Orbiter, DDoS Carrier, Void Splitter | NAT-Crusher, Fork-Bomb, BGP-Hijacker, Throttle-Lord | **MONOLITH-ZERO** *(벤더 종속 싱귤래리티)* |
+
+---
+
+## 게임 플레이 방법 및 주요 특징
+
+별도 프로그램 설치 없이 **Windows · macOS · Android · iOS** 브라우저에서 서비스 URL에 접속하면 바로 플레이할 수 있습니다. (모바일에서 **홈 화면에 추가** 시 전체 화면 PWA 앱으로 실행)
 
 | 구분 | 특징 |
 | :--- | :--- |
-| **진화형 CB-Spider 아이콘** | 원본 CB-Spider 마스코트의 정체성을 계승하며 레벨 클리어마다 외형과 화력이 진화: `Lv.1 Scout` → `Lv.2 Twin-Link` → `Lv.3 Mesh-Guard` → `Lv.4 Hyper-Cluster` → `Lv.5 Sovereign Omni-Spider`. |
-| **현대 아케이드 × 로그라이트** | 자동 사격, 탄막 코어 히트박스(`5px`) & **Graze** 보너스, **WEB-PULSE EMP** 8가닥 거미줄 탄막 소거 오버드라이브, 3지선다 로그라이트 업그레이드 카드, 5종 멀티 페이즈 보스 + `Lv.6+` 무한 오버클럭 모드. |
-| **ID별 실시간 랭킹** | 단일 바이너리 Go 1.25 서버(`//go:embed`, 정적 파일 `gzip` 압축, IP별 Rate Limit, 상위 5,000 ID 용량 상한, 보안 헤더, 원자적 JSON 영속화)로 플레이어 ID별 최고 점수·도달 레벨·진화 배지·클리어 여부·판수 집계. |
-| **5개 언어 지원** | 게임 내 즉시 전환(브라우저 저장, 우측 상단 `🌐 Lang` 고정): **한국어(기본)**, **English**, **中文**, **日本語**, **필리핀 일로카노어(Ilokano)**. |
-| **게임 소개 & 자동 데모** | 3단계 수동 게임 소개 브리핑 후, 실시간 방향키/`SPACE` 점등 가이드와 함께 탄막 회피·EMP 탄막 소거·Lv.1→Lv.5 진화를 시연하는 자동 플레이 데모(랭킹 미반영). |
-| **100% 오픈소스 스택** | Phaser 3 (MIT), TypeScript (Apache-2.0), Vite/Vitest (MIT), Go 1.25 표준 라이브러리 (BSD-3-Clause), 고해상도 자체 SVG, Web Audio 절차적 신스. |
-
----
-
-## 빠른 시작 및 실행 방법
-
-```bash
-# 1. 전체 단위 및 동시성 테스트 실행 (클라이언트 Vitest + Go 서버 -race)
-make test
-
-# 2. 빌드 및 로컬 즉시 실행 (기본 포트 10241, 브라우저 자동 열기)
-make run
-
-# 3. macOS(arm64/amd64), Windows(amd64), Linux(amd64) 단일 실행 바이너리 교차 컴파일
-make build-all
-```
-
-### 백그라운드 실행 (`nohup`) 및 원격 VM 배포 (Linux/macOS)
-```bash
-# 백그라운드 실행 (터미널 종료 후에도 계속 동작)
-./start.sh
-
-# 백그라운드 서버 종료
-./stop.sh
-
-# 필요 시 포트/데이터 경로 변경 실행
-PORT=10241 DATA_FILE=./data/leaderboard.json ./start.sh
-```
-클라우드 보안그룹/방화벽에서 TCP `10241` 포트를 열거나 앞단에 Caddy/Nginx HTTPS를 연결하면, Windows·macOS·Android·iOS의 여러 원격 사용자가 `http://<VM-공인IP>:10241`에서 동시에 플레이하고 같은 ID별 랭킹을 공유할 수 있습니다.
+| **즉시 즐기는 크로스 플랫폼** | 자동 사격 기본 지원. PC(`WASD`/방향키/마우스 드래그)와 모바일(화면 어디든 드래그, 손가락 가림 없음)을 모두 지원합니다. |
+| **코어 회피 & 거미줄 EMP** | `5px` 중앙 코어 피격 판정, **GRAZE** 스치기 보너스, 적 탄막을 점수 보석으로 변환하는 8가닥 거미줄 **WEB-PULSE EMP**를 제공합니다. |
+| **로그라이트 진화 & 난이도 곡선** | `Lv.1` 입문 난이도부터 `Lv.2→Lv.5` 점진적 고난도 캠페인 + `Lv.6+` 무한 오버클럭 모드, 보스 격파마다 3지선다 강화 카드 선택. |
+| **ID별 실시간 랭킹** | 2~16자 플레이어 ID로 공유 순위표에 최고 점수, 도달 레벨, 최종 진화 스파이더 배지, 클리어 여부가 실시간 반영됩니다. |
+| **게임 소개 & 자동 데모** | **🎬 게임 소개 & 자동 데모** 메뉴에서 3단계 소개 후 실시간 방향키/`SPACE` 점등 가이드와 함께 자동 플레이 데모(랭킹 미반영)를 볼 수 있습니다. |
+| **5개 언어 지원 (`🌐 Lang`)** | **한국어(기본)**, **English**, **中文**, **日本語**, **필리핀 일로카노어(Ilokano)** 를 언제든 즉시 전환할 수 있습니다. |
 
 ---
 
@@ -55,6 +54,7 @@ PORT=10241 DATA_FILE=./data/leaderboard.json ./start.sh
 
 | 문서 | 한국어 | English (기본) |
 | :--- | :--- | :--- |
-| **게임 사용자 가이드 (Features & Usages)** | [docs/USER_GUIDE.ko.md](docs/USER_GUIDE.ko.md) | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) |
-| **최종 게임 시나리오 기획서** | [docs/GAME_SCENARIO.ko.md](docs/GAME_SCENARIO.ko.md) | [docs/GAME_SCENARIO.md](docs/GAME_SCENARIO.md) |
+| **게임 사용자 가이드 (플레이·공략)** | [docs/USER_GUIDE.ko.md](docs/USER_GUIDE.ko.md) | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) |
+| **최종 게임 시나리오 및 적군 도감** | [docs/GAME_SCENARIO.ko.md](docs/GAME_SCENARIO.ko.md) | [docs/GAME_SCENARIO.md](docs/GAME_SCENARIO.md) |
+| **서버 설치 및 VM 배포 가이드** | [docs/INSTALL_GUIDE.ko.md](docs/INSTALL_GUIDE.ko.md) | [docs/INSTALL_GUIDE.md](docs/INSTALL_GUIDE.md) |
 | **상세 개발 계획 및 아키텍처** | [docs/DEVELOPMENT_PLAN.ko.md](docs/DEVELOPMENT_PLAN.ko.md) | [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) |

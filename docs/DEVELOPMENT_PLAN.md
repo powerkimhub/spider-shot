@@ -59,13 +59,15 @@
 shooting-game-antigravity/
 ├── README.md / README.ko.md
 ├── Makefile                          # Test, build, run, and 4-target cross-compilation
+├── start.sh / stop.sh                # Background nohup server launcher & stopper for Linux/macOS VMs
 ├── docs/
+│   ├── USER_GUIDE.md (.ko.md)        # Player gameplay, evolution & scoring guide
 │   ├── GAME_SCENARIO.md (.ko.md)     # Final game scenario specification
+│   ├── INSTALL_GUIDE.md (.ko.md)     # Server hosting, VM deployment & build guide
 │   ├── DEVELOPMENT_PLAN.md (.ko.md)  # Architecture & development plan
-│   ├── USER_GUIDE.md (.ko.md)        # Cross-platform user guide
 │   └── assets/cb-spider-original.png # Original CB-Spider icon reference
 ├── client/
-│   ├── index.html
+│   ├── index.html                    # PWA/mobile viewport entry + Lv.3 Spider favicon
 │   ├── package.json / tsconfig.json / vite.config.ts / capacitor.config.ts
 │   ├── public/
 │   │   ├── manifest.webmanifest / sw.js

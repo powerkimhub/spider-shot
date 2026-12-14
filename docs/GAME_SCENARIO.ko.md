@@ -48,33 +48,50 @@
 
 레벨을 클리어할 때마다 **EVOLUTION 연출 화면**에서 이전 아이콘과 새로운 진화 아이콘이 대비되어 표시되며, HUD 배지와 랭킹 보드에도 도달한 진화 아이콘이 반영됩니다.
 
-| 레벨 | 진화 명칭 | 시각 디자인 진화 (아이콘 변화) | 기본 무기 & 전투 특성 |
-| :--- | :--- | :--- | :--- |
-| **Lv.1** | **Scout Spider**<br>(정찰 스파이더) | 원본 CB-Spider 아이콘의 정체성을 가장 충실하게 계승한 황금빛 기본형. 둥근 파란 눈 + 노란 동공, 8개의 민첩한 다리, 복부 하늘색 2줄 무늬. | **Single Silk-Packet**<br>빠른 직선 단일 연사 (기본 화력 1.0x) |
-| **Lv.2** | **Twin-Link Spider**<br>(트윈링크 스파이더) | 머리에 청록색 듀얼 클라우드 안테나 추가, 어깨 장갑 강화, 빛나는 트윈 바이저 눈, 좌우 소형 트윈 터렛 장착. | **Twin Parallel Blaster**<br>2열 병렬 고속 연사 + 연사속도 +15% |
-| **Lv.3** | **Mesh-Guard Spider**<br>(메시가드 스파이더) | 코발트-골드 외골격 장갑, 복부 발광 코어 3줄 확장, 주변을 감싸는 육각형 시안 에너지 쉴드 링 형성. | **Triple Mesh Spread**<br>3방향 확산 플라즈마 웹 캐논 + 최대 HP +1 |
-| **Lv.4** | **Hyper-Cluster Spider**<br>(하이퍼클러스터 스파이더) | 강화 티타늄-골드 아머, 몸체 좌우에 **독립 궤도 공격 드론 2기** 전개, 시안-골드 에너지 스러스터 점화. | **5-Way Hyper Beam + Homing Pod**<br>5방향 고화력 사격 + 유도 마이크로 패킷 자동 발사 |
-| **Lv.5** | **Sovereign Omni-Spider**<br>(소버린 옴니 스파이더) | 최강 사이버-메카 각성 형태. 머리 위 홀로그램 클라우드 크라운 헤일로, 에너지 윙 웹-매트릭스, 쌍발 레일건 집게발, 황금빛 코어 광휘. | **Omni-Railgun Array + Dual Drones**<br>중앙 관통 레일빔 + 5방향 플라즈마 + 고속 유도 드론 (최대 화력) |
-| **Lv.6+** | **Overclock Sovereign**<br>(무한 오버클럭 모드) | Lv.5 Sovereign 아이콘에 황금/마젠타 초고속 오버클럭 펄스 오라가 중첩. | 5레벨 클리어 후 랭킹 최고점 도전을 위한 무한 루프(적 체력·탄속·점수 배율 단계적 상승) |
+| 레벨 | 캐릭터 | 진화 명칭 | 시각 디자인 진화 (아이콘 변화) | 기본 무기 & 전투 특성 |
+| :---: | :---: | :--- | :--- | :--- |
+| **Lv.1** | <img src="../client/public/assets/sprites/spider-lv1.svg" width="56" alt="Lv.1 정찰 스파이더" /> | **Scout Spider**<br>(정찰 스파이더) | 원본 CB-Spider 아이콘의 정체성을 가장 충실하게 계승한 황금빛 기본형. 둥근 파란 눈 + 노란 동공, 8개의 민첩한 다리, 복부 하늘색 2줄 무늬. | **Single Silk-Packet**<br>빠른 직선 단일 연사 (기본 화력 1.0x) |
+| **Lv.2** | <img src="../client/public/assets/sprites/spider-lv2.svg" width="56" alt="Lv.2 트윈링크 스파이더" /> | **Twin-Link Spider**<br>(트윈링크 스파이더) | 머리에 청록색 듀얼 클라우드 안테나 추가, 어깨 장갑 강화, 빛나는 트윈 바이저 눈, 좌우 소형 트윈 터렛 장착. | **Twin Parallel Blaster**<br>2열 병렬 고속 연사 + 연사속도 +15% |
+| **Lv.3** | <img src="../client/public/assets/sprites/spider-lv3.svg" width="56" alt="Lv.3 메시가드 스파이더" /> | **Mesh-Guard Spider**<br>(메시가드 스파이더) | 코발트-골드 외골격 장갑, 복부 발광 코어 3줄 확장, 주변을 감싸는 육각형 시안 에너지 쉴드 링 형성. *(브라우저 탭 아이콘)* | **Triple Mesh Spread**<br>3방향 확산 플라즈마 웹 캐논 + 최대 HP +1 |
+| **Lv.4** | <img src="../client/public/assets/sprites/spider-lv4.svg" width="56" alt="Lv.4 하이퍼클러스터 스파이더" /> | **Hyper-Cluster Spider**<br>(하이퍼클러스터 스파이더) | 강화 티타늄-골드 아머, 몸체 좌우에 **독립 궤도 공격 드론 2기**(<img src="../client/public/assets/sprites/drone-orb.svg" width="18" alt="궤도 드론" />) 전개, 시안-골드 에너지 스러스터 점화. | **5-Way Hyper Beam + Homing Pod**<br>5방향 고화력 사격 + 유도 마이크로 패킷 자동 발사 |
+| **Lv.5** | <img src="../client/public/assets/sprites/spider-lv5.svg" width="56" alt="Lv.5 소버린 옴니 스파이더" /> | **Sovereign Omni-Spider**<br>(소버린 옴니 스파이더) | 최강 사이버-메카 각성 형태. 머리 위 홀로그램 클라우드 크라운 헤일로, 에너지 윙 웹-매트릭스, 쌍발 레일건 집게발, 황금빛 코어 광휘. | **Omni-Railgun Array + Dual Drones**<br>중앙 관통 레일빔 + 5방향 플라즈마 + 고속 유도 드론 (최대 화력) |
+| **Lv.6+** | <img src="../client/public/assets/sprites/spider-lv5.svg" width="56" alt="Lv.6+ 오버클럭 소버린" /> | **Overclock Sovereign**<br>(무한 오버클럭 모드) | Lv.5 Sovereign 아이콘에 황금/마젠타 초고속 오버클럭 펄스 오라가 중첩. | 5레벨 클리어 후 랭킹 최고점 도전을 위한 무한 루프(적 체력·탄속·점수 배율 단계적 상승) |
 
 ---
 
-## 4. 스테이지(레벨) 구성 및 보스 시나리오
+## 4. 스테이지(레벨) 구성, 적군 및 보스 시나리오
+
+### 적군 및 보스 기체 아키타입
+
+| 이미지 | 기체 계열 | 대표 등장 유닛 | 전술 역할 |
+| :---: | :--- | :--- | :--- |
+| <img src="../client/public/assets/sprites/enemy-scout.svg" width="44" alt="정찰 드론" /> | **정찰 / 스웜형** | `Rogue Packet`, `Drift Ping`, `Burst Worker` | 직진·사인파 기동으로 웨이브를 형성하며 단발 또는 3연발 사격. |
+| <img src="../client/public/assets/sprites/enemy-sniper.svg" width="44" alt="저격 프록시" /> | **저격 / 강습형** | `Flank Raider`, `Snipe-Proxy`, `Cloaked Dash`, `Mirror Stalker`, `Laser Drone` | 측면 대각선 강습, 붉은 레이저 조준 저격, 은신 돌진 및 3연발 레이저 버스트. |
+| <img src="../client/public/assets/sprites/enemy-turret.svg" width="44" alt="스핀 노드 & 지뢰" /> | **포탑 / 지뢰형** | `Zombie VM`, `Spin-Node`, `Billing Mine` | 원형 탄막 방출 및 격파 시 사방으로 파편탄을 흩뿌리는 자폭 유닛. |
+| <img src="../client/public/assets/sprites/enemy-heavy.svg" width="48" alt="중장갑 순양기" /> | **중장갑 / 엘리트형** | `Edge Shielder`, `Lock-in Turret`, `Shield Orbiter`, `DDoS Carrier`, `Core Sentinel`, `Void Splitter` | 높은 내구도의 장갑 기체, 상단 횡단 포격, 격파 시 은신 호위기로 분열하는 최상위 엘리트. |
+| <img src="../client/public/assets/sprites/boss-frame.svg" width="60" alt="섹터 보스" /> | **섹터 보스 (Lv.1~4)** | `GATEKEEPER-01`, `HYPERVISOR-X`, `ROUTING-HYDRA`, `QUOTA-TITAN` | 각 멀티 클라우드 관문을 봉쇄하는 다중 페이즈 수호자. |
+| <img src="../client/public/assets/sprites/boss-singularity.svg" width="60" alt="최종 보스 MONOLITH-ZERO" /> | **최종 보스 (Lv.5)** | `MONOLITH-ZERO (Vendor-Lock Singularity)` | 벤더 종속 특이점 AI. 이중 역회전 링·호위기 소환·14방향 만다라까지 3페이즈 최종전 전개. |
+
+### 레벨별 상세 시나리오
 
 각 레벨은 **약 45~65초**의 긴장감 있는 템포(웨이브 3단계 → WARNING → 보스전)로 설계해, 5레벨 전체 캠페인 클리어에 약 **5~6분**이 소요되는 최적의 아케이드 몰입감을 제공합니다.
 
 ### Level 1 — EDGE GATEWAY (엣지 게이트웨이)
+<img src="../client/public/assets/sprites/spider-lv1.svg" width="48" alt="Lv.1 스파이더" /> &nbsp;vs&nbsp; <img src="../client/public/assets/sprites/enemy-scout.svg" width="32" alt="정찰기" /> <img src="../client/public/assets/sprites/enemy-heavy.svg" width="34" alt="방벽 봇" /> &nbsp;|&nbsp; **Boss:** <img src="../client/public/assets/sprites/boss-frame.svg" width="48" alt="GATEKEEPER-01" />
+
 - **배경 테마**: 심해 다크 네이비 위를 흐르는 청록빛 데이터 고속도로와 패킷 그리드.
-- **등장 적군**:
+- **등장 적군** (`기본 난이도 1.0x`):
   - `Rogue Packet`: 직진하며 단발 탄막을 쏘는 기본 정찰 유닛.
   - `Drift Ping`: 사인파 곡선으로 흔들리며 하강하는 민첩 드론.
   - `Edge Shielder`: 전면 내구도가 높은 소형 방벽 봇 (3발 부채꼴 사격).
-- **보스**: **GATEKEEPER-01 `NAT-CRUSHER`**
+- **보스**: **GATEKEEPER-01 `NAT-CRUSHER`** *(HP 820)*
   - *패턴 1*: 좌우 포트에서 5발 부채꼴 탄막 교차 발사.
   - *패턴 2 (HP 50% 이하)*: 중앙 조준 3연발 + 원형 링 탄막 추가.
-- **클리어 보상**: **Lv.2 Twin-Link Spider** 진화 + 업그레이드 카드 1종 선택.
+- **클리어 보상**: <img src="../client/public/assets/sprites/spider-lv2.svg" width="24" alt="Lv.2 스파이더" /> **Lv.2 Twin-Link Spider** 진화 + 업그레이드 카드 1종 선택.
 
 ### Level 2 — COMPUTE FOUNDRY (컴퓨트 파운드리)
+<img src="../client/public/assets/sprites/spider-lv2.svg" width="48" alt="Lv.2 스파이더" /> &nbsp;vs&nbsp; <img src="../client/public/assets/sprites/enemy-scout.svg" width="32" alt="버스트 워커" /> <img src="../client/public/assets/sprites/enemy-sniper.svg" width="32" alt="플랭크 레이더" /> <img src="../client/public/assets/sprites/enemy-turret.svg" width="32" alt="좀비 VM / 스핀 노드" /> &nbsp;|&nbsp; **Boss:** <img src="../client/public/assets/sprites/boss-frame.svg" width="48" alt="HYPERVISOR-X" />
+
 - **배경 테마**: 앰버·코퍼 톤의 가상머신 컨테이너 라인과 회전 냉각 팬 실루엣.
 - **등장 적군** (`체력 1.75x`, 이동·연사 가속):
   - `Flank Raider` *(신규)*: 좌우 측면에서 대각선으로 강습해 2연발 조준 사격 후 이탈.
@@ -84,9 +101,11 @@
 - **보스**: **HYPERVISOR-X `FORK-BOMB`** *(HP 3,400)*
   - *패턴 1*: 양측에서 정찰 드론을 소환하며 5발 조준 확산 탄막 발사.
   - *패턴 2 (HP 55% 이하)*: 7발 조준 확산 + 좌우 교차 부채꼴 탄막 + `Flank Raider` 호위기 소환.
-- **클리어 보상**: **Lv.3 Mesh-Guard Spider** 진화 + 업그레이드 카드 1종 선택.
+- **클리어 보상**: <img src="../client/public/assets/sprites/spider-lv3.svg" width="24" alt="Lv.3 스파이더" /> **Lv.3 Mesh-Guard Spider** 진화 + 업그레이드 카드 1종 선택.
 
 ### Level 3 — VPC LABYRINTH (VPC 미궁망)
+<img src="../client/public/assets/sprites/spider-lv3.svg" width="48" alt="Lv.3 스파이더" /> &nbsp;vs&nbsp; <img src="../client/public/assets/sprites/enemy-sniper.svg" width="32" alt="스나이프 프록시" /> <img src="../client/public/assets/sprites/enemy-heavy.svg" width="34" alt="쉴드 오비터 / 락인 터렛" /> &nbsp;|&nbsp; **Boss:** <img src="../client/public/assets/sprites/boss-frame.svg" width="48" alt="ROUTING-HYDRA" />
+
 - **배경 테마**: 네온 바이올렛/인디고 색상의 가상 사설망 라우팅 노드와 광섬유 격자.
 - **등장 적군** (`체력 2.9x`, 이동·연사 가속):
   - `Snipe-Proxy`: 450ms 붉은 레이저 조준선을 표시한 뒤 고속 직선 탄환 발사.
@@ -96,9 +115,11 @@
 - **보스**: **ROUTING-HYDRA `BGP-HIJACKER`** *(HP 7,200)*
   - *패턴 1*: 정방향/역방향 이중 교차 나선 탄막(Counter-Rotating Dual Spiral) 전개.
   - *패턴 2 (HP 55% 이하)*: 고밀도 역회전 나선 + 좌우 노드 쌍발 조준 저격탄.
-- **클리어 보상**: **Lv.4 Hyper-Cluster Spider** 진화 + 업그레이드 카드 1종 선택.
+- **클리어 보상**: <img src="../client/public/assets/sprites/spider-lv4.svg" width="24" alt="Lv.4 스파이더" /> **Lv.4 Hyper-Cluster Spider** 진화 + 업그레이드 카드 1종 선택.
 
 ### Level 4 — REGION NEXUS (리전 넥서스)
+<img src="../client/public/assets/sprites/spider-lv4.svg" width="48" alt="Lv.4 스파이더" /> &nbsp;vs&nbsp; <img src="../client/public/assets/sprites/enemy-sniper.svg" width="32" alt="레이저 드론 / 미러 스토커" /> <img src="../client/public/assets/sprites/enemy-turret.svg" width="32" alt="빌링 마인" /> <img src="../client/public/assets/sprites/enemy-heavy.svg" width="34" alt="DDoS 캐리어" /> &nbsp;|&nbsp; **Boss:** <img src="../client/public/assets/sprites/boss-frame.svg" width="48" alt="QUOTA-TITAN" />
+
 - **배경 테마**: 크림슨과 시안이 교차하는 대륙간 해저 케이블 백본 허브.
 - **등장 적군** (`체력 4.6x`, 이동·연사 가속):
   - `Laser Drone` *(신규)*: 410ms 레이저 조준 후 같은 궤적으로 **고속 3연발 저격 버스트** 발사.
@@ -108,9 +129,11 @@
 - **보스**: **QUOTA-TITAN `THROTTLE-LORD`** *(HP 14,500)*
   - *패턴 1*: 양측 수직 레인 압박탄 + 중앙 7발 대형 조준 확산.
   - *패턴 2 (HP 55% 이하)*: 9발 조준 확산 + 주기적 `Billing Mine` 지뢰 투하.
-- **클리어 보상**: **Lv.5 Sovereign Omni-Spider** 진화 + 업그레이드 카드 1종 선택.
+- **클리어 보상**: <img src="../client/public/assets/sprites/spider-lv5.svg" width="24" alt="Lv.5 스파이더" /> **Lv.5 Sovereign Omni-Spider** 진화 + 업그레이드 카드 1종 선택.
 
 ### Level 5 — SINGULARITY CORE (싱귤래리티 코어)
+<img src="../client/public/assets/sprites/spider-lv5.svg" width="48" alt="Lv.5 스파이더" /> &nbsp;vs&nbsp; <img src="../client/public/assets/sprites/enemy-sniper.svg" width="32" alt="레이저 드론" /> <img src="../client/public/assets/sprites/enemy-turret.svg" width="32" alt="빌링 마인" /> <img src="../client/public/assets/sprites/enemy-heavy.svg" width="34" alt="보이드 스플리터 / 코어 센티넬" /> &nbsp;|&nbsp; **Final Boss:** <img src="../client/public/assets/sprites/boss-singularity.svg" width="52" alt="MONOLITH-ZERO" />
+
 - **배경 테마**: 블랙·골드·시안이 어우러진 멀티 클라우드 중추 코어.
 - **등장 적군** (`체력 7.2x`, 이동·연사 가속): `Laser Drone`, `Core Sentinel`, `Mirror Stalker`, `Billing Mine` + **`Void Splitter`** *(신규 — 상단을 8자 궤도로 선회하며 10방향 탄막을 쏘고 격파 시 `Cloaked Dash` 2기로 분열)*.
 - **최종 보스**: **MONOLITH-ZERO `VENDOR-LOCK SINGULARITY`** *(HP 28,000 · 3페이즈 보스전)*

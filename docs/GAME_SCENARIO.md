@@ -44,28 +44,41 @@ All five evolution sprites preserve the iconic traits of the original CB-Spider 
 
 ## 3. 5-Stage CB-Spider Evolution Progression
 
-| Level | Evolution Title | Visual Upgrade | Primary Weapon & Trait |
-| :---: | :--- | :--- | :--- |
-| **Lv.1** | **Scout Spider** | Faithful classic CB-Spider silhouette with subtle cyan thruster glow. | **Single Silk-Packet** — High-velocity precision straight stream. |
-| **Lv.2** | **Twin-Link Spider** | Dual cyan cloud antennae, armored shoulders, visor frame, twin side turrets. | **Twin Parallel Blaster** — Dual rapid bolts, fire rate +15%. |
-| **Lv.3** | **Mesh-Guard Spider** | Cobalt-gold exoskeleton, 3 glowing blue abdomen stripes, hexagonal energy shield ring. | **Triple Mesh Spread** — 3-way plasma web cannon + Max HP +1. |
-| **Lv.4** | **Hyper-Cluster Spider** | Swept wing fins, central plasma diamond core, **2 orbiting attack drones**. | **5-Way Hyper Beam + Orbital Pods** — 5-way spread + auto-homing packets. |
-| **Lv.5** | **Sovereign Omni-Spider** | Holographic crown halo, radiant golden-cyan energy web wings, twin railgun mandibles. | **Omni-Railgun Array + Dual Drones** — Piercing central rail beam + 5-way plasma + fast homing drones. |
-| **Lv.6+** | **Overclock Sovereign** | Apex Lv.5 form in Endless Overclock loop. | Progressive enemy HP, bullet speed, and score multiplier scaling for top leaderboard runs. |
+| Level | Character | Evolution Title | Visual Upgrade | Primary Weapon & Trait |
+| :---: | :---: | :--- | :--- | :--- |
+| **Lv.1** | <img src="../client/public/assets/sprites/spider-lv1.svg" width="56" alt="Lv.1 Scout Spider" /> | **Scout Spider** | Faithful classic CB-Spider silhouette with subtle cyan thruster glow. | **Single Silk-Packet** — High-velocity precision straight stream. |
+| **Lv.2** | <img src="../client/public/assets/sprites/spider-lv2.svg" width="56" alt="Lv.2 Twin-Link Spider" /> | **Twin-Link Spider** | Dual cyan cloud antennae, armored shoulders, visor frame, twin side turrets. | **Twin Parallel Blaster** — Dual rapid bolts, fire rate +15%. |
+| **Lv.3** | <img src="../client/public/assets/sprites/spider-lv3.svg" width="56" alt="Lv.3 Mesh-Guard Spider" /> | **Mesh-Guard Spider** | Cobalt-gold exoskeleton, 3 glowing blue abdomen stripes, hexagonal energy shield ring. *(Browser Tab Icon)* | **Triple Mesh Spread** — 3-way plasma web cannon + Max HP +1. |
+| **Lv.4** | <img src="../client/public/assets/sprites/spider-lv4.svg" width="56" alt="Lv.4 Hyper-Cluster Spider" /> | **Hyper-Cluster Spider** | Swept wing fins, central plasma diamond core, **2 orbiting attack drones** (<img src="../client/public/assets/sprites/drone-orb.svg" width="18" alt="Orbital Drone" />). | **5-Way Hyper Beam + Orbital Pods** — 5-way spread + auto-homing packets. |
+| **Lv.5** | <img src="../client/public/assets/sprites/spider-lv5.svg" width="56" alt="Lv.5 Sovereign Omni-Spider" /> | **Sovereign Omni-Spider** | Holographic crown halo, radiant golden-cyan energy web wings, twin railgun mandibles. | **Omni-Railgun Array + Dual Drones** — Piercing central rail beam + 5-way plasma + fast homing drones. |
+| **Lv.6+** | <img src="../client/public/assets/sprites/spider-lv5.svg" width="56" alt="Lv.6+ Overclock Sovereign" /> | **Overclock Sovereign** | Apex Lv.5 form in Endless Overclock loop. | Progressive enemy HP, bullet speed, and score multiplier scaling for top leaderboard runs. |
 
 ---
 
-## 4. Campaign Stages & Multi-Phase Bosses
+## 4. Campaign Stages, Enemies & Multi-Phase Bosses
+
+### Hostile Unit & Boss Visual Archetypes
+
+| Sprite | Class | Representative Units | Combat Role |
+| :---: | :--- | :--- | :--- |
+| <img src="../client/public/assets/sprites/enemy-scout.svg" width="44" alt="Cloud Scout" /> | **Scout / Swarms** | `Rogue Packet`, `Drift Ping`, `Burst Worker` | Fast interceptors, sine-wave drifters, and 3-shot burst units. |
+| <img src="../client/public/assets/sprites/enemy-sniper.svg" width="44" alt="Snipe-Proxy" /> | **Sniper / Striker** | `Flank Raider`, `Snipe-Proxy`, `Cloaked Dash`, `Mirror Stalker`, `Laser Drone` | Diagonal raiders, laser-locked snipers, cloaked dashers, and 3-round laser burst drones. |
+| <img src="../client/public/assets/sprites/enemy-turret.svg" width="44" alt="Spin-Node & Mine" /> | **Turret / Mine** | `Zombie VM`, `Spin-Node`, `Billing Mine` | Radial bullet emitters and shrapnel mines that burst upon destruction. |
+| <img src="../client/public/assets/sprites/enemy-heavy.svg" width="48" alt="Heavy Cruiser" /> | **Heavy / Elite** | `Edge Shielder`, `Lock-in Turret`, `Shield Orbiter`, `DDoS Carrier`, `Core Sentinel`, `Void Splitter` | Armored cruisers, horizontal strafers, and figure-8 splitters that spawn ambush escorts. |
+| <img src="../client/public/assets/sprites/boss-frame.svg" width="60" alt="Sector Boss" /> | **Sector Boss (Lv.1–4)** | `GATEKEEPER-01`, `HYPERVISOR-X`, `ROUTING-HYDRA`, `QUOTA-TITAN` | Multi-phase multi-cloud lock-in guardians with escalating spread, spiral, sniper, and mine patterns. |
+| <img src="../client/public/assets/sprites/boss-singularity.svg" width="60" alt="Final Boss MONOLITH-ZERO" /> | **Final Boss (Lv.5)** | `MONOLITH-ZERO (Vendor-Lock Singularity)` | 3-phase multi-cloud monopoly finale with dual rings, escorts, and 14-way desperation mandala. |
+
+### Stage-by-Stage Scenario
 
 Each stage is paced at **45–65 seconds** (3 escalating wave phases → `WARNING` → Boss Fight), yielding a tight **5–6 minute** full campaign session with high replayability.
 
-| Level | Stage Name | Enemy Archetypes | Boss & Signature Patterns |
-| :---: | :--- | :--- | :--- |
-| **1** | **EDGE GATEWAY** | Rogue Packet, Drift Ping, Edge Shielder *(1.0× baseline)* | **GATEKEEPER-01 `NAT-CRUSHER`** (HP 820) — Dual-port 5-way fans + Phase 2 radial rings. |
-| **2** | **COMPUTE FOUNDRY** | Burst Worker, **Flank Raider** (diagonal swoop), Zombie VM (death-burst), Spin-Node *(1.75× HP)* | **HYPERVISOR-X `FORK-BOMB`** (HP 3,400) — Aimed spreads, Phase 2 cross-fans & Flank Raider summons. |
-| **3** | **VPC LABYRINTH** | Snipe-Proxy (450ms laser lock), **Shield Orbiter** (horizontal strafer), Cloaked Dash, Lock-in Turret *(2.9× HP)* | **ROUTING-HYDRA `BGP-HIJACKER`** (HP 7,200) — Counter-rotating dual spirals + Phase 2 twin aimed sniper lances. |
-| **4** | **REGION NEXUS** | Mirror Stalker, **Laser Drone** (3-round locked burst), DDoS Carrier, Billing Mine, Shield Orbiter *(4.6× HP)* | **QUOTA-TITAN `THROTTLE-LORD`** (HP 14,500) — Side lane pressure walls, 7/9-way spreads & Phase 2 Billing Mine drops. |
-| **5** | **SINGULARITY CORE** | Laser Drone, **Void Splitter** (figure-8 elite splitting into 2 Cloaked Dashers), Core Sentinel, Mirror Stalker, Billing Mine *(7.2× HP)* | **MONOLITH-ZERO `VENDOR-LOCK SINGULARITY`** (HP 28,000) — 3-phase finale: counter-spirals, alternating rings + escorts, and 14-way desperation mandala + triple aimed volleys. |
+| Level | Spider Form | Stage Name | Enemy Wave Roster | Boss & Signature Patterns |
+| :---: | :---: | :--- | :--- | :--- |
+| **1** | <img src="../client/public/assets/sprites/spider-lv1.svg" width="48" alt="Lv.1 Spider" /> | **EDGE GATEWAY** | <img src="../client/public/assets/sprites/enemy-scout.svg" width="24" alt="Scout" /> <img src="../client/public/assets/sprites/enemy-heavy.svg" width="24" alt="Heavy" /><br>Rogue Packet, Drift Ping, Edge Shielder *(1.0× baseline)* | <img src="../client/public/assets/sprites/boss-frame.svg" width="44" alt="GATEKEEPER-01" /><br>**GATEKEEPER-01 `NAT-CRUSHER`** (HP 820) — Dual-port 5-way fans + Phase 2 radial rings. |
+| **2** | <img src="../client/public/assets/sprites/spider-lv2.svg" width="48" alt="Lv.2 Spider" /> | **COMPUTE FOUNDRY** | <img src="../client/public/assets/sprites/enemy-scout.svg" width="24" alt="Scout" /> <img src="../client/public/assets/sprites/enemy-sniper.svg" width="24" alt="Sniper" /> <img src="../client/public/assets/sprites/enemy-turret.svg" width="24" alt="Turret" /><br>Burst Worker, **Flank Raider** (diagonal swoop), Zombie VM (death-burst), Spin-Node *(1.75× HP)* | <img src="../client/public/assets/sprites/boss-frame.svg" width="44" alt="HYPERVISOR-X" /><br>**HYPERVISOR-X `FORK-BOMB`** (HP 3,400) — Aimed spreads, Phase 2 cross-fans & Flank Raider summons. |
+| **3** | <img src="../client/public/assets/sprites/spider-lv3.svg" width="48" alt="Lv.3 Spider" /> | **VPC LABYRINTH** | <img src="../client/public/assets/sprites/enemy-sniper.svg" width="24" alt="Sniper" /> <img src="../client/public/assets/sprites/enemy-heavy.svg" width="24" alt="Heavy" /><br>Snipe-Proxy (450ms laser lock), **Shield Orbiter** (horizontal strafer), Cloaked Dash, Lock-in Turret *(2.9× HP)* | <img src="../client/public/assets/sprites/boss-frame.svg" width="44" alt="ROUTING-HYDRA" /><br>**ROUTING-HYDRA `BGP-HIJACKER`** (HP 7,200) — Counter-rotating dual spirals + Phase 2 twin aimed sniper lances. |
+| **4** | <img src="../client/public/assets/sprites/spider-lv4.svg" width="48" alt="Lv.4 Spider" /> | **REGION NEXUS** | <img src="../client/public/assets/sprites/enemy-sniper.svg" width="24" alt="Sniper" /> <img src="../client/public/assets/sprites/enemy-turret.svg" width="24" alt="Turret" /> <img src="../client/public/assets/sprites/enemy-heavy.svg" width="24" alt="Heavy" /><br>Mirror Stalker, **Laser Drone** (3-round locked burst), DDoS Carrier, Billing Mine, Shield Orbiter *(4.6× HP)* | <img src="../client/public/assets/sprites/boss-frame.svg" width="44" alt="QUOTA-TITAN" /><br>**QUOTA-TITAN `THROTTLE-LORD`** (HP 14,500) — Side lane pressure walls, 7/9-way spreads & Phase 2 Billing Mine drops. |
+| **5** | <img src="../client/public/assets/sprites/spider-lv5.svg" width="48" alt="Lv.5 Spider" /> | **SINGULARITY CORE** | <img src="../client/public/assets/sprites/enemy-sniper.svg" width="24" alt="Sniper" /> <img src="../client/public/assets/sprites/enemy-turret.svg" width="24" alt="Turret" /> <img src="../client/public/assets/sprites/enemy-heavy.svg" width="24" alt="Heavy" /><br>Laser Drone, **Void Splitter** (figure-8 elite splitting into 2 Cloaked Dashers), Core Sentinel, Mirror Stalker, Billing Mine *(7.2× HP)* | <img src="../client/public/assets/sprites/boss-singularity.svg" width="48" alt="MONOLITH-ZERO" /><br>**MONOLITH-ZERO `VENDOR-LOCK SINGULARITY`** (HP 28,000) — 3-phase finale: counter-spirals, alternating rings + escorts, and 14-way desperation mandala + triple aimed volleys. |
 
 ---
 
