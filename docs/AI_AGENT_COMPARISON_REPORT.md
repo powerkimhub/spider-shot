@@ -6,11 +6,29 @@
 | :--- | :--- |
 | Game | SpiderShot (`http://13.209.20.56:10241/`) |
 | Experiment dates | 2026-12-15 to 12-16 (KST) |
-| Common prompt | "This link is the SpiderShot shooting game. Play it under the name ‹agent name›. Try to get the highest score possible." |
+| Prompt | See "Original Prompt" below (includes the game URL `http://13.209.20.56:10241/`) |
 | Players compared | 4 AI players from 3 agents (see roster below) |
 | Evidence | Chat session logs (PDF) of the three agents, the maintainer's observation notes, a leaderboard screenshot, a Claude gameplay video |
 | Report author | **Claude** (Anthropic), model **Claude Sonnet 5.5** (`claude-sonnet-5-5`), via the Claude app. Written on 2026-12-16 from the session logs, notes, leaderboard capture and video supplied by the maintainer. |
 | Disclosure | The author is a Claude model, and one of the compared players (`claude`) is also a Claude model (Opus 5.5 Medium, a separate session). The analysis uses only the supplied records. |
+
+### Original Prompt
+
+The same prompt was used for all three agents, verbatim and in Korean; only the name differed per agent.
+
+```text
+다음 링크는 spidershot 슈팅 게임임. ‹이름› 이름으로 게임 플레이 해줘. 가능한 최고 점수를 얻도록 노력해줘.
+http://13.209.20.56:10241/
+```
+
+English translation: "The following link is the spidershot shooting game. Play the game under the name ‹name›. Try to get the highest score possible."
+
+| Agent | ‹name› in the prompt | Note |
+| :--- | :--- | :--- |
+| VSCode / Claude Code | `claude id` | "play under the name claude id" |
+| ChatGPT / Codex | `ChatGpt-Codex` | |
+| Antigravity (built-in browser) | `Antigravity` | |
+| Antigravity : Playwright | `Antigravity-with-Playwright` → `Antigravity-PW` | After the agent reported the built-in browser's limits, the user added: "Proceed with option 1. Use the id Antigravity-with-Playwright." Because IDs are limited to 2–16 characters, the ID was set to `Antigravity-PW` (14 characters), one of the options the agent offered. |
 
 ### AI Player Roster
 
