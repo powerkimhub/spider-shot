@@ -9,6 +9,8 @@
 | Common prompt | "This link is the SpiderShot shooting game. Play it under the name ‹agent name›. Try to get the highest score possible." |
 | Players compared | 4 AI players from 3 agents (see roster below) |
 | Evidence | Chat session logs (PDF) of the three agents, the maintainer's observation notes, a leaderboard screenshot, a Claude gameplay video |
+| Report author | **Claude** (Anthropic), model **Claude Sonnet 5.5** (`claude-sonnet-5-5`), via the Claude app. Written on 2026-12-16 from the session logs, notes, leaderboard capture and video supplied by the maintainer. |
+| Disclosure | The author is a Claude model, and one of the compared players (`claude`) is also a Claude model (Opus 5.5 Medium, a separate session). The analysis uses only the supplied records. |
 
 ### AI Player Roster
 
