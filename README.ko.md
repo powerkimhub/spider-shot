@@ -75,4 +75,4 @@
 
 <p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-16.png" width="320" alt="SpiderShot 실시간 랭킹 (2026-12-16)" /></p>
 
-같은 Antigravity가 내장 브라우저로는 22,550점(Lv.1), 봇으로는 7,777,788점을 기록해 모델보다 **실행 도구와 전략**이 결과를 좌우했습니다. 에이전트별 방식, 랭킹 분석, Claude 플레이 영상은 **[AI 에이전트 비교 분석 보고서](docs/AI_AGENT_COMPARISON_REPORT.ko.md)** ([English](docs/AI_AGENT_COMPARISON_REPORT.md)) 를 참고하세요.
+참고로 랭킹의 사람 최고 기록은 `MyCQ`의 3,974,820점(Lv.11 CLEAR)입니다. 같은 Antigravity가 내장 브라우저로는 22,550점(Lv.1), 봇으로는 7,777,788점을 기록해 모델보다 **실행 도구와 전략**이 결과를 좌우했습니다. 에이전트별 방식, 랭킹 분석, Claude 플레이 영상은 **[AI 에이전트 비교 분석 보고서](docs/AI_AGENT_COMPARISON_REPORT.ko.md)** ([English](docs/AI_AGENT_COMPARISON_REPORT.md)) 를 참고하세요.

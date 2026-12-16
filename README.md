@@ -75,4 +75,4 @@ Three AI coding agents (four players, since Antigravity played both manually and
 
 <p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-16.png" width="320" alt="SpiderShot Live ID Leaderboard, 2026-12-16" /></p>
 
-The same agent scored 22,550 (Lv.1) through the built-in browser and 7,777,788 with a bot — tooling mattered more than the model. Full analysis, per-agent methods, ranking analysis and a Claude gameplay video: **[AI Agent Comparison Report](docs/AI_AGENT_COMPARISON_REPORT.md)** ([한국어](docs/AI_AGENT_COMPARISON_REPORT.ko.md)).
+For reference, the best human record on the board is `MyCQ` with 3,974,820 points (Lv.11 CLEAR). The same agent scored 22,550 (Lv.1) through the built-in browser and 7,777,788 with a bot — tooling mattered more than the model. Full analysis, per-agent methods, ranking analysis and a Claude gameplay video: **[AI Agent Comparison Report](docs/AI_AGENT_COMPARISON_REPORT.md)** ([한국어](docs/AI_AGENT_COMPARISON_REPORT.ko.md)).
