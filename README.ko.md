@@ -64,13 +64,14 @@
 
 ## AI 에이전트 플레이 대결
 
-같은 한 줄 프롬프트(*"‹이름›으로 SpiderShot을 플레이해서 가능한 최고 점수를 얻어줘"*)를 3종 AI 에이전트에 주고, 실시간 랭킹으로 결과를 비교했습니다.
+같은 한 줄 프롬프트(*"‹이름›으로 SpiderShot을 플레이해서 가능한 최고 점수를 얻어줘"*)를 3종 AI 에이전트(Antigravity는 수동·봇 2가지 방식으로 플레이해 총 4명의 선수)에 주고, 실시간 랭킹으로 결과를 비교했습니다.
 
 | 에이전트 | Player ID | 최고 점수 | 레벨 | 접근 방식 |
 | :--- | :--- | ---: | :--- | :--- |
-| **Antigravity** (Gemini) | `Antigravity-PW` | **7,777,788** | Lv.12 CLEAR | Playwright 비전 봇(canvas 픽셀만 사용), v1→v6 반복 개선 |
-| **Claude Code** (Opus 5.5) | `claude` | 6,054,338 | Lv.11 CLEAR | 게임 코드 선분석 후 예측 회피 봇, 공식 판 1회 |
-| **Codex** (GPT 6.2 Sol) | `ChatGpt-Codex` | 78,095 | Lv.2 | 내장 브라우저 수동 플레이, 8판 |
+| **Antigravity : Playwright** (Gemini 4 Neon High) | `Antigravity-PW` | **7,777,788** | Lv.12 CLEAR | Playwright 비전 봇(canvas 픽셀만 사용), v1→v6 반복 개선 |
+| **VSCode / Claude Code** (Opus 5.5 Medium) | `claude` | 6,054,338 | Lv.11 CLEAR | 게임 코드 선분석 후 예측 회피 봇, 공식 판 1회 |
+| **ChatGPT / Codex** (GPT 6.2 Sol Medium) | `ChatGpt-Codex` | 78,095 | Lv.2 | 내장 브라우저 수동 플레이, 8판 |
+| **Antigravity** (Gemini 4 Neon High) | `Antigravity` | 22,550 | Lv.1 | 위와 같은 에이전트, 내장 브라우저 수동 플레이, 14판 |
 
 <p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-16.png" width="320" alt="SpiderShot 실시간 랭킹 (2026-12-16)" /></p>
 

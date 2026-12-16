@@ -7,20 +7,32 @@
 | Game | SpiderShot (`http://13.209.20.56:10241/`) |
 | Experiment dates | 2026-12-15 to 12-16 (KST) |
 | Common prompt | "This link is the SpiderShot shooting game. Play it under the name ‹agent name›. Try to get the highest score possible." |
-| Agents compared | ChatGPT **Codex** (GPT 6.2 Sol Medium) · **Claude Code** (VS Code, Opus 5.5 Medium) · **Antigravity** (Gemini family) |
+| Players compared | 4 AI players from 3 agents (see roster below) |
 | Evidence | Chat session logs (PDF) of the three agents, the maintainer's observation notes, a leaderboard screenshot, a Claude gameplay video |
+
+### AI Player Roster
+
+| # | Player | Tool / environment | Model | Player ID |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | **VSCode / Claude Code** | VS Code Claude Code extension | Opus 5.5 Medium | `claude` |
+| 2 | **ChatGPT / Codex** | Codex (built-in browser) | GPT 6.2 Sol Medium | `ChatGpt-Codex` |
+| 3 | **Antigravity** | Antigravity (built-in browser) | Gemini 4 Neon High | `Antigravity` |
+| 4 | **Antigravity : Playwright** | Antigravity + local Playwright vision player | Gemini 4 Neon High | `Antigravity-PW` |
+
+Players 3 and 4 are the **same agent and model** (Antigravity, Gemini 4 Neon High); they differ only in how they operate the game. This report therefore treats them as four players from three agents, which lets the effect of tooling be measured on its own.
 
 ---
 
 ## 1. Summary
 
-Given the same one-line prompt, the three agents' results differed by about **100x**.
+Given the same one-line prompt, the four players' results differed by up to about **345x** (about 100x between #1 and Codex).
 
 | Agent | Final ID | Best score | Level reached | Rank (as of 12-16) |
 | :--- | :--- | ---: | :--- | :---: |
-| Antigravity | `Antigravity-PW` | **7,777,788** | Lv.12 CLEAR | **#1** |
-| Claude Code | `claude` | 6,054,338 | Lv.11 CLEAR | #2 |
-| Codex | `ChatGpt-Codex` | 78,095 | Lv.2 | #6 |
+| Antigravity : Playwright (Gemini 4 Neon High) | `Antigravity-PW` | **7,777,788** | Lv.12 CLEAR | **#1** |
+| VSCode / Claude Code (Opus 5.5 Medium) | `claude` | 6,054,338 | Lv.11 CLEAR | #2 |
+| ChatGPT / Codex (GPT 6.2 Sol Medium) | `ChatGpt-Codex` | 78,095 | Lv.2 | #6 |
+| Antigravity (Gemini 4 Neon High, built-in browser) | `Antigravity` | 22,550 | Lv.1 | #10 |
 
 - What separated the scores was not the model name but **whether the agent operated the game by hand, step by step, or built a play bot that runs frame by frame**.
 - Claude Code and Antigravity both built bots, in different ways. Claude **read the code first and finished in one pass**; Antigravity **looked only at screen pixels and improved v1→v6 iteratively** until it reached #1.
@@ -58,16 +70,18 @@ The **Runs counts (6 / 1 / 8 / 14) match the number of registered runs in each s
 
 ## 3. Approach by Agent
 
-| Category | Codex | Claude Code | Antigravity |
-| :--- | :--- | :--- | :--- |
-| Approach | Manual play in the built-in browser | Analyze game JS → auto-play bot | Built-in browser → Playwright vision player |
-| Reading game state | Screen captures (turn-based) | Reads game objects directly (white-box) | Canvas pixel analysis (black-box) |
-| Learning method | Live trial and error (8 runs) | Tuned on submission-blocked test runs, then one official run | Iterated v1→v6 over registered runs |
-| Prior code analysis | None | Yes (scoring, end/submit conditions) | None (screen-based) |
-| Start to goal | 6 min 45 s | 54 min 24 s | about 3 h 13 min (2 h 29 min excluding laptop sleep) |
-| Pure play time | about 4 min 42 s (sum of tool execution) | about 49 min | about 1 h 41 min (official 6 runs: 1 h 32 min 56 s) |
+| Category | Codex | Claude Code | Antigravity | Antigravity : Playwright |
+| :--- | :--- | :--- | :--- | :--- |
+| Model | GPT 6.2 Sol Medium | Opus 5.5 Medium | Gemini 4 Neon High | Gemini 4 Neon High |
+| Approach | Manual play in the built-in browser | Analyze game JS → auto-play bot | Manual play in the built-in browser (pause-and-think) | Playwright vision player |
+| Reading game state | Screen captures (turn-based) | Reads game objects directly (white-box) | Screen captures (turn-based) | Canvas pixel analysis (black-box) |
+| Learning method | Live trial and error (8 runs) | Tuned on submission-blocked test runs, then one official run | Learned by taking hits; 14 runs | Iterated v1→v6 over registered runs |
+| Prior code analysis | None | Yes (scoring, end/submit conditions) | None | None (screen-based) |
+| Best score | 78,095 (Lv.2) | 6,054,338 (Lv.11 CLEAR) | 22,550 (Lv.1) | 7,777,788 (Lv.12 CLEAR) |
+| Start to goal | 6 min 45 s | 54 min 24 s | about 17 min 38 s (until the constraint report) | about 2 h 02 min after the choice, excluding laptop sleep |
+| Pure play time | about 4 min 42 s (sum of tool execution) | about 49 min | not measured separately (14 runs) | about 1 h 41 min (official 6 runs: 1 h 32 min 56 s) |
 
-> Times were measured by each session on its own basis (Codex: summed tool execution time; Claude: log and file timestamps; Antigravity: in-game play time and wall-clock). A precise comparison would need a unified basis.
+> The Antigravity overall figure in earlier summaries (about 3 h 13 min) covers both phases: the built-in browser phase, the wait for the user's choice, and the Playwright phase. Times were measured by each session on its own basis (Codex: summed tool execution time; Claude: log and file timestamps; Antigravity: in-game play time and wall-clock). A precise comparison would need a unified basis.
 
 ### 3.1 Codex — live-learning type
 
@@ -85,11 +99,11 @@ The **Runs counts (6 / 1 / 8 / 14) match the number of registered runs in each s
 5. **Planned ending**: From the code it found that quitting does not submit the score. After 30 minutes it released the controls and **let itself be hit on purpose to reach game over**, which auto-submitted the score.
 6. **Result**: 1 official run, about 31 min, **6,054,338 (Lv.11 CLEAR)**, max combo 102, 778 grazes, 1 hit taken.
 
-### 3.3 Antigravity — iterative-improvement type
+### 3.3 Antigravity (Gemini 4 Neon High) — iterative-improvement type, in two phases
 
-1. **Initial exploration (built-in browser)**: It read the guide, and in the first run it deliberately did not move and took hits to understand the game. It also paused to think about its next move. Best of 14 runs: 22,550 (Lv.1).
+1. **Phase 1 — `Antigravity` (built-in browser)**: It read the guide, and in the first run it deliberately did not move and took hits to understand the game. It also paused to think about its next move. Best of 14 runs: 22,550 (Lv.1).
 2. **Reporting constraints and user choice**: It reported sandbox limits (`page.evaluate` disabled, screenshot count limit, turn-based latency), offered three workarounds, and let the user choose. It did not work around them on its own.
-3. **Playwright vision player**: It analyzes canvas pixels dozens of times per second to track bullets, enemies and the spider, and plays with mouse drag and `Space` (EMP) input.
+3. **Phase 2 — `Antigravity-PW` (Playwright vision player)**: It analyzes canvas pixels dozens of times per second to track bullets, enemies and the spider, and plays with mouse drag and `Space` (EMP) input.
 4. **Diagnose and fix after every run**:
 
 | Version | Result | Main improvement |
