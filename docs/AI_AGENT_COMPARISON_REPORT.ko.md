@@ -124,11 +124,9 @@
 
 Claude Code 봇이 오버클럭 구간을 플레이하는 약 59초 발췌 영상입니다. 녹화 구간의 화면에는 **Lv.9 Overclock, 점수 약 3,691,016 → 3,741,998점, 체력 만땅**이 표시되어 있으며, 보스(QUOTA-TITAN · THROTTLE-LORD)전 도중에도 탄막 사이로 이동하며 EMP로 탄을 소거합니다.
 
-<video src="assets/ai-agent-report/claude-play.mp4" poster="assets/ai-agent-report/claude-play-poster.jpg" controls muted width="360">
-  브라우저가 video 태그를 지원하지 않습니다.
-</video>
+<p align="center"><img src="assets/ai-agent-report/claude-play.webp" width="300" alt="Claude Code bot gameplay (Lv.9 Overclock)" /></p>
 
-영상이 보이지 않으면 [claude-play.mp4](assets/ai-agent-report/claude-play.mp4)를 직접 내려받아 확인하세요.
+애니메이션이 재생되지 않으면 원본 화질 영상을 열거나 내려받아 확인하세요: [claude-play.mp4](https://github.com/powerkimhub/spider-shot/raw/main/docs/assets/ai-agent-report/claude-play.mp4).
 
 ---
 

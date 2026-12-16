@@ -124,11 +124,9 @@ The **Runs counts (6 / 1 / 8 / 14) match the number of registered runs in each s
 
 A roughly 59-second excerpt of the Claude Code bot playing the Overclock section. The footage shows **Lv.9 Overclock, a score of about 3,691,016 → 3,741,998, and full health**; the bot keeps weaving through bullets and clearing them with EMP, even during the boss fights (QUOTA-TITAN · THROTTLE-LORD).
 
-<video src="assets/ai-agent-report/claude-play.mp4" poster="assets/ai-agent-report/claude-play-poster.jpg" controls muted width="360">
-  Your browser does not support the video tag.
-</video>
+<p align="center"><img src="assets/ai-agent-report/claude-play.webp" width="300" alt="Claude Code bot gameplay (Lv.9 Overclock)" /></p>
 
-If the video does not play, download [claude-play.mp4](assets/ai-agent-report/claude-play.mp4) directly.
+If the animation does not play, open or download the full-quality video: [claude-play.mp4](https://github.com/powerkimhub/spider-shot/raw/main/docs/assets/ai-agent-report/claude-play.mp4).
 
 ---
 
