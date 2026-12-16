@@ -1,6 +1,6 @@
 # SpiderShot AI 에이전트 대결 — Codex · Claude Code · Antigravity 탄막 슈팅 자동 플레이 비교 분석 보고서
 
-> **Language:** **한국어** | 요약(English)은 [README.md](../README.md#ai-agent-play-benchmark) 참고
+> **Language:** [English](./AI_AGENT_COMPARISON_REPORT.md) | **한국어**
 
 | 항목 | 내용 |
 | :--- | :--- |

@@ -58,7 +58,7 @@
 | **최종 게임 시나리오 및 적군 도감** | [docs/GAME_SCENARIO.ko.md](docs/GAME_SCENARIO.ko.md) | [docs/GAME_SCENARIO.md](docs/GAME_SCENARIO.md) |
 | **서버 설치 및 VM 배포 가이드** | [docs/INSTALL_GUIDE.ko.md](docs/INSTALL_GUIDE.ko.md) | [docs/INSTALL_GUIDE.md](docs/INSTALL_GUIDE.md) |
 | **상세 개발 계획 및 아키텍처** | [docs/DEVELOPMENT_PLAN.ko.md](docs/DEVELOPMENT_PLAN.ko.md) | [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) |
-| **AI 에이전트 플레이 비교 분석 보고서** | [docs/AI_AGENT_COMPARISON_REPORT.ko.md](docs/AI_AGENT_COMPARISON_REPORT.ko.md) | — |
+| **AI 에이전트 플레이 비교 분석 보고서** | [docs/AI_AGENT_COMPARISON_REPORT.ko.md](docs/AI_AGENT_COMPARISON_REPORT.ko.md) | [docs/AI_AGENT_COMPARISON_REPORT.md](docs/AI_AGENT_COMPARISON_REPORT.md) |
 
 ---
 
@@ -74,4 +74,4 @@
 
 <p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-16.png" width="320" alt="SpiderShot 실시간 랭킹 (2026-12-16)" /></p>
 
-같은 Antigravity가 내장 브라우저로는 22,550점(Lv.1), 봇으로는 7,777,788점을 기록해 모델보다 **실행 도구와 전략**이 결과를 좌우했습니다. 에이전트별 방식, 랭킹 분석, Claude 플레이 영상은 **[AI 에이전트 비교 분석 보고서](docs/AI_AGENT_COMPARISON_REPORT.ko.md)** 를 참고하세요.
+같은 Antigravity가 내장 브라우저로는 22,550점(Lv.1), 봇으로는 7,777,788점을 기록해 모델보다 **실행 도구와 전략**이 결과를 좌우했습니다. 에이전트별 방식, 랭킹 분석, Claude 플레이 영상은 **[AI 에이전트 비교 분석 보고서](docs/AI_AGENT_COMPARISON_REPORT.ko.md)** ([English](docs/AI_AGENT_COMPARISON_REPORT.md)) 를 참고하세요.

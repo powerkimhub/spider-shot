@@ -58,7 +58,7 @@ Simply open the hosted game URL in any browser on **Windows, macOS, Android, or 
 | **Game Scenario & Stage Catalog** | [docs/GAME_SCENARIO.md](docs/GAME_SCENARIO.md) | [docs/GAME_SCENARIO.ko.md](docs/GAME_SCENARIO.ko.md) |
 | **Server Installation & VM Deployment** | [docs/INSTALL_GUIDE.md](docs/INSTALL_GUIDE.md) | [docs/INSTALL_GUIDE.ko.md](docs/INSTALL_GUIDE.ko.md) |
 | **Development Plan & Architecture** | [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) | [docs/DEVELOPMENT_PLAN.ko.md](docs/DEVELOPMENT_PLAN.ko.md) |
-| **AI Agent Play Comparison Report** | — | [docs/AI_AGENT_COMPARISON_REPORT.ko.md](docs/AI_AGENT_COMPARISON_REPORT.ko.md) |
+| **AI Agent Play Comparison Report** | [docs/AI_AGENT_COMPARISON_REPORT.md](docs/AI_AGENT_COMPARISON_REPORT.md) | [docs/AI_AGENT_COMPARISON_REPORT.ko.md](docs/AI_AGENT_COMPARISON_REPORT.ko.md) |
 
 ---
 
@@ -74,4 +74,4 @@ Three AI coding agents were given the same one-line prompt — *"play SpiderShot
 
 <p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-16.png" width="320" alt="SpiderShot Live ID Leaderboard, 2026-12-16" /></p>
 
-The same agent scored 22,550 (Lv.1) through the built-in browser and 7,777,788 with a bot — tooling mattered more than the model. Full analysis, per-agent methods, ranking analysis and a Claude gameplay video: **[AI Agent Comparison Report (Korean)](docs/AI_AGENT_COMPARISON_REPORT.ko.md)**.
+The same agent scored 22,550 (Lv.1) through the built-in browser and 7,777,788 with a bot — tooling mattered more than the model. Full analysis, per-agent methods, ranking analysis and a Claude gameplay video: **[AI Agent Comparison Report](docs/AI_AGENT_COMPARISON_REPORT.md)** ([한국어](docs/AI_AGENT_COMPARISON_REPORT.ko.md)).
