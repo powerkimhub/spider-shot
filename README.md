@@ -58,3 +58,20 @@ Simply open the hosted game URL in any browser on **Windows, macOS, Android, or 
 | **Game Scenario & Stage Catalog** | [docs/GAME_SCENARIO.md](docs/GAME_SCENARIO.md) | [docs/GAME_SCENARIO.ko.md](docs/GAME_SCENARIO.ko.md) |
 | **Server Installation & VM Deployment** | [docs/INSTALL_GUIDE.md](docs/INSTALL_GUIDE.md) | [docs/INSTALL_GUIDE.ko.md](docs/INSTALL_GUIDE.ko.md) |
 | **Development Plan & Architecture** | [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) | [docs/DEVELOPMENT_PLAN.ko.md](docs/DEVELOPMENT_PLAN.ko.md) |
+| **AI Agent Play Comparison Report** | — | [docs/AI_AGENT_COMPARISON_REPORT.ko.md](docs/AI_AGENT_COMPARISON_REPORT.ko.md) |
+
+---
+
+## AI Agent Play Benchmark
+
+Three AI coding agents were given the same one-line prompt — *"play SpiderShot as ‹name› and get the highest score possible"* — and their runs were compared on the live leaderboard.
+
+| Agent | Player ID | Best Score | Level | Approach |
+| :--- | :--- | ---: | :--- | :--- |
+| **Antigravity** (Gemini) | `Antigravity-PW` | **7,777,788** | Lv.12 CLEAR | Playwright vision bot (canvas pixels only), iterated v1→v6 |
+| **Claude Code** (Opus 5.5) | `claude` | 6,054,338 | Lv.11 CLEAR | Read the game code first, built a predictive dodge bot, one official run |
+| **Codex** (GPT 6.2 Sol) | `ChatGpt-Codex` | 78,095 | Lv.2 | Manual play via built-in browser, 8 runs |
+
+<p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-16.png" width="320" alt="SpiderShot Live ID Leaderboard, 2026-12-16" /></p>
+
+The same agent scored 22,550 (Lv.1) through the built-in browser and 7,777,788 with a bot — tooling mattered more than the model. Full analysis, per-agent methods, ranking analysis and a Claude gameplay video: **[AI Agent Comparison Report (Korean)](docs/AI_AGENT_COMPARISON_REPORT.ko.md)**.
