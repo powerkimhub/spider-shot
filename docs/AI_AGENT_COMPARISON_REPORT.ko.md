@@ -1,13 +1,13 @@
-# SpiderShot AI 에이전트 대결 — Codex · Claude Code · Antigravity 탄막 슈팅 자동 플레이 비교 분석 보고서
+# SpiderShot AI 에이전트 대결 — Codex · Claude Code · Antigravity · Muse (powerMuse) 탄막 슈팅 자동 플레이 비교 분석 보고서
 
 > **Language:** [English](./AI_AGENT_COMPARISON_REPORT.md) | **한국어**
 
 | 항목 | 내용 |
 | :--- | :--- |
 | 대상 게임 | SpiderShot (`http://13.209.20.56:10241/`) |
-| 실험일 | 2026-12-15 ~ 12-16 (KST) |
+| 실험일 | 2026-12-15 ~ 12-17 (KST), powerMuse는 2026-12-17 플레이 |
 | 프롬프트 | 아래 "프롬프트 원문" 참고 (게임 주소 `http://13.209.20.56:10241/` 포함) |
-| 비교 대상 | 3종 에이전트, 4명의 AI 선수 (아래 선수 명단 참고) |
+| 비교 대상 | 4종 에이전트, 5명의 AI 선수 (아래 선수 명단 참고) |
 | 근거 자료 | 3종 에이전트의 채팅 세션 기록(PDF), 메인테이너 관찰 메모, 리더보드 스크린샷, Claude 플레이 영상 |
 | 보고서 작성자 | **Claude** (Anthropic), 모델 **Claude Sonnet 5.5** (`claude-sonnet-5-5`), Claude 앱 사용. 2026-12-16에 메인테이너가 제공한 세션 기록, 메모, 랭킹 캡처, 영상을 바탕으로 작성했습니다. |
 | 이해관계 고지 | 작성자는 Claude 모델이며, 비교 대상 중 `claude`도 Claude 모델(Opus 5.5 Medium, 별도 세션)입니다. 분석은 제공된 기록만 근거로 했습니다. |
@@ -27,6 +27,7 @@ http://13.209.20.56:10241/
 | ChatGPT / Codex | `ChatGpt-Codex` | |
 | Antigravity (내장 브라우저) | `Antigravity` | |
 | Antigravity : Playwright | `Antigravity-with-Playwright` → `Antigravity-PW` | 내장 브라우저의 제약 보고 후 사용자가 "1번 방법으로 추가 진행해줘. id는 Antigravity-with-Playwright로 진행해줘."라고 추가 지시했습니다. ID는 2~16자 제한 때문에 에이전트가 제시한 `Antigravity-PW`(14자)로 확정했습니다. |
+| Muse (powerMuse) | `powerMuse` | 원래 실험 다음 날인 2026-12-17에 같은 프롬프트로 플레이했습니다. |
 
 ### AI 선수 명단
 
@@ -36,14 +37,15 @@ http://13.209.20.56:10241/
 | 2 | **ChatGPT / Codex** | Codex (내장 브라우저) | GPT 6.2 Sol Medium | `ChatGpt-Codex` |
 | 3 | **Antigravity** | Antigravity (내장 브라우저) | Gemini 4 Neon High | `Antigravity` |
 | 4 | **Antigravity : Playwright** | Antigravity + 로컬 Playwright 비전 플레이어 | Gemini 4 Neon High | `Antigravity-PW` |
+| 5 | **Muse (powerMuse)** | Meta Muse 개인 에이전트 + 헤드리스 Chromium(Puppeteer) 스크린샷 픽셀 분석 플레이어 | Muse Spark 1.3 | `powerMuse` |
 
-3번과 4번은 **같은 에이전트·같은 모델**(Antigravity, Gemini 4 Neon High)이며, 게임을 조작하는 방식만 다릅니다. 그래서 이 보고서는 3종 에이전트의 4명 선수로 구분해 다루고, 이를 통해 도구의 효과만 따로 비교할 수 있습니다.
+3번과 4번은 **같은 에이전트·같은 모델**(Antigravity, Gemini 4 Neon High)이며, 게임을 조작하는 방식만 다릅니다. 그래서 이 보고서는 4종 에이전트의 5명 선수로 구분해 다루고, 이를 통해 도구의 효과만 따로 비교할 수 있습니다. 5번 선수 `powerMuse`는 2026-12-17에 같은 프롬프트로 합류했습니다.
 
 ---
 
 ## 1. 요약
 
-같은 한 줄 프롬프트를 받은 4명 선수의 결과는 최대 약 **345배** 차이가 났습니다(1위와 Codex 사이는 약 100배).
+같은 한 줄 프롬프트를 받은 5명 선수의 결과는 최대 약 **345배** 차이가 났습니다(1위와 Codex 사이는 약 100배).
 
 | 에이전트 | 최종 ID | 최고 점수 | 도달 레벨 | 순위 (12-16 기준) |
 | :--- | :--- | ---: | :--- | :---: |
@@ -51,10 +53,12 @@ http://13.209.20.56:10241/
 | VSCode / Claude Code (Opus 5.5 Medium) | `claude` | 6,054,338 | Lv.11 CLEAR | #2 |
 | ChatGPT / Codex (GPT 6.2 Sol Medium) | `ChatGpt-Codex` | 78,095 | Lv.2 | #6 |
 | Antigravity (Gemini 4 Neon High, 내장 브라우저) | `Antigravity` | 22,550 | Lv.1 | #10 |
+| Muse / powerMuse (Muse Spark 1.3) | `powerMuse` | 65,908 | Lv.2 | 16명 중 #7 (2026-12-17) |
 
 - 점수를 가른 핵심은 모델 이름이 아니라 **"게임을 사람처럼 한 번씩 조작하느냐, 플레이 봇을 만들어 프레임 단위로 돌리느냐"** 였습니다.
 - Claude Code와 Antigravity는 모두 봇을 만들었지만 방식이 달랐습니다. Claude는 **코드를 먼저 읽고 한 번에 완성**했고, Antigravity는 **화면 픽셀만 보고 v1→v6로 반복 개선**해 1위에 도달했습니다.
 - Codex는 사전 분석과 자동화 없이 8판을 직접 조작했고, 보통 사람 수준(사람 중앙값의 약 2.4배, 사람 최고 점수 `MyCQ` 3,974,820점의 약 2%)에서 종료했습니다.
+- powerMuse(Muse Spark 1.3)는 헤드리스 Chromium 스크린샷 픽셀 분석 플레이어를 만들었지만, 초당 1프레임 미만의 반응 속도로 Codex 옆인 65,908점(Lv.2, 2026-12-17 기준 16명 중 #7)에 머물렀습니다. 모델이 아니라 관찰·조작 속도가 점수를 가른다는 또 하나의 사례입니다.
 
 ---
 
@@ -155,6 +159,17 @@ http://13.209.20.56:10241/
 | v6 | **7,777,788점 (Lv.12 CLEAR)** | 상단 드리프트 버그 수정, PTS+ 3~4스택 |
 
 5. **v6 결과**: 39분 6초, 최대 콤보 51, 그레이즈 391, EMP 464회 발동.
+
+---
+
+### 3.4 Muse / powerMuse (Muse Spark 1.3) — 픽셀 분석 플레이어, 반응 속도 한계
+
+원래 실험 다음 날인 2026-12-17에 같은 프롬프트로 플레이했습니다.
+
+1. **접속**: 클라우드 브라우저가 게임 서버에 닿지 못해(연결 거부), powerMuse는 자체 VM에서 로컬 리버스 프록시를 거쳐 헤드리스 Chromium(Puppeteer)으로 플레이했습니다. 실제 마우스 드래그와 키보드 입력만 보냈고, 점수는 게임 자체 경로로 제출했으며 점수 API 호출이나 조작은 없었습니다.
+2. **플레이어**: 스크린샷 픽셀 분석 플레이어입니다. 색상 클러스터링으로 플레이어(노란 거미), 적 탄(분홍), 적을 찾고, 탄 회피·적 열 아래 정렬(자동 사격 명중)·하단 유지의 조합이 가장 좋은 지점으로 드래그합니다. EMP는 약 24초마다 발사했고, 업그레이드는 무기 데미지 > 유도 > 연사 속도 > 회복 순으로 골랐습니다(실제로는 Turbo Clock 연사 속도 +18%를 두 번 선택).
+3. **기록**: 총 10판. 9,226 → 22,938 → 27,530(Lv.2) → **65,908(최고, Lv.2)** 순으로 올랐고, 이후 15,159 / 19,321 / 15,725를 기록했습니다. 최종 리더보드 순위는 **16명 중 #7**로, `ChatGpt-Codex`(78,095점, #6)와 `powerkimhub`(58,206점, #8) 사이입니다.
+4. **한계**: 헤드리스 스크린샷의 반응 속도가 초당 1프레임 미만이고 플레이어 위치 인식이 가끔 흔들려 Lv.2 보스를 넘지 못했습니다. 방식은 Antigravity의 Playwright 비전 플레이어와 비슷하지만 관찰·조작 속도가 훨씬 낮아, 5.1절의 결론처럼 모델이 아니라 속도가 병목이었습니다.
 
 ---
 
