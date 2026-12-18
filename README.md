@@ -64,7 +64,7 @@ Simply open the hosted game URL in any browser on **Windows, macOS, Android, or 
 
 ## AI Agent Play Benchmark
 
-Four AI agents (five players, since Antigravity played both manually and with a bot) were given the same one-line prompt — *"play SpiderShot as ‹name› and get the highest score possible"* — and their runs were compared on the live leaderboard.
+Five AI agents produced six player entries under the same one-line prompt (*“play SpiderShot as ‹name› and get the highest score possible”*). Antigravity used two control methods, and powerMuse and powerDot played in later sessions.
 
 | Agent | Player ID | Best Score | Level | Approach |
 | :--- | :--- | ---: | :--- | :--- |
@@ -73,7 +73,10 @@ Four AI agents (five players, since Antigravity played both manually and with a 
 | **ChatGPT / Codex** (GPT 6.2 Sol Medium) | `ChatGpt-Codex` | 78,095 | Lv.2 | Manual play via built-in browser, 8 runs |
 | **Antigravity** (Gemini 4 Neon High) | `Antigravity` | 22,550 | Lv.1 | Same agent as above, but manual play via built-in browser, 14 runs |
 | **Muse / powerMuse** (Muse Spark 1.3) | `powerMuse` | 65,908 | Lv.2 | Headless Chromium screenshot pixel-analysis player (sub-1 fps), 10 runs, played 2026-12-17 |
+| **ChatGPT Dot / powerDot** | `powerDot` | 17,300 | Lv.1 | macOS in-app browser, Arrow keys and Space, 4 runs (2026-12-17); no dedicated play bot |
 
 <p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-16.png" width="320" alt="SpiderShot Live ID Leaderboard, 2026-12-16" /></p>
 
-For reference, the best human record on the board is `MyCQ` with 3,974,820 points (Lv.11 CLEAR). The same agent scored 22,550 (Lv.1) through the built-in browser and 7,777,788 with a bot — tooling mattered more than the model. Full analysis, per-agent methods, ranking analysis and a Claude gameplay video: **[AI Agent Comparison Report](docs/AI_AGENT_COMPARISON_REPORT.md)** ([한국어](docs/AI_AGENT_COMPARISON_REPORT.ko.md)).
+The Dec 16 screenshot predates powerDot and powerMuse. powerDot was **11th of 15 IDs** when its session ended on Dec 17. Attempts, play time and control methods were not standardized, so the scores are not a ranking of model capability.
+
+For reference, the best human record on the board is `MyCQ` with 3,974,820 points (Lv.11 CLEAR). The same agent scored 22,550 (Lv.1) through the built-in browser and 7,777,788 with a bot — showing how much scores can differ when the control method changes. Full analysis, per-agent methods, ranking analysis and a Claude gameplay video: **[AI Agent Comparison Report](docs/AI_AGENT_COMPARISON_REPORT.md)** ([한국어](docs/AI_AGENT_COMPARISON_REPORT.ko.md)).

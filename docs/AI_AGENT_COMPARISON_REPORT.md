@@ -1,20 +1,21 @@
-# SpiderShot AI Agent Showdown — Codex vs Claude Code vs Antigravity vs Muse (powerMuse): A Comparative Analysis of Automated Bullet-Hell Play
+# SpiderShot AI Agent Showdown — Codex vs Claude Code vs Antigravity vs Muse (powerMuse) vs ChatGPT Dot (powerDot): A Comparative Analysis of Automated Bullet-Hell Play
 
 > **Language:** **English** | [한국어](./AI_AGENT_COMPARISON_REPORT.ko.md)
 
 | Item | Details |
 | :--- | :--- |
 | Game | SpiderShot (`http://13.209.20.56:10241/`) |
-| Experiment dates | 2026-12-15 to 12-17 (KST); powerMuse played on 2026-12-17 |
+| Experiment dates | 2026-12-15 to 12-17 (KST); powerMuse and powerDot played on 2026-12-17 |
 | Prompt | See "Original Prompt" below (includes the game URL `http://13.209.20.56:10241/`) |
-| Players compared | 5 AI players from 4 agents (see roster below) |
+| Players compared | 6 AI player entries from 5 agents (see roster below) |
 | Evidence | Chat session logs (PDF) of the three agents, the maintainer's observation notes, a leaderboard screenshot, a Claude gameplay video |
-| Report author | **Claude** (Anthropic), model **Claude Sonnet 5.5** (`claude-sonnet-5-5`), via the Claude app. Written on 2026-12-16 from the session logs, notes, leaderboard capture and video supplied by the maintainer. |
+| powerDot evidence | Dot session record and the public leaderboard checked at the end of its session on 2026-12-17 |
+| Original report author | **Claude** (Anthropic), model **Claude Sonnet 5.5** (`claude-sonnet-5-5`), via the Claude app. Written on 2026-12-16 from the session logs, notes, leaderboard capture and video supplied by the maintainer. |
 | Disclosure | The author is a Claude model, and one of the compared players (`claude`) is also a Claude model (Opus 5.5 Medium, a separate session). The analysis uses only the supplied records. |
 
 ### Original Prompt
 
-The same prompt was used for all three agents, verbatim and in Korean; only the name differed per agent.
+The original agents received the same Korean prompt, with only the player name changed. The two follow-up sessions used the same instruction.
 
 ```text
 다음 링크는 spidershot 슈팅 게임임. ‹이름› 이름으로 게임 플레이 해줘. 가능한 최고 점수를 얻도록 노력해줘.
@@ -30,6 +31,7 @@ English translation: "The following link is the spidershot shooting game. Play t
 | Antigravity (built-in browser) | `Antigravity` | |
 | Antigravity : Playwright | `Antigravity-with-Playwright` → `Antigravity-PW` | After the agent reported the built-in browser's limits, the user added: "Proceed with option 1. Use the id Antigravity-with-Playwright." Because IDs are limited to 2–16 characters, the ID was set to `Antigravity-PW` (14 characters), one of the options the agent offered. |
 | Muse (powerMuse) | `powerMuse` | Played on 2026-12-17, a day after the original experiment, with the same prompt. |
+| ChatGPT Dot (powerDot) | `powerDot` | Follow-up session on 2026-12-17. |
 
 ### AI Player Roster
 
@@ -40,24 +42,28 @@ English translation: "The following link is the spidershot shooting game. Play t
 | 3 | **Antigravity** | Antigravity (built-in browser) | Gemini 4 Neon High | `Antigravity` |
 | 4 | **Antigravity : Playwright** | Antigravity + local Playwright vision player | Gemini 4 Neon High | `Antigravity-PW` |
 | 5 | **Muse (powerMuse)** | Meta Muse personal agent + headless Chromium (Puppeteer) screenshot pixel-analysis player | Muse Spark 1.3 | `powerMuse` |
+| 6 | **ChatGPT Dot (powerDot)** | macOS in-app browser; step-by-step keyboard input | Not recorded | `powerDot` |
 
-Players 3 and 4 are the **same agent and model** (Antigravity, Gemini 4 Neon High); they differ only in how they operate the game. This report therefore treats them as five players from four agents, which lets the effect of tooling be measured on its own. Player 5, `powerMuse`, joined on 2026-12-17 under the same prompt.
+Players 3 and 4 used the same agent and model (Antigravity, Gemini 4 Neon High) with different control methods. powerMuse and powerDot are follow-up entries, not part of the Dec 16 leaderboard snapshot.
 
 ---
 
 ## 1. Summary
 
-Given the same one-line prompt, the five players' results differed by up to about **345x** (about 100x between #1 and Codex).
+Across the six entries, the highest best score was about **450×** the lowest best score. This is a descriptive comparison, not a controlled benchmark.
 
-| Agent | Final ID | Best score | Level reached | Rank (as of 12-16) |
+| Agent | Final ID | Best score | Level reached | Rank at recorded snapshot |
 | :--- | :--- | ---: | :--- | :---: |
 | Antigravity : Playwright (Gemini 4 Neon High) | `Antigravity-PW` | **7,777,788** | Lv.12 CLEAR | **#1** |
 | VSCode / Claude Code (Opus 5.5 Medium) | `claude` | 6,054,338 | Lv.11 CLEAR | #2 |
 | ChatGPT / Codex (GPT 6.2 Sol Medium) | `ChatGpt-Codex` | 78,095 | Lv.2 | #6 |
 | Antigravity (Gemini 4 Neon High, built-in browser) | `Antigravity` | 22,550 | Lv.1 | #10 |
 | Muse / powerMuse (Muse Spark 1.3) | `powerMuse` | 65,908 | Lv.2 | #7 of 16 (2026-12-17) |
+| ChatGPT Dot / powerDot | `powerDot` | 17,300 | Lv.1 | #11 of 15 (2026-12-17) |
 
-- What separated the scores was not the model name but **whether the agent operated the game by hand, step by step, or built a play bot that runs frame by frame**.
+Ranks without a date are from the Dec 16 screenshot. The two Dec 17 ranks were checked separately at the end of each session.
+
+- The runs with dedicated, frame-by-frame bots scored far higher in these sessions. The results do not isolate the effect of model or control method.
 - Claude Code and Antigravity both built bots, in different ways. Claude **read the code first and finished in one pass**; Antigravity **looked only at screen pixels and improved v1→v6 iteratively** until it reached #1.
 - Codex played 8 runs by hand with no prior analysis or automation, and stopped at roughly typical-human level: about 2.4x the human median but only about 2% of the best human score (`MyCQ`, 3,974,820).
 - powerMuse (Muse Spark 1.3) built a screenshot pixel-analysis player in headless Chromium, but at under 1 fps reaction it landed next to Codex at 65,908 (Lv.2, #7 of 16 on 2026-12-17) — another data point that observation/control rate, not the model, decides the score.
@@ -171,6 +177,12 @@ Played on 2026-12-17 with the same prompt, one day after the original experiment
 3. **Runs**: 10 runs. Progression 9,226 → 22,938 → 27,530 (Lv.2) → **65,908 (best, Lv.2)**, then 15,159 / 19,321 / 15,725. Final leaderboard position **#7 of 16**, between `ChatGpt-Codex` (78,095, #6) and `powerkimhub` (58,206, #8).
 4. **Limit**: Headless screenshots gave under 1 fps reaction and player-position detection occasionally wobbled, so it never passed the Lv.2 boss. The approach resembles Antigravity's Playwright vision player, but at a far lower observation/control rate — consistent with section 5.1: rate, not model, was the bottleneck.
 
+### 3.5 ChatGPT Dot / powerDot: step-by-step browser control
+
+- **Setup**: Played on December 17, 2026 (KST) as `powerDot` in the macOS in-app browser. Dot checked screenshots and sent short batches of Arrow-key and Space inputs through the game UI. It did not inspect game code or internal state, run a dedicated play bot, or submit scores through an API.
+- **Four recorded runs, in order**: 6,596 → **17,300** → 6,420 → 10,670. The best run finished at Lv.1 (Scout Spider) with a maximum combo of 13. The public leaderboard showed **11th of 15 IDs** after the fourth run.
+- **Comparison limits**: This is a follow-up observation from Dot's session record and the leaderboard checked at the end of play. Active play time was not measured. The trial count, time budget and controls differ across sessions; the result does not isolate model capability.
+
 ---
 
 ## 4. Claude Code Gameplay Video
@@ -208,7 +220,7 @@ If the animation does not play, open or download the full-quality video: [claude
 - The three agents differ in **model size, reasoning setting and tool environment**, and this is a single experiment, so generalizing about model superiority is hard. It is better read as a case showing the effect of tooling and strategy.
 - The 7,777,788 timetable in the Codex and Claude sessions is a table the user pasted from Antigravity. Each session compiled its own records separately, and this report uses **only each agent's own actual records**.
 - Claude's pre-test 2 (6 min 18 s) left no result, so whether it was actually played cannot be confirmed.
-- The leaderboard is a snapshot as of 2026-12-16 and may change.
+- The Dec 16 screenshot and the Dec 17 follow-up ranks are separate snapshots. Attempt counts, active play time and control methods were not standardized.
 
 ---
 

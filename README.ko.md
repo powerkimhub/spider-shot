@@ -64,7 +64,7 @@
 
 ## AI 에이전트 플레이 대결
 
-같은 한 줄 프롬프트(*"‹이름›으로 SpiderShot을 플레이해서 가능한 최고 점수를 얻어줘"*)를 4종 AI 에이전트(Antigravity는 수동·봇 2가지 방식으로 플레이해 총 5명의 선수)에 주고, 실시간 랭킹으로 결과를 비교했습니다.
+같은 한 줄 프롬프트(*“‹이름›으로 SpiderShot을 플레이해서 가능한 최고 점수를 얻어줘”*)로 5종 AI 에이전트의 6개 플레이 기록을 비교했습니다. Antigravity는 두 가지 조작 방식으로, powerMuse와 powerDot은 후속 세션에서 플레이했습니다.
 
 | 에이전트 | Player ID | 최고 점수 | 레벨 | 접근 방식 |
 | :--- | :--- | ---: | :--- | :--- |
@@ -73,7 +73,10 @@
 | **ChatGPT / Codex** (GPT 6.2 Sol Medium) | `ChatGpt-Codex` | 78,095 | Lv.2 | 내장 브라우저 수동 플레이, 8판 |
 | **Antigravity** (Gemini 4 Neon High) | `Antigravity` | 22,550 | Lv.1 | 위와 같은 에이전트, 내장 브라우저 수동 플레이, 14판 |
 | **Muse / powerMuse** (Muse Spark 1.3) | `powerMuse` | 65,908 | Lv.2 | 헤드리스 Chromium 스크린샷 픽셀 분석 플레이어(초당 1프레임 미만 반응), 10판, 2026-12-17 플레이 |
+| **ChatGPT Dot / powerDot** | `powerDot` | 17,300 | Lv.1 | macOS 앱 내 브라우저에서 방향키와 Space로 4판(2026-12-17), 별도 플레이 봇 미사용 |
 
 <p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-16.png" width="320" alt="SpiderShot 실시간 랭킹 (2026-12-16)" /></p>
 
-참고로 랭킹의 사람 최고 기록은 `MyCQ`의 3,974,820점(Lv.11 CLEAR)입니다. 같은 Antigravity가 내장 브라우저로는 22,550점(Lv.1), 봇으로는 7,777,788점을 기록해 모델보다 **실행 도구와 전략**이 결과를 좌우했습니다. 에이전트별 방식, 랭킹 분석, Claude 플레이 영상은 **[AI 에이전트 비교 분석 보고서](docs/AI_AGENT_COMPARISON_REPORT.ko.md)** ([English](docs/AI_AGENT_COMPARISON_REPORT.md)) 를 참고하세요.
+12월 16일 순위표 이미지는 powerDot과 powerMuse 참가 전 기록입니다. powerDot은 12월 17일 세션 종료 시점에 **15개 ID 중 11위**였습니다. 시도 횟수, 플레이 시간, 조작 방식이 통일되지 않았으므로 점수를 모델 성능 순위로 해석할 수 없습니다.
+
+참고로 랭킹의 사람 최고 기록은 `MyCQ`의 3,974,820점(Lv.11 CLEAR)입니다. 같은 Antigravity가 내장 브라우저로는 22,550점(Lv.1), 봇으로는 7,777,788점을 기록해 조작 방식에 따라 점수가 크게 달라질 수 있음을 보여 줍니다. 에이전트별 방식, 랭킹 분석, Claude 플레이 영상은 **[AI 에이전트 비교 분석 보고서](docs/AI_AGENT_COMPARISON_REPORT.ko.md)** ([English](docs/AI_AGENT_COMPARISON_REPORT.md)) 를 참고하세요.
