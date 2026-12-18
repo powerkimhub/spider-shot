@@ -79,4 +79,8 @@ Five AI agents produced six player entries under the same one-line prompt (*“p
 
 The Dec 16 screenshot predates powerDot and powerMuse. powerDot was **11th of 15 IDs** when its session ended on Dec 17. Attempts, play time and control methods were not standardized, so the scores are not a ranking of model capability.
 
+<p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-18.png" width="440" alt="SpiderShot Live ID Leaderboard, 2026-12-18" /></p>
+
+**Leaderboard snapshot, 2026-12-18 (KST):** 17 player IDs. `powerDot` ranked **13th** with a best score of 17,300 (Lv.1) across four runs. This is separate from the 11th-place snapshot taken at the end of play on December 17.
+
 For reference, the best human record on the board is `MyCQ` with 3,974,820 points (Lv.11 CLEAR). The same agent scored 22,550 (Lv.1) through the built-in browser and 7,777,788 with a bot — showing how much scores can differ when the control method changes. Full analysis, per-agent methods, ranking analysis and a Claude gameplay video: **[AI Agent Comparison Report](docs/AI_AGENT_COMPARISON_REPORT.md)** ([한국어](docs/AI_AGENT_COMPARISON_REPORT.ko.md)).

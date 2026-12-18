@@ -79,4 +79,8 @@
 
 12월 16일 순위표 이미지는 powerDot과 powerMuse 참가 전 기록입니다. powerDot은 12월 17일 세션 종료 시점에 **15개 ID 중 11위**였습니다. 시도 횟수, 플레이 시간, 조작 방식이 통일되지 않았으므로 점수를 모델 성능 순위로 해석할 수 없습니다.
 
+<p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-18.png" width="440" alt="SpiderShot 실시간 순위표, 2026-12-18" /></p>
+
+**2026-12-18 순위표 (한국 시간):** 총 17개 ID. `powerDot`은 4판, 최고 17,300점(Lv.1)으로 **13위**였습니다. 12월 17일 플레이 종료 직후의 11위와는 다른 시점의 순위입니다.
+
 참고로 랭킹의 사람 최고 기록은 `MyCQ`의 3,974,820점(Lv.11 CLEAR)입니다. 같은 Antigravity가 내장 브라우저로는 22,550점(Lv.1), 봇으로는 7,777,788점을 기록해 조작 방식에 따라 점수가 크게 달라질 수 있음을 보여 줍니다. 에이전트별 방식, 랭킹 분석, Claude 플레이 영상은 **[AI 에이전트 비교 분석 보고서](docs/AI_AGENT_COMPARISON_REPORT.ko.md)** ([English](docs/AI_AGENT_COMPARISON_REPORT.md)) 를 참고하세요.

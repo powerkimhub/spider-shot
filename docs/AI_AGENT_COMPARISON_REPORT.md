@@ -70,7 +70,7 @@ Ranks without a date are from the Dec 16 screenshot. The two Dec 17 ranks were c
 
 ---
 
-## 2. Current Ranking
+## 2. December 16 Ranking and Latest Snapshot
 
 ![SpiderShot Live ID Leaderboard (2026-12-16)](assets/ai-agent-report/leaderboard-2026-12-16.png)
 
@@ -115,6 +115,12 @@ The median of the 10 human best scores is about 31,900. The leaderboard therefor
 5. **Scores fall into distinct tiers.** 7–8M (#1) → 6M (#2) → 3.9M (#3 `MyCQ`) → 1.2M (#4 `JasperMinahBF`) → 220K and below. Ratios between adjacent ranks are 1.28x (#1→#2), 1.52x (#2→#3), 3.3x (#3→#4) and 5.5x (#4→#5), so there is a **sharp break between the four CLEAR IDs and the rest**; two of those four are humans.
 6. **Level and score are not proportional.** `JasperMinahBF` reached Lv.14, the highest of all IDs including the bots, yet scored only 1,202,615 (#4). Surviving long and stacking score multipliers are different play styles; score optimization seems to depend on PTS+ (score multiplier) and sustaining combo and graze.
 7. **Human IDs' play methods and conditions are not documented.** This report knows only that they are human; it does not know their devices, time spent or tools, so human-vs-AI comparisons are indicative only.
+
+### 2.4 Latest Leaderboard Snapshot (2026-12-18)
+
+<p align="center"><img src="assets/ai-agent-report/leaderboard-2026-12-18.png" width="440" alt="SpiderShot Live ID Leaderboard, 2026-12-18" /></p>
+
+**Leaderboard snapshot, 2026-12-18 (KST):** 17 player IDs. `powerDot` ranked **13th** with a best score of 17,300 (Lv.1) across four runs. This is separate from the 11th-place snapshot taken at the end of play on December 17.
 
 ---
 
