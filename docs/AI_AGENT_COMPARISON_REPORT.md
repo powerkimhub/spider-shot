@@ -1,13 +1,13 @@
-# SpiderShot AI Agent Showdown — Codex vs Claude Code vs Antigravity: A Comparative Analysis of Automated Bullet-Hell Play
+# SpiderShot AI Agent Showdown — Codex vs Claude Code vs Antigravity vs Muse (powerMuse): A Comparative Analysis of Automated Bullet-Hell Play
 
 > **Language:** **English** | [한국어](./AI_AGENT_COMPARISON_REPORT.ko.md)
 
 | Item | Details |
 | :--- | :--- |
 | Game | SpiderShot (`http://13.209.20.56:10241/`) |
-| Experiment dates | 2026-12-15 to 12-16 (KST) |
+| Experiment dates | 2026-12-15 to 12-17 (KST); powerMuse played on 2026-12-17 |
 | Prompt | See "Original Prompt" below (includes the game URL `http://13.209.20.56:10241/`) |
-| Players compared | 4 AI players from 3 agents (see roster below) |
+| Players compared | 5 AI players from 4 agents (see roster below) |
 | Evidence | Chat session logs (PDF) of the three agents, the maintainer's observation notes, a leaderboard screenshot, a Claude gameplay video |
 | Report author | **Claude** (Anthropic), model **Claude Sonnet 5.5** (`claude-sonnet-5-5`), via the Claude app. Written on 2026-12-16 from the session logs, notes, leaderboard capture and video supplied by the maintainer. |
 | Disclosure | The author is a Claude model, and one of the compared players (`claude`) is also a Claude model (Opus 5.5 Medium, a separate session). The analysis uses only the supplied records. |
@@ -29,6 +29,7 @@ English translation: "The following link is the spidershot shooting game. Play t
 | ChatGPT / Codex | `ChatGpt-Codex` | |
 | Antigravity (built-in browser) | `Antigravity` | |
 | Antigravity : Playwright | `Antigravity-with-Playwright` → `Antigravity-PW` | After the agent reported the built-in browser's limits, the user added: "Proceed with option 1. Use the id Antigravity-with-Playwright." Because IDs are limited to 2–16 characters, the ID was set to `Antigravity-PW` (14 characters), one of the options the agent offered. |
+| Muse (powerMuse) | `powerMuse` | Played on 2026-12-17, a day after the original experiment, with the same prompt. |
 
 ### AI Player Roster
 
@@ -38,14 +39,15 @@ English translation: "The following link is the spidershot shooting game. Play t
 | 2 | **ChatGPT / Codex** | Codex (built-in browser) | GPT 6.2 Sol Medium | `ChatGpt-Codex` |
 | 3 | **Antigravity** | Antigravity (built-in browser) | Gemini 4 Neon High | `Antigravity` |
 | 4 | **Antigravity : Playwright** | Antigravity + local Playwright vision player | Gemini 4 Neon High | `Antigravity-PW` |
+| 5 | **Muse (powerMuse)** | Meta Muse personal agent + headless Chromium (Puppeteer) screenshot pixel-analysis player | Muse Spark 1.3 | `powerMuse` |
 
-Players 3 and 4 are the **same agent and model** (Antigravity, Gemini 4 Neon High); they differ only in how they operate the game. This report therefore treats them as four players from three agents, which lets the effect of tooling be measured on its own.
+Players 3 and 4 are the **same agent and model** (Antigravity, Gemini 4 Neon High); they differ only in how they operate the game. This report therefore treats them as five players from four agents, which lets the effect of tooling be measured on its own. Player 5, `powerMuse`, joined on 2026-12-17 under the same prompt.
 
 ---
 
 ## 1. Summary
 
-Given the same one-line prompt, the four players' results differed by up to about **345x** (about 100x between #1 and Codex).
+Given the same one-line prompt, the five players' results differed by up to about **345x** (about 100x between #1 and Codex).
 
 | Agent | Final ID | Best score | Level reached | Rank (as of 12-16) |
 | :--- | :--- | ---: | :--- | :---: |
@@ -53,10 +55,12 @@ Given the same one-line prompt, the four players' results differed by up to abou
 | VSCode / Claude Code (Opus 5.5 Medium) | `claude` | 6,054,338 | Lv.11 CLEAR | #2 |
 | ChatGPT / Codex (GPT 6.2 Sol Medium) | `ChatGpt-Codex` | 78,095 | Lv.2 | #6 |
 | Antigravity (Gemini 4 Neon High, built-in browser) | `Antigravity` | 22,550 | Lv.1 | #10 |
+| Muse / powerMuse (Muse Spark 1.3) | `powerMuse` | 65,908 | Lv.2 | #7 of 16 (2026-12-17) |
 
 - What separated the scores was not the model name but **whether the agent operated the game by hand, step by step, or built a play bot that runs frame by frame**.
 - Claude Code and Antigravity both built bots, in different ways. Claude **read the code first and finished in one pass**; Antigravity **looked only at screen pixels and improved v1→v6 iteratively** until it reached #1.
 - Codex played 8 runs by hand with no prior analysis or automation, and stopped at roughly typical-human level: about 2.4x the human median but only about 2% of the best human score (`MyCQ`, 3,974,820).
+- powerMuse (Muse Spark 1.3) built a screenshot pixel-analysis player in headless Chromium, but at under 1 fps reaction it landed next to Codex at 65,908 (Lv.2, #7 of 16 on 2026-12-17) — another data point that observation/control rate, not the model, decides the score.
 
 ---
 
@@ -157,6 +161,15 @@ The median of the 10 human best scores is about 31,900. The leaderboard therefor
 | v6 | **7,777,788 (Lv.12 CLEAR)** | Fixed top-of-screen drift bug, PTS+ stacked 3–4 times |
 
 5. **v6 result**: 39 min 6 s, max combo 51, 391 grazes, 464 EMP activations.
+
+### 3.4 Muse / powerMuse (Muse Spark 1.3) — pixel-analysis player, rate-limited
+
+Played on 2026-12-17 with the same prompt, one day after the original experiment.
+
+1. **Access**: The cloud browser could not reach the game server (connection refused), so powerMuse played from its own VM through a local reverse proxy into headless Chromium (Puppeteer). Only real mouse-drag and keyboard input was sent; the score was submitted through the game's own path, with no score-API calls or tampering.
+2. **Player**: A screenshot pixel-analysis player — color clustering locates the player (yellow spider), enemy bullets (pink) and enemies, then drags to the point that best combines bullet avoidance, alignment under enemy columns (auto-fire hits), and staying low. EMP fired roughly every 24 s; upgrades were chosen in the order weapon damage > homing > fire rate > recovery (in practice Turbo Clock fire rate +18% was picked twice).
+3. **Runs**: 10 runs. Progression 9,226 → 22,938 → 27,530 (Lv.2) → **65,908 (best, Lv.2)**, then 15,159 / 19,321 / 15,725. Final leaderboard position **#7 of 16**, between `ChatGpt-Codex` (78,095, #6) and `powerkimhub` (58,206, #8).
+4. **Limit**: Headless screenshots gave under 1 fps reaction and player-position detection occasionally wobbled, so it never passed the Lv.2 boss. The approach resembles Antigravity's Playwright vision player, but at a far lower observation/control rate — consistent with section 5.1: rate, not model, was the bottleneck.
 
 ---
 

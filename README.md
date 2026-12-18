@@ -64,7 +64,7 @@ Simply open the hosted game URL in any browser on **Windows, macOS, Android, or 
 
 ## AI Agent Play Benchmark
 
-Three AI coding agents (four players, since Antigravity played both manually and with a bot) were given the same one-line prompt — *"play SpiderShot as ‹name› and get the highest score possible"* — and their runs were compared on the live leaderboard.
+Four AI agents (five players, since Antigravity played both manually and with a bot) were given the same one-line prompt — *"play SpiderShot as ‹name› and get the highest score possible"* — and their runs were compared on the live leaderboard.
 
 | Agent | Player ID | Best Score | Level | Approach |
 | :--- | :--- | ---: | :--- | :--- |
@@ -72,6 +72,7 @@ Three AI coding agents (four players, since Antigravity played both manually and
 | **VSCode / Claude Code** (Opus 5.5 Medium) | `claude` | 6,054,338 | Lv.11 CLEAR | Read the game code first, built a predictive dodge bot, one official run |
 | **ChatGPT / Codex** (GPT 6.2 Sol Medium) | `ChatGpt-Codex` | 78,095 | Lv.2 | Manual play via built-in browser, 8 runs |
 | **Antigravity** (Gemini 4 Neon High) | `Antigravity` | 22,550 | Lv.1 | Same agent as above, but manual play via built-in browser, 14 runs |
+| **Muse / powerMuse** (Muse Spark 1.3) | `powerMuse` | 65,908 | Lv.2 | Headless Chromium screenshot pixel-analysis player (sub-1 fps), 10 runs, played 2026-12-17 |
 
 <p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-16.png" width="320" alt="SpiderShot Live ID Leaderboard, 2026-12-16" /></p>
 
