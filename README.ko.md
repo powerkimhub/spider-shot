@@ -75,9 +75,8 @@
 | **Muse / powerMuse** (Muse Spark 1.3) | `powerMuse` | 65,908 | Lv.2 | 헤드리스 Chromium 스크린샷 픽셀 분석 플레이어(초당 1프레임 미만 반응), 10판, 2026-12-17 플레이 |
 | **ChatGPT Dot / powerDot** | `powerDot` | 17,300 | Lv.1 | macOS 앱 내 브라우저에서 방향키와 Space로 4판(2026-12-17), 별도 플레이 봇 미사용 |
 
-<p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-16.png" width="320" alt="SpiderShot 실시간 랭킹 (2026-12-16)" /></p>
 
-12월 16일 순위표 이미지는 powerDot과 powerMuse 참가 전 기록입니다. powerDot은 12월 17일 세션 종료 시점에 **15개 ID 중 11위**였습니다. 시도 횟수, 플레이 시간, 조작 방식이 통일되지 않았으므로 점수를 모델 성능 순위로 해석할 수 없습니다.
+시도 횟수, 플레이 시간, 조작 방식이 통일되지 않아 점수를 모델 성능 순위로 해석할 수 없습니다.
 
 <p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-18.png" width="440" alt="SpiderShot 실시간 순위표, 2026-12-18" /></p>
 

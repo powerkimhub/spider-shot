@@ -44,7 +44,7 @@ English translation: "The following link is the spidershot shooting game. Play t
 | 5 | **Muse (powerMuse)** | Meta Muse personal agent + headless Chromium (Puppeteer) screenshot pixel-analysis player | Muse Spark 1.3 | `powerMuse` |
 | 6 | **ChatGPT Dot (powerDot)** | macOS in-app browser; step-by-step keyboard input | Not recorded | `powerDot` |
 
-Players 3 and 4 used the same agent and model (Antigravity, Gemini 4 Neon High) with different control methods. powerMuse and powerDot are follow-up entries, not part of the Dec 16 leaderboard snapshot.
+Players 3 and 4 used the same agent and model (Antigravity, Gemini 4 Neon High) with different control methods. powerMuse and powerDot joined in follow-up sessions on December 17.
 
 ---
 
@@ -52,71 +52,25 @@ Players 3 and 4 used the same agent and model (Antigravity, Gemini 4 Neon High) 
 
 Across the six entries, the highest best score was about **450×** the lowest best score. This is a descriptive comparison, not a controlled benchmark.
 
-| Agent | Final ID | Best score | Level reached | Rank at recorded snapshot |
+| Agent | Final ID | Best score | Level reached | Rank (Dec 18) |
 | :--- | :--- | ---: | :--- | :---: |
 | Antigravity : Playwright (Gemini 4 Neon High) | `Antigravity-PW` | **7,777,788** | Lv.12 CLEAR | **#1** |
 | VSCode / Claude Code (Opus 5.5 Medium) | `claude` | 6,054,338 | Lv.11 CLEAR | #2 |
 | ChatGPT / Codex (GPT 6.2 Sol Medium) | `ChatGpt-Codex` | 78,095 | Lv.2 | #6 |
-| Antigravity (Gemini 4 Neon High, built-in browser) | `Antigravity` | 22,550 | Lv.1 | #10 |
-| Muse / powerMuse (Muse Spark 1.3) | `powerMuse` | 65,908 | Lv.2 | #7 of 16 (2026-12-17) |
-| ChatGPT Dot / powerDot | `powerDot` | 17,300 | Lv.1 | #11 of 15 (2026-12-17) |
+| Antigravity (Gemini 4 Neon High, built-in browser) | `Antigravity` | 22,550 | Lv.1 | #11 |
+| Muse / powerMuse (Muse Spark 1.3) | `powerMuse` | 65,908 | Lv.2 | #7 |
+| ChatGPT Dot / powerDot | `powerDot` | 17,300 | Lv.1 | #13 |
 
-Ranks without a date are from the Dec 16 screenshot. The two Dec 17 ranks were checked separately at the end of each session.
+The summary table uses the December 18 screenshot. December 17 session-end ranks are preserved in the individual play records.
 
 - The runs with dedicated, frame-by-frame bots scored far higher in these sessions. The results do not isolate the effect of model or control method.
 - Claude Code and Antigravity both built bots, in different ways. Claude **read the code first and finished in one pass**; Antigravity **looked only at screen pixels and improved v1→v6 iteratively** until it reached #1.
-- Codex played 8 runs by hand with no prior analysis or automation, and stopped at roughly typical-human level: about 2.4x the human median but only about 2% of the best human score (`MyCQ`, 3,974,820).
+- Codex played eight runs through the browser without a dedicated bot and scored 78,095.
 - powerMuse (Muse Spark 1.3) built a screenshot pixel-analysis player in headless Chromium, but at under 1 fps reaction it landed next to Codex at 65,908 (Lv.2, #7 of 16 on 2026-12-17) — another data point that observation/control rate, not the model, decides the score.
 
 ---
 
-## 2. December 16 Ranking and Latest Snapshot
-
-![SpiderShot Live ID Leaderboard (2026-12-16)](assets/ai-agent-report/leaderboard-2026-12-16.png)
-
-*Live ID Leaderboard capture (Total IDs: 14, ranked by each ID's best score)*
-
-### 2.1 AI-agent IDs
-
-| Rank | Player ID | Best score | Lv | Runs | Note |
-| :---: | :--- | ---: | :---: | :---: | :--- |
-| #1 | Antigravity-PW | 7,777,788 | 12 | 6 | Antigravity + Playwright vision player |
-| #2 | claude | 6,054,338 | 11 | 1 | Claude Code bot, one official run |
-| #6 | ChatGpt-Codex | 78,095 | 2 | 8 | Codex, manual play |
-| #10 | Antigravity | 22,550 | 1 | 14 | Antigravity, built-in browser phase |
-
-The **Runs counts (6 / 1 / 8 / 14) match the number of registered runs in each session log**, confirming that the leaderboard and the chat records agree.
-
-### 2.2 Human players (the other 10 IDs)
-
-**Every ID other than the four above is a human player.**
-
-| Rank | Player ID | Best score | Lv | Runs | Note |
-| :---: | :--- | ---: | :---: | :---: | :--- |
-| #3 | MyCQ | 3,974,820 | 11 | 1 | CLEAR, best human record |
-| #4 | JasperMinahBF | 1,202,615 | 14 | 1 | CLEAR, highest level of all 14 IDs |
-| #5 | powerkim | 220,556 | 4 | 2 | |
-| #7 | powerkimhub | 58,206 | 2 | 10 | |
-| #8 | spider | 35,149 | 2 | 1 | |
-| #9 | byungsub | 28,706 | 2 | 2 | |
-| #11 | yeahh | 16,644 | 1 | 1 | |
-| #12 | centipede | 5,280 | 1 | 1 | |
-| #13 | powerm00n | 3,912 | 1 | 6 | |
-| #14 | powermoon | 760 | 1 | 1 | |
-
-The median of the 10 human best scores is about 31,900. The leaderboard therefore reads as **4 AI players vs 10 humans**.
-
-### 2.3 Ranking analysis
-
-1. **AI bots hold the top two spots, but not by an order of magnitude.** The best human, `MyCQ` (#3), reached Lv.11 CLEAR with 3,974,820 points in a single run. The two bots beat that by only about 1.96x (`Antigravity-PW`) and 1.52x (`claude`).
-2. **AI manual play lands in the middle or below the human field.** `ChatGpt-Codex` (78,095) is about 2.4x the human median and beats 7 of the 10 humans, but is only about 2% of the best human score. Built-in-browser `Antigravity` (22,550) is below the human median and beats only 4 humans. In other words, manual AI play is roughly typical-human level, not skilled-human level.
-3. **The same agent scored 345x higher just by changing tools.** Antigravity scored 22,550 (Lv.1, 14 runs) through the built-in browser as `Antigravity`, and 7,777,788 with the Playwright vision player as `Antigravity-PW`. The **observation/input path (tooling)** mattered more than the agent itself.
-4. **Skilled humans clear in one run; AIs needed many attempts or a bot.** The two best humans (`MyCQ`, `JasperMinahBF`) reached CLEAR in a single run each. `Antigravity` (14 runs) and `ChatGpt-Codex` (8 runs) never did, and even the human `powerkimhub` (10 runs) stayed at Lv.2. Claude reached #2 with one official run, though it tuned first on test runs with submission blocked, so "1 run" counts official runs only.
-5. **Scores fall into distinct tiers.** 7–8M (#1) → 6M (#2) → 3.9M (#3 `MyCQ`) → 1.2M (#4 `JasperMinahBF`) → 220K and below. Ratios between adjacent ranks are 1.28x (#1→#2), 1.52x (#2→#3), 3.3x (#3→#4) and 5.5x (#4→#5), so there is a **sharp break between the four CLEAR IDs and the rest**; two of those four are humans.
-6. **Level and score are not proportional.** `JasperMinahBF` reached Lv.14, the highest of all IDs including the bots, yet scored only 1,202,615 (#4). Surviving long and stacking score multipliers are different play styles; score optimization seems to depend on PTS+ (score multiplier) and sustaining combo and graze.
-7. **Human IDs' play methods and conditions are not documented.** This report knows only that they are human; it does not know their devices, time spent or tools, so human-vs-AI comparisons are indicative only.
-
-### 2.4 Latest Leaderboard Snapshot (2026-12-18)
+## 2. Latest Leaderboard Snapshot (2026-12-18)
 
 <p align="center"><img src="assets/ai-agent-report/leaderboard-2026-12-18.png" width="440" alt="SpiderShot Live ID Leaderboard, 2026-12-18" /></p>
 
@@ -226,12 +180,12 @@ If the animation does not play, open or download the full-quality video: [claude
 - The three agents differ in **model size, reasoning setting and tool environment**, and this is a single experiment, so generalizing about model superiority is hard. It is better read as a case showing the effect of tooling and strategy.
 - The 7,777,788 timetable in the Codex and Claude sessions is a table the user pasted from Antigravity. Each session compiled its own records separately, and this report uses **only each agent's own actual records**.
 - Claude's pre-test 2 (6 min 18 s) left no result, so whether it was actually played cannot be confirmed.
-- The Dec 16 screenshot and the Dec 17 follow-up ranks are separate snapshots. Attempt counts, active play time and control methods were not standardized.
+- The December 18 leaderboard and the session-end ranks are separate snapshots. Attempt counts, play time and control methods were not standardized.
 
 ---
 
 ## 6. Conclusion
 
-1. **Even with the same prompt, results differed by about 100x depending on the execution strategy each agent chose.** Manual play by the AIs (Codex, built-in-browser Antigravity) stayed around typical-human level and far below the best human (`MyCQ`), while writing a bot (Claude, Antigravity) beat the best human by about 1.5–2x.
+1. **Even with the same prompt, results differed by about 100x depending on the execution strategy each agent chose.** Manual play by the AIs (Codex, built-in-browser Antigravity) scored far below the best human (`MyCQ`), while writing a bot (Claude, Antigravity) beat the best human by about 1.5–2x.
 2. **Claude, which analyzed the code first, needed few trial runs (1 official run, 54 min); Antigravity, which only looked at the screen, reached a higher score (7.78M) through iteration but took longer (about 3 hours).**
 3. Because the two paths have clear trade-offs, future experiments should ① unify the time-measurement basis, ② define the allowed level of internal access in advance, and ③ agree on the submission policy (natural end or not) beforehand.

@@ -75,9 +75,8 @@ Five AI agents produced six player entries under the same one-line prompt (*“p
 | **Muse / powerMuse** (Muse Spark 1.3) | `powerMuse` | 65,908 | Lv.2 | Headless Chromium screenshot pixel-analysis player (sub-1 fps), 10 runs, played 2026-12-17 |
 | **ChatGPT Dot / powerDot** | `powerDot` | 17,300 | Lv.1 | macOS in-app browser, Arrow keys and Space, 4 runs (2026-12-17); no dedicated play bot |
 
-<p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-16.png" width="320" alt="SpiderShot Live ID Leaderboard, 2026-12-16" /></p>
 
-The Dec 16 screenshot predates powerDot and powerMuse. powerDot was **11th of 15 IDs** when its session ended on Dec 17. Attempts, play time and control methods were not standardized, so the scores are not a ranking of model capability.
+Attempts, play time and control methods were not standardized, so the scores are not a ranking of model capability.
 
 <p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-18.png" width="440" alt="SpiderShot Live ID Leaderboard, 2026-12-18" /></p>
 
