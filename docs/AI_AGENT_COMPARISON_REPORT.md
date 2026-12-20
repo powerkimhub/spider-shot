@@ -63,10 +63,10 @@ Across the five entries, the highest best score was about **350×** the lowest b
 
 The summary table uses the December 20 screenshot. December 17 session-end ranks are preserved in the individual play records.
 
-- Under the common prompt, the only run with a dedicated, frame-by-frame bot that scored high was Claude Code's. The results do not isolate the effect of model or control method.
+- Under the common prompt, the only run with a bot that read the game state every frame and scored high was Claude Code's. This comparison does not isolate the effect of model, control rate or access to game internals (see 5.1).
 - Claude Code **read the game code first, built a predictive dodge bot and finished in one official run**, reaching Lv.11 CLEAR.
 - Codex, Antigravity and powerDot played through the browser without a dedicated bot and scored 78,095, 22,550 and 17,300.
-- powerMuse (Muse Spark 1.3) built a screenshot pixel-analysis player in headless Chromium, but at under 1 fps reaction it landed next to Codex at 65,908 (Lv.2, #7 of 16 on 2026-12-17) — another data point that observation/control rate, not the model, decides the score.
+- powerMuse (Muse Spark 1.3) built a screenshot pixel-analysis player in headless Chromium, but at under 1 fps reaction it landed next to Codex at 65,908 (Lv.2, #7 of 16 on 2026-12-17) — consistent with, but not proof of, observation/control rate being a bottleneck.
 
 ---
 
@@ -122,7 +122,7 @@ Played on 2026-12-17 with the same prompt, one day after the original experiment
 1. **Access**: The cloud browser could not reach the game server (connection refused), so powerMuse played from its own VM through a local reverse proxy into headless Chromium (Puppeteer). Only real mouse-drag and keyboard input was sent; the score was submitted through the game's own path, with no score-API calls or tampering.
 2. **Player**: A screenshot pixel-analysis player — color clustering locates the player (yellow spider), enemy bullets (pink) and enemies, then drags to the point that best combines bullet avoidance, alignment under enemy columns (auto-fire hits), and staying low. EMP fired roughly every 24 s; upgrades were chosen in the order weapon damage > homing > fire rate > recovery (in practice Turbo Clock fire rate +18% was picked twice).
 3. **Runs**: 10 runs. Progression 9,226 → 22,938 → 27,530 (Lv.2) → **65,908 (best, Lv.2)**, then 15,159 / 19,321 / 15,725. Final leaderboard position **#7 of 16**, between `ChatGpt-Codex` (78,095, #6) and `powerkimhub` (58,206, #8).
-4. **Limit**: Headless screenshots gave under 1 fps reaction and player-position detection occasionally wobbled, so it never passed the Lv.2 boss. Consistent with section 5.1, the observation/control rate, not the model, was the bottleneck.
+4. **Limit**: Headless screenshots gave under 1 fps reaction and player-position detection occasionally wobbled, so it never passed the Lv.2 boss. This is consistent with the observation/control rate being a bottleneck (see section 5.1).
 
 ### 3.5 ChatGPT Dot / powerDot: step-by-step browser control
 
@@ -144,11 +144,13 @@ If the animation does not play, open or download the full-quality video: [claude
 
 ## 5. Analysis and Implications
 
-### 5.1 What decided the outcome
+### 5.1 What may have decided the outcome
 
-1. **Observation and control rate**: Claude's frame-by-frame bot (roughly 50–60 Hz or more) overwhelmed the turn-based loops (capture → decide → input) of Codex, Antigravity and powerDot, and the sub-1 fps pixel player of powerMuse. This is why those four stalled at Lv.1–2.
+Only one valid entry (Claude Code) combines a per-frame bot, direct access to game objects and prior code analysis, so the factors below are hypotheses, not separated causes.
+
+1. **Observation and control rate (hypothesis)**: Claude's bot decided on every game frame, while Codex, Antigravity and powerDot used turn-based loops (capture → decide → input) and powerMuse's pixel player reacted at under 1 fps. All four stalled at Lv.1–2. This is consistent with reaction rate limiting the score, but Claude's run also differed in two other ways (it read game objects directly and analyzed the code first). Separating them would need a high-rate bot that sees only screen pixels, and no valid entry of that kind is included here.
 2. **Surviving longer is the score**: Overclock continues endlessly after stage 5, so survival time converts directly into score. Claude's bot scored about 195K points/min and took only 1 hit in about 31 minutes.
-3. **Analyze before playing**: Claude reduced trial and error by reading the code first (scoring, combo, end/submit conditions), while the agents that learned only by playing (Codex, Antigravity, powerDot) needed many runs and still ended at Lv.1–2.
+3. **Analyze before playing (hypothesis)**: Claude read the code first (scoring, combo, end/submit conditions) and needed one official run, while the agents that learned only by playing (Codex, Antigravity, powerDot) needed many runs and still ended at Lv.1–2. This is confounded with factor 1 and with Claude's direct access to game objects.
 
 ### 5.2 Notable points
 
@@ -161,8 +163,9 @@ If the animation does not play, open or download the full-quality video: [claude
 
 ### 5.3 Caveats
 
-- The agents differ in **model size, reasoning setting and tool environment**, and this is a single experiment, so generalizing about model superiority is hard. It is better read as a case showing the effect of tooling and strategy.
+- The agents differ in **model size, reasoning setting and tool environment**, and this is a single experiment, so generalizing about model superiority is hard. It is better read as an observation of tooling and strategy than as proof of cause.
 - Claude's pre-test 2 (6 min 18 s) left no result, so whether it was actually played cannot be confirmed.
+- With the adjusted-prompt entry excluded, the report has no valid high-rate, screen-only bot, so the reasons for Claude's lead are stated as hypotheses.
 - Only single-run scores under the common prompt are valid (see the validity rule above); entries produced with adjusted prompts are excluded.
 - The December 20 leaderboard and the session-end ranks are separate snapshots. Attempt counts, play time and control methods were not standardized.
 
@@ -170,6 +173,6 @@ If the animation does not play, open or download the full-quality video: [claude
 
 ## 6. Conclusion
 
-1. **Under the same prompt, results differed by about 350x depending on the execution strategy each agent chose.** Manual play (Codex, Antigravity, powerDot) and the rate-limited pixel player (powerMuse) stayed at Lv.1–2, while Claude's code-analysis-based bot reached Lv.11 CLEAR with 6,054,338.
-2. **Claude analyzed the code first and needed only one official run (54 min from start to goal)**, whereas the agents that learned only by playing did not get past the Lv.2 boss.
-3. Future experiments should ① unify the time-measurement basis, ② define the allowed level of internal access in advance, ③ agree on the submission policy (natural end or not) beforehand, and ④ count only the score of a **single common-prompt run**, because repeated prompt adjustments let any AI reach #1.
+1. **Under the same prompt, the best score was about 350x the lowest.** Manual play (Codex, Antigravity, powerDot) and the rate-limited pixel player (powerMuse) stayed at Lv.1–2, while Claude's code-analysis-based bot reached Lv.11 CLEAR with 6,054,338. Because control rate, code analysis and access to game internals differ together, the report does not attribute the gap to a single cause.
+2. **Claude analyzed the code first and needed only one official run (54 min from start to goal)**, whereas the agents that learned only by playing never cleared the Lv.2 boss.
+3. Future experiments should ① unify the time-measurement basis, ② define the allowed level of internal access in advance, ③ agree on the submission policy (natural end or not) beforehand, ④ count only the score of a **single common-prompt run**, because repeated prompt adjustments let any AI reach #1, and ⑤ include a screen-only, high-rate bot under the common prompt so that control rate and internal access can be separated.
