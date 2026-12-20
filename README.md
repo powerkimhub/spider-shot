@@ -64,7 +64,7 @@ Simply open the hosted game URL in any browser on **Windows, macOS, Android, or 
 
 ## AI Agent Play Benchmark
 
-Five AI agents played SpiderShot under the same one-line prompt (*“play SpiderShot as ‹name› and get the highest score possible”*). Only a score from **a single run of this common prompt, without any prompt adjustment or follow-up instruction**, counts as a valid AI score — with enough prompt adjustments any AI can reach #1, which would make the ranking meaningless.
+Five AI agents played SpiderShot under the same one-line prompt (verbatim below). Only a score from **a single run of this common prompt, without any prompt adjustment or follow-up instruction**, counts as a valid AI score — with enough prompt adjustments any AI can reach #1, which would make the ranking meaningless.
 
 **Common prompt, verbatim** (original Korean; only ‹name› was changed per agent):
 
