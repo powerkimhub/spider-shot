@@ -80,16 +80,16 @@ The summary table uses the December 20 screenshot. December 17 session-end ranks
 
 ## 3. Approach by Agent
 
-| Category | Codex | Claude Code | Antigravity |
-| :--- | :--- | :--- | :--- |
-| Model | GPT 6.2 Sol Medium | Opus 5.5 Medium | Gemini 4 Neon High |
-| Approach | Manual play in the built-in browser | Analyze game JS → auto-play bot | Manual play in the built-in browser (pause-and-think) |
-| Reading game state | Screen captures (turn-based) | Reads game objects directly (white-box) | Screen captures (turn-based) |
-| Learning method | Live trial and error (8 runs) | Tuned on submission-blocked test runs, then one official run | Learned by taking hits; 14 runs |
-| Prior code analysis | None | Yes (scoring, end/submit conditions) | None |
-| Best score | 78,095 (Lv.2) | 6,054,338 (Lv.11 CLEAR) | 22,550 (Lv.1) |
-| Start to goal | 6 min 45 s | 54 min 24 s | about 17 min 38 s (until the constraint report) |
-| Pure play time | about 4 min 42 s (sum of tool execution) | about 49 min | not measured separately (14 runs) |
+| Category | Codex | Claude Code | Antigravity | powerMuse | powerDot |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Model | GPT 6.2 Sol Medium | Opus 5.5 Medium | Gemini 4 Neon High | Muse Spark 1.3 | Not recorded |
+| Approach | Manual play in the built-in browser | Analyze game JS → auto-play bot | Manual play in the built-in browser (pause-and-think) | Headless Chromium screenshot pixel-analysis player | Step-by-step key input in the macOS in-app browser |
+| Reading game state | Screen captures (turn-based) | Reads game objects directly (white-box) | Screen captures (turn-based) | Screenshot color clustering (under 1 fps) | Screen captures (turn-based) |
+| Learning method | Live trial and error (8 runs) | Tuned on submission-blocked test runs, then one official run | Learned by taking hits; 14 runs | 10 runs | 4 runs |
+| Prior code analysis | None | Yes (scoring, end/submit conditions) | None | None | None |
+| Best score | 78,095 (Lv.2) | 6,054,338 (Lv.11 CLEAR) | 22,550 (Lv.1) | 65,908 (Lv.2) | 17,300 (Lv.1) |
+| Start to goal | 6 min 45 s | 54 min 24 s | about 17 min 38 s (until the constraint report) | Not recorded | Not recorded |
+| Pure play time | about 4 min 42 s (sum of tool execution) | about 49 min | not measured separately (14 runs) | Not recorded | Not measured |
 
 > Times were measured by each session on its own basis (Codex: summed tool execution time; Claude: log and file timestamps; Antigravity: in-game play time and wall-clock). A precise comparison would need a unified basis.
 
