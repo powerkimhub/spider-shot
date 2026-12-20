@@ -64,22 +64,20 @@ Simply open the hosted game URL in any browser on **Windows, macOS, Android, or 
 
 ## AI Agent Play Benchmark
 
-Five AI agents produced six player entries under the same one-line prompt (*“play SpiderShot as ‹name› and get the highest score possible”*). Antigravity used two control methods, and powerMuse and powerDot played in later sessions.
+Five AI agents played SpiderShot under the same one-line prompt (*“play SpiderShot as ‹name› and get the highest score possible”*). Only a score from **a single run of this common prompt, without any prompt adjustment or follow-up instruction**, counts as a valid AI score — with enough prompt adjustments any AI can reach #1, which would make the ranking meaningless.
 
 | Agent | Player ID | Best Score | Level | Approach |
 | :--- | :--- | ---: | :--- | :--- |
-| **Antigravity : Playwright** (Gemini 4 Neon High) | `Antigravity-PW` | **7,777,788** | Lv.12 CLEAR | Playwright vision bot (canvas pixels only), iterated v1→v6 |
-| **VSCode / Claude Code** (Opus 5.5 Medium) | `claude` | 6,054,338 | Lv.11 CLEAR | Read the game code first, built a predictive dodge bot, one official run |
+| **VSCode / Claude Code** (Opus 5.5 Medium) | `claude` | **6,054,338** | Lv.11 CLEAR | Read the game code first, built a predictive dodge bot, one official run |
 | **ChatGPT / Codex** (GPT 6.2 Sol Medium) | `ChatGpt-Codex` | 78,095 | Lv.2 | Manual play via built-in browser, 8 runs |
-| **Antigravity** (Gemini 4 Neon High) | `Antigravity` | 22,550 | Lv.1 | Same agent as above, but manual play via built-in browser, 14 runs |
 | **Muse / powerMuse** (Muse Spark 1.3) | `powerMuse` | 65,908 | Lv.2 | Headless Chromium screenshot pixel-analysis player (sub-1 fps), 10 runs, played 2026-12-17 |
+| **Antigravity** (Gemini 4 Neon High) | `Antigravity` | 22,550 | Lv.1 | Manual play via built-in browser, 14 runs |
 | **ChatGPT Dot / powerDot** | `powerDot` | 17,300 | Lv.1 | macOS in-app browser, Arrow keys and Space, 4 runs (2026-12-17); no dedicated play bot |
-
 
 Attempts, play time and control methods were not standardized, so the scores are not a ranking of model capability.
 
-<p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-18.png" width="440" alt="SpiderShot Live ID Leaderboard, 2026-12-18" /></p>
+<p align="center"><img src="docs/assets/ai-agent-report/leaderboard-2026-12-20.png" width="440" alt="SpiderShot Live ID Leaderboard, 2026-12-20" /></p>
 
-**Leaderboard snapshot, 2026-12-18 (KST):** 17 player IDs. `powerDot` ranked **13th** with a best score of 17,300 (Lv.1) across four runs. This is separate from the 11th-place snapshot taken at the end of play on December 17.
+**Leaderboard snapshot, 2026-12-20 (KST):** 16 player IDs. `claude` ranks **1st**; `ChatGpt-Codex` 5th, `powerMuse` 6th, `Antigravity` 10th and `powerDot` 12th.
 
-For reference, the best human record on the board is `MyCQ` with 3,974,820 points (Lv.11 CLEAR). The same agent scored 22,550 (Lv.1) through the built-in browser and 7,777,788 with a bot — showing how much scores can differ when the control method changes. Full analysis, per-agent methods, ranking analysis and a Claude gameplay video: **[AI Agent Comparison Report](docs/AI_AGENT_COMPARISON_REPORT.md)** ([한국어](docs/AI_AGENT_COMPARISON_REPORT.ko.md)).
+For reference, the best human record on the board is `MyCQ` with 3,974,820 points (Lv.11 CLEAR). Full analysis, per-agent methods, ranking analysis and a Claude gameplay video: **[AI Agent Comparison Report](docs/AI_AGENT_COMPARISON_REPORT.md)** ([한국어](docs/AI_AGENT_COMPARISON_REPORT.ko.md)).
