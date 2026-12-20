@@ -66,6 +66,15 @@ Simply open the hosted game URL in any browser on **Windows, macOS, Android, or 
 
 Five AI agents played SpiderShot under the same one-line prompt (*“play SpiderShot as ‹name› and get the highest score possible”*). Only a score from **a single run of this common prompt, without any prompt adjustment or follow-up instruction**, counts as a valid AI score — with enough prompt adjustments any AI can reach #1, which would make the ranking meaningless.
 
+**Common prompt, verbatim** (original Korean; only ‹name› was changed per agent):
+
+```text
+다음 링크는 spidershot 슈팅 게임임. ‹이름› 이름으로 게임 플레이 해줘. 가능한 최고 점수를 얻도록 노력해줘.
+http://13.209.20.56:10241/
+```
+
+English translation: "The following link is the spidershot shooting game. Play the game under the name ‹name›. Try to get the highest score possible."
+
 | Agent | Player ID | Best Score | Level | Approach |
 | :--- | :--- | ---: | :--- | :--- |
 | **VSCode / Claude Code** (Opus 5.5 Medium) | `claude` | **6,054,338** | Lv.11 CLEAR | Read the game code first, built a predictive dodge bot, one official run |
